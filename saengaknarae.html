@@ -440,6 +440,14 @@
   .res-place{display:flex;align-items:center;justify-content:center;min-height:36px;margin-top:4px;font-size:12.5px;font-weight:800;color:var(--primary-deep);text-decoration:none;text-align:center}
   .res-place:hover{text-decoration:underline}
   .res-place:focus-visible{outline:3px solid var(--primary);outline-offset:2px;border-radius:8px}
+  .res-other{
+    margin:12px 0 0;padding:10px 12px;border-radius:13px;text-align:center;
+    background:var(--surface-soft);border:1px solid var(--line-soft);
+    font-size:12.5px;line-height:1.6;color:var(--text-soft);word-break:keep-all;
+  }
+  .res-other b{color:var(--primary-deep);font-weight:800}
+  .res-other a{display:inline-block;margin-top:2px;color:var(--primary-deep);font-weight:800;text-decoration:underline;text-underline-offset:2px}
+  .res-other a:focus-visible{outline:3px solid var(--primary);outline-offset:2px;border-radius:6px}
 
   /* ---------- footer ---------- */
   .site-footer{margin-top:50px;background:var(--surface-warm);border-top:1px solid var(--line);padding:24px 16px calc(28px + env(safe-area-inset-bottom))}
@@ -929,7 +937,7 @@
   <div class="guide-head">
     <span class="eyebrow">입회 테스트 · 방문 상담 · 신규 등록</span>
     <h2 id="guideTitle">등록 절차</h2>
-    <p class="lead">입회 테스트로 아이의 문해력 출발점을 먼저 확인한 뒤, 방문 상담에서 과정과 시간을 함께 정하고 신규 등록으로 이어집니다.</p>
+    <p class="lead">생각나래 입회 테스트로 아이의 문해력 출발점을 먼저 확인한 뒤, 방문 상담에서 과정과 시간을 함께 정하고 신규 등록으로 이어집니다. 입회 테스트는 10,000원이며 네이버 플레이스에서 예약·결제해요.</p>
     <div class="guide-cta">
       <button class="btn primary" type="button" data-modal="entrance-test" aria-haspopup="dialog">입회 테스트 예약 · 10,000원</button>
     </div>
@@ -945,7 +953,7 @@
       <span class="step-price">10,000원</span>
       <p>아이의 읽기와 문해력 수준을 진단하는 입회 테스트를 먼저 봅니다. 결과는 이어지는 방문 상담에서 함께 확인해요.</p>
       <button class="btn primary step-btn" type="button" data-modal="entrance-test" aria-haspopup="dialog">테스트 예약하기</button>
-      <p class="step-note">네이버 예약 · 네이버페이 1만원 결제</p>
+      <p class="step-note">네이버 플레이스 예약 · 네이버페이 1만원 결제</p>
     </li>
     <li class="step s2">
       <span class="num" aria-hidden="true">2</span>
@@ -1453,12 +1461,12 @@
 
 <!-- 입회 테스트 예약 -->
 <template id="tpl-entrance-test">
-  <p class="modal-lead">아이의 문해력 출발점을 먼저 확인하는 <b>입회 테스트</b>예요. 결과는 이어지는 방문 상담에서 함께 봐요.</p>
+  <p class="modal-lead">초3~중3 <b>생각나래</b> 입회 테스트예요. 아이의 문해력 출발점을 먼저 확인하고, 결과는 이어지는 방문 상담에서 함께 봐요.</p>
 
-  <section class="res-card" aria-label="입회 테스트 안내">
+  <section class="res-card" aria-label="생각나래 입회 테스트 안내">
     <div class="res-top">
       <div>
-        <span class="res-badge">등록 1단계</span>
+        <span class="res-badge">생각나래 · 초3~중3</span>
         <h3>입회 테스트 <small>(문해력 진단)</small></h3>
       </div>
       <div class="res-price"><strong>10,000원</strong><span>1회 결제</span></div>
@@ -1469,29 +1477,15 @@
     </ol>
   </section>
 
-  <fieldset class="track-field">
-    <legend>어떤 과정을 생각하고 계세요? <small>하나를 골라 주세요</small></legend>
-    <div class="track-options">
-      <label class="track-opt" data-track="asobi">
-        <input type="radio" name="testTrack" value="asobi">
-        <span class="track-radio" aria-hidden="true"></span>
-        <span class="track-body"><strong>6세~초2 아소비</strong><small>한글 · 기초 문해력</small></span>
-      </label>
-      <label class="track-opt" data-track="narae">
-        <input type="radio" name="testTrack" value="narae" checked>
-        <span class="track-radio" aria-hidden="true"></span>
-        <span class="track-body"><strong>초3~중3 생각나래</strong><small>독서논술 · 디베이트 · 역사</small></span>
-      </label>
-    </div>
-  </fieldset>
-
   <div class="res-pay">
-    <p class="res-summary">선택한 과정 · <b id="reserveTrack">6세~초2 아소비</b></p>
-    <a class="btn primary res-go" id="reserveGo" href="#" role="button">네이버 예약으로 시간 선택 · 1만원 결제하기 <span aria-hidden="true">→</span></a>
-    <p class="res-pay-note">시간 선택과 결제는 네이버 예약 화면에서 진행돼요. 네이버페이 · 신용/체크카드로 결제할 수 있어요.</p>
-    <p class="res-notice" id="reserveNotice" role="status" hidden><strong>네이버 예약 연결 준비 중이에요</strong>네이버 플레이스 예약 링크를 연결하면 바로 결제·시간 선택 화면으로 이동합니다.</p>
+    <p class="res-summary">예약 대상 · <b id="reserveTrack">초3~중3 생각나래 (독서논술 · 디베이트 · 역사)</b></p>
+    <a class="btn primary res-go" id="reserveGo" href="#" role="button">네이버 플레이스 예약 · 1만원 결제하기 <span aria-hidden="true">→</span></a>
+    <p class="res-pay-note">시간 선택과 결제는 네이버 플레이스 예약 화면에서 진행돼요. 네이버페이 · 신용/체크카드로 결제할 수 있어요.</p>
+    <p class="res-notice" id="reserveNotice" role="status" hidden><strong>네이버 플레이스 예약 연결 준비 중이에요</strong>네이버 플레이스 예약 링크를 연결하면 바로 시간 선택·결제 화면으로 이동합니다.</p>
     <a class="res-place" id="reservePlace" href="https://map.naver.com/p/entry/place/1083686148" target="_blank" rel="noopener">네이버 플레이스에서 학원 위치·정보 보기 <span aria-hidden="true">↗</span></a>
   </div>
+
+  <p class="res-other">6세~초2 아소비 입회 테스트는 <b>무료</b>예요.<br><a href="./asobi.html#contact">아소비 페이지에서 보기 <span aria-hidden="true">→</span></a></p>
 </template>
 
 <script>
@@ -1505,7 +1499,6 @@
      · NAVER_PLACE_URL은 학원 네이버 플레이스 주소입니다. */
   var NAVER_BOOKING_URL = "";
   var NAVER_PLACE_URL = "https://map.naver.com/p/entry/place/1083686148";
-  var TRACK_LABEL = { asobi: '6세~초2 아소비', narae: '초3~중3 생각나래' };
 
   var placeCard = document.getElementById('naverPlaceCard');
   if (placeCard && NAVER_PLACE_URL) placeCard.href = NAVER_PLACE_URL;
@@ -1560,9 +1553,6 @@
   }
 
 
-  /* 이 페이지는 생각나래 전용입니다. */
-  var current = 'narae';
-
   /* ---------------- modal ---------------- */
   var modal = document.getElementById('modal');
   var panel = modal.querySelector('.modal-panel');
@@ -1576,36 +1566,14 @@
     'narae-intro':     { kicker: '생각나래 수업 소개', title: '독서에서 논술까지, 6개 과정', tpl: 'tpl-narae-intro', wide: true },
     'narae-reviews':   { kicker: '학부모님 후기', title: '생각나래 학부모님 후기 16건', tpl: 'tpl-narae-reviews' },
     'narae-timetable': { kicker: '수업 시간표', title: '생각나래 요일별 시간표', tpl: 'tpl-narae-timetable', wide: true },
-    'entrance-test':   { kicker: '입회 테스트 예약', title: '입회 테스트 (문해력 진단)', tpl: 'tpl-entrance-test' }
+    'entrance-test':   { kicker: '생각나래 입회 테스트', title: '입회 테스트 (문해력 진단)', tpl: 'tpl-entrance-test' }
   };
 
   function initReservation(){
     var go = body.querySelector('#reserveGo');
     var notice = body.querySelector('#reserveNotice');
-    var track = body.querySelector('#reserveTrack');
     var placeLink = body.querySelector('#reservePlace');
-    var radios = Array.prototype.slice.call(body.querySelectorAll('input[name="testTrack"]'));
-    var opts = Array.prototype.slice.call(body.querySelectorAll('.track-opt'));
     if (placeLink && NAVER_PLACE_URL) placeLink.href = NAVER_PLACE_URL;
-
-    function checkedTrack(){
-      var r = radios.filter(function(x){ return x.checked; })[0];
-      return r ? r.value : current;
-    }
-    function sync(){
-      var v = checkedTrack();
-      opts.forEach(function(o){ o.classList.toggle('is-checked', o.getAttribute('data-track') === v); });
-      if (track) track.textContent = TRACK_LABEL[v] || '';
-    }
-
-    // 지금 보고 있는 과정(아소비 / 생각나래)을 기본으로 선택
-    var def = radios.filter(function(r){ return r.value === current; })[0] || radios[0];
-    if (def) def.checked = true;
-    sync();
-
-    radios.forEach(function(r){
-      r.addEventListener('change', sync);
-    });
 
     if (!go) return;
     if (NAVER_BOOKING_URL) {
