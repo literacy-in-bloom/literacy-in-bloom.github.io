@@ -312,7 +312,6 @@
   .eyebrow{display:inline-block;font-family:var(--font-ui);font-weight:800;font-size:12px;letter-spacing:.06em;color:var(--primary-deep);background:var(--mint);padding:4px 12px;border-radius:999px}
   .guide h2{font-family:var(--font-title);font-weight:400;font-size:clamp(26px, 6.8vw, 36px);margin:10px 0 8px;color:var(--text);letter-spacing:0}
   .guide h2 .sep{font-family:var(--font-ui);font-weight:700;color:var(--text-muted);margin:0 .1em}
-  .guide .lead{margin:0 auto;max-width:560px;color:var(--text-soft);font-size:14.5px;line-height:1.65;word-break:keep-all}
   .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:24px;position:relative}
   .step{
     position:relative;background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--radius-md);
@@ -373,14 +372,7 @@
   .contact-card.is-copied .c-copy{background:var(--primary);color:#fff}
 
   /* ---------- registration v2 (입회 테스트 → 방문 상담 → 신규 등록) ---------- */
-  .guide-cta{display:flex;justify-content:center;margin:16px 0 0}
-  .guide-cta .btn{padding:0 24px}
   .step .step-sub{display:block;font-family:var(--font-ui);font-weight:800;font-size:12.5px;color:var(--text-soft);margin-top:3px;letter-spacing:0}
-  .step .step-price{
-    display:inline-flex;align-items:center;margin:0 0 9px;
-    font-size:13px;font-weight:800;color:var(--accent-deep);background:var(--accent-soft);
-    border-radius:999px;padding:3px 12px;font-variant-numeric:tabular-nums;
-  }
   .step .step-btn{margin-top:12px;width:100%;min-height:44px;padding:0 16px;font-size:13.5px;white-space:normal;line-height:1.3}
   .step .step-note{margin-top:7px;font-size:11.5px;font-weight:600;color:var(--text-muted)}
 
@@ -715,9 +707,6 @@
   .tt-block.tt-open .tt-grade{font-size:9.8px;letter-spacing:-.05em;white-space:nowrap}
   .tt-open-line{display:block;font-size:9.5px;font-weight:800;line-height:1.2;letter-spacing:-.02em;color:var(--primary-deep);white-space:nowrap}
   .tt-open-line.is-open{font-weight:900;color:var(--primary);letter-spacing:.01em}
-  .tt-open-note{margin:0 0 2px;font-size:11.5px;font-weight:700;color:var(--text-muted);line-height:1.5;text-align:center;word-break:keep-all}
-  .tt-open-note b{color:var(--primary-deep);font-weight:800}
-
   .modal.tt-modal .modal-panel{padding-left:12px;padding-right:12px}
   .modal.tt-modal .modal-head{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}
   .modal.tt-modal #modalTitle{font-size:clamp(18px, 5vw, 27px)}
@@ -733,7 +722,6 @@
   .tt-cta .btn.secondary{background:var(--surface);color:var(--primary-deep);border:1.5px solid var(--line-strong);box-shadow:0 3px 0 var(--line-soft)}
   .tt-cta .btn.secondary:hover{border-color:var(--primary);background:var(--surface-soft)}
   .tt-cta .btn.secondary:active{transform:translateY(1px);box-shadow:none}
-  .tt-cta-note{margin:9px 0 0;font-size:12px;font-weight:600;color:var(--text-muted);text-align:center;line-height:1.55;word-break:keep-all}
   @media (min-width:520px){ .tt-cta{grid-template-columns:1fr 1fr} }
 
   /* ---------- responsive (tablet / desktop) ---------- */
@@ -788,7 +776,6 @@
     .tt-br{display:none}
     .tt-block.tt-open .tt-grade{font-size:14px;letter-spacing:-.02em}
     .tt-open-line{font-size:13px}
-    .tt-open-note{font-size:12.5px;text-align:left}
   }
   @media (min-width:1000px){
     .hero-inner{padding:0 32px}
@@ -1050,10 +1037,6 @@
   <div class="guide-head">
     <span class="eyebrow">입회 테스트 · 방문 상담 · 신규 등록</span>
     <h2 id="guideTitle">등록 절차</h2>
-    <p class="lead">생각나래 입회 테스트로 아이의 문해력 출발점을 먼저 확인한 뒤, 방문 상담에서 과정과 시간을 함께 정하고 신규 등록으로 이어집니다. 입회 테스트는 10,000원이며 네이버 플레이스에서 예약·결제해요.</p>
-    <div class="guide-cta">
-      <button class="btn primary" type="button" data-modal="entrance-test" aria-haspopup="dialog">입회 테스트 예약 · 10,000원</button>
-    </div>
   </div>
 
   <ol class="steps">
@@ -1063,7 +1046,6 @@
         <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="13" height="18" rx="2.5" fill="currentColor" opacity=".22"/><rect x="4" y="3" width="13" height="18" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 8h6M7.5 11.5h6M7.5 15h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="17.5" cy="16.5" r="4" fill="#FFFFFF" stroke="currentColor" stroke-width="1.8"/><path d="m15.9 16.5 1.1 1.1 2.1-2.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
       <h3>입회 테스트<span class="step-sub">(문해력 진단)</span></h3>
-      <span class="step-price">10,000원</span>
       <p>아이의 읽기와 문해력 수준을 진단하는 입회 테스트를 먼저 봅니다. 결과는 이어지는 방문 상담에서 함께 확인해요.</p>
       <button class="btn primary step-btn" type="button" data-modal="entrance-test" aria-haspopup="dialog">테스트 예약하기</button>
       <p class="step-note">네이버 플레이스 예약 · 네이버페이 1만원 결제</p>
@@ -1599,8 +1581,6 @@
 
 <!-- 생각나래 · 2026 양천점 수업 시간표 (월~금) — 1:00~7:00 축 시각적 주간 시간표 -->
 <template id="tpl-narae-timetable">
-  <p class="modal-lead"><b>2026 생각나래 양천점</b> 월~금 초등 수업 시간표예요. 시간 축을 따라 학년별 반과 시간을 한눈에 확인하고, 원하는 시간이 없으면 입회 테스트 예약이나 상담으로 이어서 문의해 주세요.</p>
-
   <div class="tt-legend" aria-label="학년 색상 안내">
     <span class="tt-legend-label">학년</span>
     <span class="tt-pill tt-g3">초3</span>
@@ -1685,7 +1665,6 @@
       </div>
     </div>
   </div>
-  <p class="tt-open-note"><b>점선 박스</b>는 예비초3 · 예비초4 · 예비초5 · 예비초6 <b>OPEN 가능</b> 시간이에요.</p>
 
   <section class="tt-rules" aria-label="수업 운영 안내">
     <h3>수업 운영 안내</h3>
@@ -1701,7 +1680,6 @@
     <button class="btn primary" type="button" data-modal="entrance-test" aria-haspopup="dialog">입회 테스트 예약 · 10,000원</button>
     <a class="btn secondary" href="#contact" data-close>상담 안내 · 전화 문의</a>
   </div>
-  <p class="tt-cta-note">입회 테스트는 10,000원이며, 결과는 이어지는 방문 상담에서 함께 봐요.</p>
 </template>
 
 <!-- 입회 테스트 예약 -->
