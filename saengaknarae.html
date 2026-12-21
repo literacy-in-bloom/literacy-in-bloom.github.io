@@ -616,6 +616,39 @@
   .rev-reply-body small{display:block;font-size:10.5px;font-weight:800;color:var(--text-muted);margin-bottom:3px;font-variant-numeric:tabular-nums}
   .rev-reply-body p{margin:0;font-size:12.5px;line-height:1.6;color:var(--text-soft);word-break:keep-all;white-space:pre-line}
 
+  /* ---------- 후기 사진 (썸네일 · 탭해서 크게 보기) ---------- */
+  .rev-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 9px;max-width:340px}
+  .rev-photos[data-count="1"]{grid-template-columns:minmax(0,1fr);max-width:250px}
+  .rev-photo{position:relative;display:block;width:100%;aspect-ratio:1/1;padding:0;border:1px solid var(--line-soft);border-radius:12px;overflow:hidden;background:var(--surface);cursor:zoom-in;transition:border-color .15s}
+  .rev-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .2s ease}
+  .rev-photo:hover{border-color:var(--primary)}
+  .rev-photo:hover img{transform:scale(1.035)}
+  .rev-photo:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+  .rev-photo::after{
+    content:"";position:absolute;right:6px;bottom:6px;width:24px;height:24px;border-radius:50%;pointer-events:none;
+    background:rgba(11,42,38,.68) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E") center/13px no-repeat;
+  }
+  @media (min-width:720px){
+    .rev-photos[data-count="4"]{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}
+    .rev-photos[data-count="1"]{max-width:300px}
+  }
+
+  /* ---------- 후기 사진 크게 보기 (라이트박스) ---------- */
+  .photo-viewer{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:20px 14px calc(20px + env(safe-area-inset-bottom));opacity:0;transition:opacity .15s ease}
+  .photo-viewer.is-open{opacity:1}
+  .photo-viewer-backdrop{position:absolute;inset:0;background:rgba(8,28,25,.88);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+  .photo-viewer-figure{position:relative;z-index:1;margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:100%}
+  .photo-viewer-figure img{display:block;width:auto;height:auto;max-width:min(92vw,760px);max-height:calc(100vh - 190px);max-height:calc(100dvh - 190px);border-radius:14px;background:var(--surface);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+  .photo-viewer-cap{display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font-size:13.5px;font-weight:700;line-height:1.45;text-align:center;word-break:keep-all}
+  .photo-viewer-nav-row{display:none;align-items:center;gap:12px}
+  .photo-viewer.has-nav .photo-viewer-nav-row{display:inline-flex}
+  .photo-viewer-count{min-width:44px;font-size:12.5px;font-weight:800;color:rgba(255,255,255,.88);font-variant-numeric:tabular-nums}
+  .photo-viewer-nav{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;font-size:22px;line-height:1;display:grid;place-items:center;padding:0 0 3px;cursor:pointer}
+  .photo-viewer-nav:hover{background:rgba(255,255,255,.26)}
+  .photo-viewer-nav:focus-visible,.photo-viewer-close:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .photo-viewer-close{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;font-size:17px;font-weight:800;line-height:1;display:grid;place-items:center;cursor:pointer}
+  .photo-viewer-close:hover{background:rgba(255,255,255,.26)}
+
   /* 2026 생각나래 양천점 수업 시간표 (월~금) — 모바일·데스크톱 공통 시각적 주간 시간표
      1:00~7:00 시간 축 + 월~금 5열, 반 블록은 실제 시작·종료 시각에 비례해 배치 */
   .tt-legend{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;margin:0 0 10px}
@@ -1121,6 +1154,23 @@
   </div>
 </div>
 
+<!-- 후기 사진 크게 보기 (라이트박스) -->
+<div class="photo-viewer" id="photoViewer" hidden role="dialog" aria-modal="true" aria-label="후기 사진 크게 보기">
+  <div class="photo-viewer-backdrop" data-pv-close></div>
+  <figure class="photo-viewer-figure">
+    <img id="photoViewerImg" alt="">
+    <figcaption class="photo-viewer-cap">
+      <span id="photoViewerCap"></span>
+      <span class="photo-viewer-nav-row">
+        <button class="photo-viewer-nav" type="button" data-pv-prev aria-label="이전 사진">‹</button>
+        <span class="photo-viewer-count" id="photoViewerCount" aria-live="polite"></span>
+        <button class="photo-viewer-nav" type="button" data-pv-next aria-label="다음 사진">›</button>
+      </span>
+    </figcaption>
+  </figure>
+  <button class="photo-viewer-close" type="button" data-pv-close aria-label="사진 닫기">✕</button>
+</div>
+
 <!-- ================= MODAL TEMPLATES ================= -->
 
 
@@ -1207,6 +1257,11 @@
         <span class="naver-badge" title="영수증 인증">네이버 방문 인증</span>
       </header>
       <p>생각나래 독서논술을 다니고 있는 5학년이에요. 처음에 생각나래 독서 커리큘럼의 도서 선정과 워크북이 마음에 들어서 아이들을 보내게 되었어요. 5학년 국어 학습에 맞는 특강이었던 비교대조논술을 배우고 학교 국어 수업에서 아이들이 도움을 받았고, 수업시간에 글쓰기를 꼼꼼하게 하고 선생님이 첨삭도 해 주셔서 완성도를 높여주시는 점이 좋았습니다. 무엇보다 자신의 생각을 표현하고 정갈한 글로 적어내는 것에 대한 통쾌함을 느끼는 것 같아요. 독서와 글쓰기 그리고 토론, 비문학&amp;역사 문제집까지 학원을 통해 챙길 수 있어서 엄마로서는 뿌듯합니다. 선생님이 아이들의 수업시간을 알차게 만들어주시려 노력히는 모습이 보여서 꾸준히 다닐 생각입니다.^^</p>
+      <div class="rev-photos" data-count="1">
+        <button type="button" class="rev-photo" data-photo="./assets/reviews/narae-n1.jpg" data-cap="효자둥이맘 · 2026.06.25 · 토론 보드에 의견 붙이기" aria-label="후기 사진 크게 보기 — 효자둥이맘, 토론 보드에 의견 붙이기">
+          <img src="./assets/reviews/narae-n1.jpg" alt="'교실에 CCTV 설치하자' 논제 토론 보드에 의견 쪽지를 붙이는 아이들" loading="lazy" decoding="async">
+        </button>
+      </div>
       <ul class="rev-kw" aria-label="좋았던 점">
         <li>맞춤 지도를 잘해줘요</li>
         <li>선생님이 열정적이에요</li>
@@ -1227,6 +1282,11 @@
         <span class="naver-badge" title="영수증 인증">네이버 방문 인증</span>
       </header>
       <p>초등 4학년 되면서 문해력이랑 글쓰기 역량을 키워주고 싶어서 시작을 했는데 제일 중요한 책읽기를 다시 한번 더 생각하는 계기가 되었습니다. 조금씩 노력하고 나아지는 모습과 선생님의 따뜻한 격려와 칭찬 감사합니다. 생각나래 양천점 화이팅!!</p>
+      <div class="rev-photos" data-count="1">
+        <button type="button" class="rev-photo" data-photo="./assets/reviews/narae-n2.jpg" data-cap="cho**** · 2026.06.25 · 원고지에 글쓰기" aria-label="후기 사진 크게 보기 — cho****, 원고지에 글쓰기">
+          <img src="./assets/reviews/narae-n2.jpg" alt="원고지에 글을 쓰는 학생과 펼친 교재·워크북" loading="lazy" decoding="async">
+        </button>
+      </div>
       <ul class="rev-kw" aria-label="좋았던 점">
         <li>맞춤 지도를 잘해줘요</li>
         <li>선생님이 열정적이에요</li>
@@ -1273,6 +1333,11 @@
 무엇보다 아이가 쓴 시도 시집에 담겨 작은 시인도 되어보고 너무나도 꼼꼼하게 지도해주시는 선생님 덕분에 너무 다양한 경험을 주는 생각나래가 참 저혼자 다니기엔 아깝네요!
 역사수업, 토론, 글짓기, 실험관찰, 독해 등등 다양한 수업 커리큘럼이 있다보니 굳이 목동학원가 안가게됩니다!
 정말 정말 추천입니다!!!🫶🏻</p>
+      <div class="rev-photos" data-count="1">
+        <button type="button" class="rev-photo" data-photo="./assets/reviews/narae-n3.jpg" data-cap="빛과소금1 · 2026.05.26 · 수업 도서 '내 안의 작은 빛'" aria-label="후기 사진 크게 보기 — 빛과소금1, 수업 도서 내 안의 작은 빛">
+          <img src="./assets/reviews/narae-n3.jpg" alt="수업 도서 '내 안의 작은 빛' 표지" loading="lazy" decoding="async">
+        </button>
+      </div>
       <ul class="rev-kw" aria-label="좋았던 점">
         <li>맞춤 지도를 잘해줘요</li>
         <li>선생님이 열정적이에요</li>
@@ -1308,6 +1373,14 @@
       </header>
       <p>글밥 많은 책 싫어하거나, 책은 많이 읽지만 내용 파악이나 생각을 표현하기 힘들어하는 아이들에게 강추입니다. 초 저학년을 둘 보내고 있는데 남자아이임에도 불구하고, 학원을 즐겁게 다니고 있습니다. 커리큘럼도 체계적으로 잘 되어 있어 아이가 무엇을 어떻게 배우는지 파악하기도 쉽습니다. 토론을 어려워하고 숫기가 없었지만 이젠 제법 자신의 생각을 쓸 수도, 말하는 부분도 자신감이 생겨나고 있습니다. 틈나면 시인처럼 시를 쓰는데 아이의 시나 글을 보며 아이의 감정까지 엿볼 수 있어 아이를 이해하는 데도 도움 많이 받고 있어 대만족입니다. 쭈욱 함께 하고프네요~!!
 올 해 여름방학 특강~ 과학 실험, 역사 공부~!! 짱이였어요. ^^</p>
+      <div class="rev-photos" data-count="2">
+        <button type="button" class="rev-photo" data-photo="./assets/reviews/narae-n4.jpg" data-cap="qhtjr0307 · 2025.08.27 · 간식을 든 학생" aria-label="후기 사진 크게 보기 — qhtjr0307, 간식을 든 학생">
+          <img src="./assets/reviews/narae-n4.jpg" alt="간식 그릇과 교재를 든 학생" loading="lazy" decoding="async">
+        </button>
+        <button type="button" class="rev-photo" data-photo="./assets/reviews/narae-n5.jpg" data-cap="qhtjr0307 · 2025.08.27 · 활동·만들기 수업" aria-label="후기 사진 크게 보기 — qhtjr0307, 활동·만들기 수업">
+          <img src="./assets/reviews/narae-n5.jpg" alt="활동지·만들기 수업 중인 아이들과 책상 위 교구" loading="lazy" decoding="async">
+        </button>
+      </div>
       <ul class="rev-kw" aria-label="좋았던 점">
         <li>시설이 깔끔해요</li>
         <li>학생과 소통을 잘해요</li>
@@ -1390,6 +1463,11 @@
         <span class="naver-badge" title="영수증 인증">네이버 방문 인증</span>
       </header>
       <p>체험수업하고 아이 등록했어요. 피드백이 꼼꼼해서 놀랐는데 아이도 여기서 국어 공부해보겠다고 해서 기분이 좋았습니다 :)</p>
+      <div class="rev-photos" data-count="1">
+        <button type="button" class="rev-photo" data-photo="./assets/reviews/narae-n6.jpg" data-cap="y디모데 · 2024.10.09 · 교실 책장과 도서" aria-label="후기 사진 크게 보기 — y디모데, 교실 책장과 도서">
+          <img src="./assets/reviews/narae-n6.jpg" alt="교실 책장과 생각나래 도서" loading="lazy" decoding="async">
+        </button>
+      </div>
       <ul class="rev-kw" aria-label="좋았던 점">
         <li>맞춤 지도를 잘해줘요</li>
         <li>수업이 체계적이에요</li>
@@ -1450,6 +1528,11 @@
         <span class="daangn-badge">🥕 당근 후기 · 5.0</span>
       </header>
       <p>“생각나래”는 정보력 부족한 저에겐 처음 들어보는 학원이었어요. 하지만 수업 참여후에는 아이도 저도 대만족하는 경험을 했어요. 사실 저희 아이는 다른 프랜차이즈 글쓰기 학원을 다니고 있었는데 언어부분이 많이 부족한 아이라 뭔가 더 책을 읽고 생각하고 쓰는 부분에서 갈증이 있었어요. 책 내용을 이해하는 정도에서 그치고 생각하거나 표현하는 것을 힘들어하는 아이거든요. 그런데 “생각나래” 수업 한 번 참여한 후 아이가 아침에 일어나 스스로 원고지 글쓰기를 합니다^^ 이정도면 “유레카~!”외쳐야 하는건가요? 생각나래 자체의 READ라는 방식이 저희 아이에게 잘 맞았나 봅니다. 무엇보다도 글쓰는 것에 엉덩이 붙이는게 힘든아이 잘 다뤄주시며 도전과 성취의 경험을 이끌어주신 선생님 감사합니다~</p>
+      <div class="rev-photos" data-count="1">
+        <button type="button" class="rev-photo" data-photo="./assets/reviews/narae-d2.jpg" data-cap="보노보노 · 2024.08.07 · 프레드릭 독후 글쓰기" aria-label="후기 사진 크게 보기 — 보노보노, 프레드릭 독후 글쓰기">
+          <img src="./assets/reviews/narae-d2.jpg" alt="원고지에 쓴 프레드릭 독후 글쓰기" loading="lazy" decoding="async">
+        </button>
+      </div>
       <details class="rev-reply">
         <summary>원장님 답글</summary>
         <div class="rev-reply-body">
@@ -1465,6 +1548,14 @@
         <span class="daangn-badge">🥕 당근 후기 · 5.0</span>
       </header>
       <p>초등학교 저학년인 아들 둘을 키우는 맘입니다. 책과 거리가 먼 엄마. 그러나 아이들은 책과 가까웠으면 하는 바람의 열혈 엄마예요. 아이들이 책을 꾸준히 보기는 하지만 그림책과 학습만화 위주의 독서를 해요. 그나마 그것 역시 책의 내용을 파악한다거나 이해하고는 있는지… 아이가 협조해 주지 않으면 학년에 맞게 잘 읽는지 조차 알 수가 없더라고요. 무슨 생각을 하며 읽는 건지… 최근에 생각나래를 알게 되었는데 선생님과 친구들이 함께 책을 읽고 글쓰기 하는 수업이 있어서 참여해 봤습니다. 첫인상은 다른 학원과 다르다. 일단 아이의 마음을 먼저 읽어 준다. 그렇기 때문에 아이가 부담이나 거부감 없이 책을 읽고 토론에 참여하더라고요. 책상에 앉히는 것만으로도 얼마나 힘드신지 아시죠? 놀랍게 마음을 한번 열고나니 친구들과 술술 책을 읽고 이야기도 나누게 되었어요. 특히 독서와 토론에 그치지 않고 READ라는 방식으로 책의 내용을 다양한 방법으로 생각하고 써보니 구체적인 독후감도 완성해 볼 수 있었어요. 그리고 뜻밖에도 책을 통해 아이 속이야기 감정들을 살짝이라도 엿볼수 있어서 아이의 어려움을 알게되고 개선해 나갈 수 있게 된 점도 너무 좋았습니다. 사춘기 접어들기 전에 생각나래를 알게 되어 어찌나 다행이던지….ㅜㅜ 엄마와 아이가 선생님의 코칭을 잘 따라 꾸준히 독서생활을 하기로 했습니다. 이점이 너무 많아요. 문해력도, 발표력도 키워보고, 단단한 내면도 만들고, 아이와의 관계도 돈독하게 만들어서 사춘기 중2병도 극복해 보려합니다. ^^</p>
+      <div class="rev-photos" data-count="2">
+        <button type="button" class="rev-photo" data-photo="./assets/reviews/narae-d4.jpg" data-cap="글로에 · 2024.08.07 · 둘러앉아 수업·글쓰기" aria-label="후기 사진 크게 보기 — 글로에, 둘러앉아 수업·글쓰기">
+          <img src="./assets/reviews/narae-d4.jpg" alt="여러 아이가 둘러앉아 수업·글쓰기 중인 교실" loading="lazy" decoding="async">
+        </button>
+        <button type="button" class="rev-photo" data-photo="./assets/reviews/narae-d5.jpg" data-cap="글로에 · 2024.08.07 · 분홍 쪽지 손글씨" aria-label="후기 사진 크게 보기 — 글로에, 분홍 쪽지 손글씨">
+          <img src="./assets/reviews/narae-d5.jpg" alt="분홍 쪽지에 쓴 손글씨 '나의 마음을 표현하고 내 마음을 챙겨…'" loading="lazy" decoding="async">
+        </button>
+      </div>
       <details class="rev-reply">
         <summary>원장님 답글</summary>
         <div class="rev-reply-body">
@@ -1480,6 +1571,20 @@
         <span class="daangn-badge">🥕 당근 후기 · 5.0</span>
       </header>
       <p>초등2학년 여자아이예요. 아이가 책 읽는 걸 그래도 좋아하는 편이고, 책내용을 제대로 기억하는지 엄마랑 독서퀴즈 내기, 학교에서 하는 짧은 독후감 정도 써본 아이입니다. 쾌활하고 활동적인 아이라 발표하는 걸 좋아하고 말은 곧잘 하지만 정작 글쓰기를 해본 적은 없어요. 자기의 생각을 글로 표현해본건 줄공책 다섯줄 수준입니다. 근데 생각나래 선생님과 또래친구들과 같은 책을 읽고 R.E.A.D 생각나래의 글쓰기 방법으로 독후활동을 하니 300자는 기본으로 쓰게 되더라구요. 그리고 책을 다양한 방법으로 곱씹어보게 되니 하나의 책이 오래도록 기억에 남는 것 같습니다. 아이가 읽은 책에 대한 생각과 느낌도 알 수 있어서 정말 좋은 수업이었습니다. 이름 그대로 아이가 생각나래를 펼칠 수 있는 것 같아요. 책을 읽고 여러 어휘카드를 선택해서 책에 대한 느낌을 말하게 하는 것도 참 좋은 방법인 것 같아요. 어휘에 대한 뜻 이외에 어휘 자체에 대한 감각을 함께 익힐 수 있어 너무 좋은 시간이었습니다.</p>
+      <div class="rev-photos" data-count="4">
+        <button type="button" class="rev-photo" data-photo="./assets/reviews/narae-d6.jpg" data-cap="투윤니 · 2024.08.06 · '오늘의 감사' 쪽지 쓰기" aria-label="후기 사진 크게 보기 — 투윤니, 오늘의 감사 쪽지 쓰기">
+          <img src="./assets/reviews/narae-d6.jpg" alt="'오늘의 감사' 쪽지에 쓰는 아이" loading="lazy" decoding="async">
+        </button>
+        <button type="button" class="rev-photo" data-photo="./assets/reviews/narae-d9.jpg" data-cap="투윤니 · 2024.08.06 · 감정 어휘 카드" aria-label="후기 사진 크게 보기 — 투윤니, 감정 어휘 카드">
+          <img src="./assets/reviews/narae-d9.jpg" alt="감정 어휘 카드 8장" loading="lazy" decoding="async">
+        </button>
+        <button type="button" class="rev-photo" data-photo="./assets/reviews/narae-d10.jpg" data-cap="투윤니 · 2024.08.06 · '프레드릭' 책과 쪽지" aria-label="후기 사진 크게 보기 — 투윤니, 프레드릭 책과 쪽지">
+          <img src="./assets/reviews/narae-d10.jpg" alt="'프레드릭' 책과 '오늘의 감사' 쪽지" loading="lazy" decoding="async">
+        </button>
+        <button type="button" class="rev-photo" data-photo="./assets/reviews/narae-d11.jpg" data-cap="투윤니 · 2024.08.06 · 책 보며 쪽지 쓰기" aria-label="후기 사진 크게 보기 — 투윤니, 책 보며 쪽지 쓰기">
+          <img src="./assets/reviews/narae-d11.jpg" alt="책을 보며 쪽지에 쓰는 여아" loading="lazy" decoding="async">
+        </button>
+      </div>
       <details class="rev-reply">
         <summary>원장님 답글</summary>
         <div class="rev-reply-body">
@@ -1765,6 +1870,80 @@
     else timer = setTimeout(finish, 170);
   }
 
+  /* ---------------- 후기 사진 크게 보기 (lightbox) ---------------- */
+  var pv = document.getElementById('photoViewer');
+  var pvImg = document.getElementById('photoViewerImg');
+  var pvCap = document.getElementById('photoViewerCap');
+  var pvCount = document.getElementById('photoViewerCount');
+  var pvGroup = [];
+  var pvIndex = 0;
+  var pvLastFocus = null;
+
+  function pvRender(){
+    var btn = pvGroup[pvIndex];
+    if (!btn) return;
+    var img = btn.querySelector('img');
+    pvImg.setAttribute('src', btn.getAttribute('data-photo') || (img ? img.getAttribute('src') : ''));
+    pvImg.alt = img ? img.alt : '';
+    pvCap.textContent = btn.getAttribute('data-cap') || '';
+    pvCount.textContent = pvGroup.length > 1 ? (pvIndex + 1) + ' / ' + pvGroup.length : '';
+    pv.classList.toggle('has-nav', pvGroup.length > 1);
+  }
+
+  function pvOpen(btn){
+    var group = btn.closest('.rev-photos');
+    pvGroup = group ? Array.prototype.slice.call(group.querySelectorAll('.rev-photo')) : [btn];
+    pvIndex = Math.max(0, pvGroup.indexOf(btn));
+    pvLastFocus = document.activeElement;
+    pvRender();
+    pv.hidden = false;
+    requestAnimationFrame(function(){ pv.classList.add('is-open'); });
+    pv.querySelector('.photo-viewer-close').focus();
+  }
+
+  function pvClose(){
+    if (pv.hidden) return;
+    pv.classList.remove('is-open');
+    var finish = function(){
+      pv.hidden = true;
+      pvImg.removeAttribute('src');
+      pvImg.alt = '';
+      if (pvLastFocus && pvLastFocus.focus) { try { pvLastFocus.focus({ preventScroll: true }); } catch (e) { pvLastFocus.focus(); } }
+    };
+    if (reduceMotion) finish();
+    else setTimeout(finish, 150);
+  }
+
+  function pvStep(dir){
+    if (pvGroup.length < 2) return;
+    pvIndex = (pvIndex + dir + pvGroup.length) % pvGroup.length;
+    pvRender();
+  }
+
+  body.addEventListener('click', function(e){
+    var btn = e.target.closest('.rev-photo');
+    if (btn) pvOpen(btn);
+  });
+
+  pv.addEventListener('click', function(e){
+    if (e.target.closest('[data-pv-close]')) { pvClose(); return; }
+    if (e.target.closest('[data-pv-prev]')) { pvStep(-1); return; }
+    if (e.target.closest('[data-pv-next]')) { pvStep(1); return; }
+  });
+
+  var pvTouchX = null, pvTouchY = null;
+  pv.addEventListener('touchstart', function(e){
+    if (e.touches.length !== 1 || pvGroup.length < 2) return;
+    pvTouchX = e.touches[0].clientX; pvTouchY = e.touches[0].clientY;
+  }, { passive: true });
+  pv.addEventListener('touchend', function(e){
+    if (pvTouchX === null || !e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - pvTouchX;
+    var dy = e.changedTouches[0].clientY - pvTouchY;
+    pvTouchX = null; pvTouchY = null;
+    if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.4) pvStep(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
   document.querySelectorAll('[data-modal]').forEach(function(btn){
     btn.addEventListener('click', function(){ openModal(btn.getAttribute('data-modal')); });
   });
@@ -1772,6 +1951,19 @@
     if (e.target.closest('[data-close]')) closeModal();
   });
   document.addEventListener('keydown', function(e){
+    if (!pv.hidden) {
+      if (e.key === 'Escape') { e.preventDefault(); pvClose(); return; }
+      if (e.key === 'ArrowLeft') { pvStep(-1); return; }
+      if (e.key === 'ArrowRight') { pvStep(1); return; }
+      if (e.key === 'Tab') {
+        var pf = Array.prototype.filter.call(pv.querySelectorAll('button'), function(b){ return b.offsetParent !== null; });
+        if (!pf.length) return;
+        var pfirst = pf[0], plast = pf[pf.length - 1];
+        if (e.shiftKey && document.activeElement === pfirst) { e.preventDefault(); plast.focus(); }
+        else if (!e.shiftKey && document.activeElement === plast) { e.preventDefault(); pfirst.focus(); }
+      }
+      return;
+    }
     if (modal.hidden) return;
     if (e.key === 'Escape') { closeModal(); return; }
     if (e.key === 'Tab') {
