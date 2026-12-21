@@ -1,0 +1,1227 @@
+<!doctype html>
+<html lang="ko" data-program="asobi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5FAF9">
+<title>아소비 | Literacy in bloom</title>
+<meta name="description" content="6세~초2 아소비 — 한글 · 한자 · 문해력 · 수학 · 칠교. 양천구 신목동파라곤 인근 Literacy in bloom. 아소비 교실 사진과 수업 안내, 상담 연락처를 확인하세요.">
+<meta property="og:title" content="아소비 | Literacy in bloom">
+<meta property="og:description" content="6세~초2 아소비 · 한글 · 한자 · 문해력 · 수학 · 칠교. 아이의 첫 읽기가 차근차근 자라는 곳.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='%23A8563B'%3E%3Ccircle cx='32' cy='16' r='9'/%3E%3Ccircle cx='32' cy='48' r='9'/%3E%3Ccircle cx='16' cy='32' r='9'/%3E%3Ccircle cx='48' cy='32' r='9'/%3E%3Ccircle cx='21' cy='21' r='8'/%3E%3Ccircle cx='43' cy='21' r='8'/%3E%3Ccircle cx='21' cy='43' r='8'/%3E%3Ccircle cx='43' cy='43' r='8'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='10' fill='%23B8E5E0'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  @font-face{
+    font-family:Jua;
+    src:url('./assets/fonts/Jua-Regular.woff2') format('woff2');
+    font-weight:400; font-style:normal; font-display:swap;
+  }
+
+  /* ============================================================
+     색상 설정 — 색상 코드를 받으면 이 블록의 값만 바꾸면 됩니다.
+     · 기본: --bg / --surface / --primary / --accent / --text
+     · 아소비: --asobi / --asobi-deep / --asobi-soft
+     · 생각나래: --narae / --narae-deep / --narae-soft
+     · 생각나래 과정 카드: --c-sangsang ~ --c-middle
+     ============================================================ */
+  :root{
+    /* 바탕·면 */
+    --bg:#F5FAF9;
+    --surface:#FFFFFF;
+    --surface-soft:#EDF7F5;
+    --surface-warm:#E3F3F0;
+    --topbar-bg:#F5FAF9;
+
+    /* 메인 브랜드 색 */
+    --primary:#0E6D62;
+    --primary-deep:#0A534A;
+    --primary-soft:#D5EFEA;
+    --mint:#B8E5E0;
+
+    /* 포인트 색 */
+    --accent:#A8563B;
+    --accent-deep:#834029;
+    --accent-soft:#FBF0EB;
+
+    /* 글자 */
+    --text:#162B28;
+    --text-soft:#4B6360;
+    --text-muted:#566F6C;
+
+    /* 선·그림자 */
+    --line:#CFE5E1;
+    --line-soft:#E2F0ED;
+    --line-strong:#B8DCD6;
+    --tape:rgba(184,229,224,.8);
+    --shadow-sm:0 2px 8px rgba(11,55,50,.05);
+    --shadow-card:0 8px 22px rgba(11,55,50,.09), 0 1px 3px rgba(11,55,50,.05);
+    --shadow-md:0 14px 30px rgba(11,55,50,.12);
+    --shadow-lg:0 22px 48px rgba(11,55,50,.18);
+
+    /* 프로그램별 색 — 아소비 */
+    --asobi:#3E6B89;
+    --asobi-deep:#2B4E66;
+    --asobi-soft:#D6E8F2;
+
+    /* 프로그램별 색 — 생각나래 */
+    --narae:#0E6D62;
+    --narae-deep:#0A534A;
+    --narae-soft:#B8E5E0;
+
+    /* 생각나래 과정 카드 색 */
+    --c-sangsang:#A8563B; --c-sangsang-soft:#FBF0EB;
+    --c-changyi:#7E621E;  --c-changyi-soft:#F6F1E1;
+    --c-narae:#0E6D62;    --c-narae-soft:#D5EFEA;
+    --c-debate:#3E6B89;   --c-debate-soft:#E7F1F6;
+    --c-history:#75614B;  --c-history-soft:#F2EDE6;
+    --c-middle:#236773;   --c-middle-soft:#E3F2F4;
+
+    /* 별점·샘플 배지 */
+    --star:#C08A2A;
+    --gold-soft:#F7F1E6;
+
+    /* 당근 브랜드 색 */
+    --daangn:#FF6F0F; --daangn-deep:#9A3D00; --daangn-soft:#FFF0E5; --daangn-line:#FFD2B0;
+
+    /* 둥근 모서리 */
+    --radius-xs:8px; --radius-sm:14px; --radius-md:18px; --radius-lg:24px; --radius-pill:999px;
+
+    --font-ui:Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+    --font-title:Jua, Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    color-scheme:light;
+  }
+
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:var(--font-ui); font-size:15px; line-height:1.55;
+    min-height:100vh; overflow-x:hidden; overflow-x:clip;
+    -webkit-font-smoothing:antialiased;
+  }
+  [hidden]{display:none !important}
+  a{color:inherit}
+  button{font:inherit;color:inherit}
+  img{display:block;max-width:100%}
+  p{margin:0}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .skip{position:absolute;left:-999px;top:8px;z-index:200;background:var(--surface);border:2px solid var(--primary);border-radius:12px;padding:10px 16px;font-weight:800;text-decoration:none}
+  .skip:focus{left:8px}
+
+  /* ---------- top bar (sticky) ---------- */
+  .topbar{position:sticky;top:0;z-index:40;background:var(--topbar-bg);border-bottom:1px solid var(--line-soft)}
+  .topbar-inner{max-width:1120px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .logo{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-family:var(--font-title);font-size:19px;color:var(--primary-deep);letter-spacing:.005em;white-space:nowrap}
+  .logo svg{width:24px;height:24px;flex:none;color:var(--accent)}
+  .topnav{display:flex;align-items:center;gap:6px}
+  .topnav a,.topnav button{
+    display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 13px;border-radius:999px;
+    background:var(--surface);border:1px solid var(--line);color:var(--text-soft);
+    font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;cursor:pointer;
+    transition:border-color .15s, color .15s, background .15s;
+  }
+  .topnav a:hover,.topnav button:hover{border-color:var(--primary);color:var(--primary-deep)}
+  .topnav .nav-cta{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:800}
+  .topnav .nav-cta:hover{background:var(--primary-deep);border-color:var(--primary-deep);color:#fff}
+  .topnav .nav-sub{display:none}
+  .topnav a:focus-visible,.topnav button:focus-visible,.logo:focus-visible{outline:3px solid var(--primary);outline-offset:2px;border-radius:999px}
+
+  /* ---------- hero / intro ---------- */
+  .hero{
+    position:relative; padding:18px 0 26px;
+    background:
+      radial-gradient(560px 300px at 92% -10%, var(--mint) 0%, transparent 70%),
+      radial-gradient(520px 280px at 0% 0%, var(--accent-soft) 0%, transparent 68%),
+      linear-gradient(180deg, var(--surface-warm) 0%, var(--bg) 100%);
+  }
+  .hero-inner{max-width:1120px;margin:0 auto;padding:0 16px}
+  .intro{text-align:center;padding-top:4px}
+  .brand-pill{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--surface);border:1px solid var(--line);color:var(--primary-deep);
+    font-weight:800;font-size:12.5px;letter-spacing:.03em;padding:5px 12px;border-radius:999px;
+    box-shadow:var(--shadow-sm);
+  }
+  .brand-pill svg{width:14px;height:14px;color:var(--primary)}
+  h1{
+    font-family:var(--font-title); font-weight:400;
+    font-size:clamp(34px, 9.2vw, 54px); line-height:1.05; margin:9px 0 8px;
+    color:var(--primary-deep); letter-spacing:.005em;
+  }
+  h1 em{font-style:normal;color:var(--accent);display:inline-block;position:relative;white-space:nowrap;padding-bottom:5px}
+  h1 em .squiggle{position:absolute;left:0;right:0;bottom:-3px;width:100%;height:9px;color:var(--accent);overflow:visible}
+  .hero-line{margin:0 auto;font-weight:800;font-size:clamp(15.5px, 4.2vw, 19px);line-height:1.5;color:var(--text);word-break:keep-all}
+  .hero-line b{color:var(--primary);font-weight:800}
+  .hero-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px 10px;margin-top:6px;color:var(--text-soft);font-size:13px;font-weight:600;word-break:keep-all}
+  .hero-loc{
+    display:inline-flex;align-items:center;gap:4px;
+    background:var(--surface);border:1px solid var(--line);padding:2px 10px;
+    border-radius:999px;font-size:12px;font-weight:700;color:var(--text-soft);
+  }
+  .hero-loc svg{width:12px;height:12px;flex:none;color:var(--primary)}
+
+  /* ---------- first-screen program selector ---------- */
+  .picker-wrap{max-width:640px;margin:16px auto 0}
+  .picker-label{text-align:center;font-size:12px;font-weight:700;color:var(--text-muted);margin:0 0 8px;letter-spacing:.01em}
+  .program-picker{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .program-tab{
+    --p:var(--primary); --p-deep:var(--primary-deep); --p-soft:var(--primary-soft);
+    position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:1px;
+    width:100%;min-height:88px;padding:10px 12px 12px;text-align:left;cursor:pointer;
+    border-radius:var(--radius-md);border:1.5px solid var(--line);background:var(--surface);
+    box-shadow:var(--shadow-sm);
+    transition:border-color .16s, background .16s, box-shadow .16s, transform .12s;
+  }
+  .program-tab[data-program="asobi"]{--p:var(--asobi);--p-deep:var(--asobi-deep);--p-soft:var(--asobi-soft)}
+  .program-tab[data-program="narae"]{--p:var(--narae);--p-deep:var(--narae-deep);--p-soft:var(--narae-soft)}
+  .program-tab:hover{border-color:var(--p)}
+  .program-tab:active{transform:scale(.985)}
+  .program-tab:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+  .program-top{display:flex;align-items:center;justify-content:space-between;width:100%;gap:6px}
+  .program-grade{
+    display:inline-flex;align-items:center;min-height:22px;padding:0 8px;border-radius:999px;
+    background:var(--surface-warm);color:var(--text-soft);
+    font-size:11.5px;font-weight:800;letter-spacing:.01em;white-space:nowrap;
+  }
+  .program-check{
+    flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);
+    display:grid;place-items:center;font-size:12px;font-weight:900;line-height:1;color:transparent;
+    transition:background .16s, border-color .16s, color .16s;
+  }
+  .program-name{font-family:var(--font-title);font-weight:400;font-size:23px;line-height:1.15;color:var(--text);letter-spacing:.01em;margin-top:5px}
+  .program-desc{font-size:11.5px;font-weight:600;color:var(--text-muted);line-height:1.4;word-break:keep-all}
+  .program-tab.is-active{
+    background:linear-gradient(180deg, var(--surface) 0%, var(--p-soft) 100%);
+    border-color:var(--p); box-shadow:0 8px 20px rgba(11,55,50,.12);
+  }
+  .program-tab.is-active .program-grade{background:var(--p);color:#fff}
+  .program-tab.is-active .program-check{background:var(--p);border-color:var(--p);color:#fff}
+  .program-tab.is-active .program-name{color:var(--p-deep)}
+  .program-tab.is-active .program-desc{color:var(--text-soft)}
+
+  /* ---------- program panels & polaroid wall ---------- */
+  .program-panel{margin-top:18px}
+  .panel-in{animation:panelIn .22s ease both}
+  @keyframes panelIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .polaroid-grid{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:20px 12px;padding-top:9px;
+  }
+  .polaroid{
+    position:relative;background:var(--surface);border:1px solid var(--line-soft);
+    border-radius:10px;padding:8px 8px 11px;box-shadow:var(--shadow-card);
+    transform:rotate(var(--rot,0deg));
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .polaroid::before{
+    content:"";position:absolute;top:-8px;left:50%;width:52px;height:15px;z-index:2;
+    transform:translateX(-50%) rotate(-1.5deg);border-radius:1px;
+    background:var(--tape);box-shadow:0 1px 2px rgba(60,50,30,.08);
+  }
+  .polaroid:hover,.polaroid:focus-within{transform:translateY(-3px) rotate(0deg);box-shadow:var(--shadow-md)}
+  .polaroid-btn{
+    display:block;width:100%;height:100%;padding:0;margin:0;border:0;background:none;
+    cursor:pointer;text-align:center;text-decoration:none;color:inherit;border-radius:6px;
+  }
+  .polaroid-btn:active{transform:scale(.985)}
+  .polaroid-btn:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+  .photo{position:relative;aspect-ratio:1/1;border-radius:4px;overflow:hidden;background:var(--surface-warm)}
+  .photo>img{width:100%;height:100%;object-fit:cover}
+  .photo svg{display:block;width:100%;height:100%}
+  .photo-badge{
+    position:absolute;left:6px;top:6px;z-index:3;white-space:nowrap;
+    font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;
+    background:var(--surface);color:var(--primary-deep);box-shadow:0 1px 4px rgba(0,0,0,.12);
+  }
+  .photo-badge.sample{background:var(--gold-soft);color:var(--accent-deep)}
+  .photo-go{
+    position:absolute;right:7px;bottom:7px;z-index:3;width:28px;height:28px;border-radius:50%;
+    display:grid;place-items:center;font-weight:800;font-size:15px;line-height:1;
+    background:var(--primary);color:#fff;box-shadow:0 3px 8px rgba(30,50,40,.25);
+  }
+  .photo-go.more{background:var(--surface);color:var(--primary-deep);border:1.5px solid var(--line);font-size:16px}
+  .caption{padding:8px 2px 1px;text-align:center}
+  .caption strong{display:block;font-family:var(--font-title);font-weight:400;font-size:17px;color:var(--text);line-height:1.25}
+  .caption span{display:block;margin-top:2px;font-size:11px;font-weight:600;color:var(--text-muted);line-height:1.4;word-break:keep-all}
+
+  /* subtle, calm polaroid tilts */
+  .p-books{--rot:-.8deg}
+  .p-intro{--rot:.7deg}
+  .p-photos{--rot:.7deg}
+  .p-photos2{--rot:-.5deg}
+  .p-reviews{--rot:-.7deg}
+  .p-timetable{--rot:.5deg}
+
+  /* mini book covers inside the books polaroid */
+  .photo-covers{background:linear-gradient(160deg, var(--surface-warm) 0%, var(--primary-soft) 100%)}
+  .mini-cover{
+    position:absolute;width:46%;aspect-ratio:5/7;border-radius:3px;
+    background-color:transparent;background-image:var(--img);background-size:500% 400%;background-repeat:no-repeat;
+    border:1px solid rgba(255,255,255,.85);
+    box-shadow:0 4px 10px rgba(40,60,45,.24);
+    transform:rotate(var(--r,-4deg));
+  }
+
+  /* ---------- program band ---------- */
+  .band{margin-top:24px}
+  .band-inner{
+    display:flex;flex-direction:column;gap:14px;
+    border:1px solid var(--line);border-radius:var(--radius-lg);padding:20px 18px;
+    background:linear-gradient(135deg, var(--primary-soft) 0%, var(--surface) 68%);
+    box-shadow:var(--shadow-sm);
+  }
+  .program-panel[data-program="asobi"] .band-inner{background:linear-gradient(135deg, var(--asobi-soft) 0%, var(--surface) 68%)}
+  .program-panel[data-program="narae"] .band-inner{background:linear-gradient(135deg, var(--narae-soft) 0%, var(--surface) 68%)}
+  .band-ico{flex:none;width:46px;height:46px;border-radius:14px;background:var(--surface);display:grid;place-items:center;color:var(--primary-deep);box-shadow:var(--shadow-sm)}
+  .band-ico svg{width:26px;height:26px}
+  .band-tag{display:inline-block;font-family:var(--font-ui);font-weight:800;font-size:11px;letter-spacing:.08em;color:var(--primary-deep);background:var(--surface);border:1px solid var(--line-soft);border-radius:999px;padding:3px 10px}
+  .band-text h2{font-family:var(--font-title);font-weight:400;font-size:clamp(20px, 5.2vw, 25px);margin:8px 0 6px;color:var(--text);line-height:1.3;letter-spacing:0}
+  .band-text p{margin:0;color:var(--text-soft);font-size:13.5px;line-height:1.6;word-break:keep-all}
+  .band .btn{width:100%}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:48px;padding:0 22px;border-radius:999px;
+    font-weight:800;font-size:15px;text-decoration:none;border:0;cursor:pointer;
+    transition:background .15s, color .15s, border-color .15s, transform .12s, box-shadow .12s;
+    white-space:nowrap;
+  }
+  .btn.primary{background:var(--primary);color:#fff;box-shadow:0 3px 0 var(--primary-deep)}
+  .btn.primary:hover{background:var(--primary-deep)}
+  .btn.primary:active{transform:translateY(1px);box-shadow:none}
+  .btn:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+
+  /* ---------- switch row ---------- */
+  .switch-row{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:20px;text-align:center}
+  .switch-row p{font-size:12px;font-weight:600;color:var(--text-muted)}
+  .switch-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:44px;padding:0 18px;border-radius:999px;
+    border:1.5px solid var(--line);background:var(--surface);
+    font-size:13.5px;font-weight:800;color:var(--text);cursor:pointer;text-decoration:none;
+    transition:border-color .15s, color .15s;
+  }
+  .switch-btn:hover{border-color:var(--primary);color:var(--primary-deep)}
+  .switch-btn:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+
+  /* ---------- guide + steps ---------- */
+  .guide{max-width:1120px;margin:46px auto 0;padding:0 16px;scroll-margin-top:68px}
+  .guide-head{text-align:center;margin-bottom:26px}
+  .eyebrow{display:inline-block;font-family:var(--font-ui);font-weight:800;font-size:12px;letter-spacing:.06em;color:var(--primary-deep);background:var(--mint);padding:4px 12px;border-radius:999px}
+  .guide h2{font-family:var(--font-title);font-weight:400;font-size:clamp(26px, 6.8vw, 36px);margin:10px 0 8px;color:var(--text);letter-spacing:0}
+  .guide h2 .sep{font-family:var(--font-ui);font-weight:700;color:var(--text-muted);margin:0 .1em}
+  .guide .lead{margin:0 auto;max-width:560px;color:var(--text-soft);font-size:14.5px;line-height:1.65;word-break:keep-all}
+  .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:24px;position:relative}
+  .step{
+    position:relative;background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--radius-md);
+    padding:28px 16px 18px;box-shadow:var(--shadow-sm);text-align:center;
+  }
+  .step .num{
+    position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+    width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+    background:var(--accent);color:#fff;font-family:var(--font-title);font-size:16px;
+    border:2px solid var(--surface);box-shadow:0 2px 6px rgba(36,52,43,.12);
+  }
+  .step.s2 .num{background:var(--primary)}
+  .step.s3 .num{background:var(--narae-deep)}
+  .step .ico{width:52px;height:52px;border-radius:16px;margin:2px auto 10px;display:grid;place-items:center}
+  .step .ico svg{width:28px;height:28px}
+  .step.s1 .ico{background:var(--accent-soft);color:var(--accent-deep)}
+  .step.s2 .ico{background:var(--primary-soft);color:var(--primary-deep)}
+  .step.s3 .ico{background:var(--mint);color:var(--primary-deep)}
+  .step h3{font-family:var(--font-title);font-weight:400;font-size:19px;margin:0 0 6px;color:var(--text)}
+  .step p{margin:0;font-size:13.5px;line-height:1.6;color:var(--text-soft);word-break:keep-all}
+  .step:not(:last-child)::after{
+    content:"→";position:absolute;left:50%;bottom:-23px;transform:translateX(-50%) rotate(90deg);
+    width:24px;height:24px;border-radius:50%;display:none;place-items:center;
+    background:var(--surface);border:1px solid var(--line-soft);color:var(--text-muted);font-weight:800;font-size:13px;
+  }
+
+  /* contact slots */
+  .contacts{display:grid;grid-template-columns:1fr;gap:10px;margin-top:20px}
+  .contact-card{
+    display:flex;align-items:center;gap:12px;
+    background:var(--surface-soft);border:1.5px dashed var(--line-strong);border-radius:16px;padding:12px 14px;
+  }
+  .c-ico{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--gold-soft);color:var(--accent-deep)}
+  .c-ico svg{width:22px;height:22px}
+  .c-txt{min-width:0;flex:1}
+  .c-txt strong{display:block;font-size:14px;color:var(--text);line-height:1.3}
+  .c-txt span{display:block;margin-top:1px;font-size:12px;font-weight:600;color:var(--text-muted);word-break:keep-all}
+  .c-soon{flex:none;font-size:11px;font-weight:800;color:var(--accent-deep);background:var(--gold-soft);border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .contact-hint{text-align:center;margin:14px 0 0;font-size:12.5px;color:var(--text-muted);line-height:1.65;word-break:keep-all}
+  a.contact-card{text-decoration:none;transition:border-color .15s, box-shadow .15s, transform .12s}
+  a.contact-card:hover{border-color:var(--primary);box-shadow:var(--shadow-sm)}
+  a.contact-card:active{transform:scale(.99)}
+  a.contact-card:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+  .contact-card.is-live{border-style:solid;border-color:var(--line);background:var(--surface)}
+  .contact-card.is-live .c-ico{background:var(--primary-soft);color:var(--primary-deep)}
+  .contact-card.is-live .c-txt strong{color:var(--primary-deep)}
+  .contact-card.is-daangn .c-ico{background:var(--daangn-soft);color:var(--daangn-deep)}
+  .contact-card.is-daangn .c-txt strong{color:var(--daangn-deep)}
+  .c-go{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:#fff;font-size:14px;font-weight:800;line-height:1}
+  button.contact-card{width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer}
+  button.contact-card:hover{border-color:var(--primary);box-shadow:var(--shadow-sm)}
+  button.contact-card:active{transform:scale(.99)}
+  button.contact-card:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+  .c-txt span.kakao-id{color:var(--primary-deep);font-weight:700;letter-spacing:.01em;overflow-wrap:anywhere}
+  .c-copy{flex:none;font-size:11px;font-weight:800;color:var(--primary-deep);background:var(--primary-soft);border-radius:999px;padding:4px 10px;white-space:nowrap;transition:background .15s, color .15s}
+  .contact-card.is-copied{border-color:var(--primary);box-shadow:0 0 0 3px rgba(14,109,98,.13)}
+  .contact-card.is-copied .c-ico{background:var(--mint)}
+  .contact-card.is-copied .c-copy{background:var(--primary);color:#fff}
+
+  /* ---------- registration v2 (입회 테스트 → 방문 상담 → 신규 등록) ---------- */
+  .guide-cta{display:flex;justify-content:center;margin:16px 0 0}
+  .guide-cta .btn{padding:0 24px}
+  .step .step-sub{display:block;font-family:var(--font-ui);font-weight:800;font-size:12.5px;color:var(--text-soft);margin-top:3px;letter-spacing:0}
+  .step .step-price{
+    display:inline-flex;align-items:center;margin:0 0 9px;
+    font-size:13px;font-weight:800;color:var(--accent-deep);background:var(--accent-soft);
+    border-radius:999px;padding:3px 12px;font-variant-numeric:tabular-nums;
+  }
+  .step .step-btn{margin-top:12px;width:100%;min-height:44px;padding:0 16px;font-size:13.5px;white-space:normal;line-height:1.3}
+  .step .step-note{margin-top:7px;font-size:11.5px;font-weight:600;color:var(--text-muted)}
+
+  /* ---------- entrance test reservation modal ---------- */
+  .res-card{
+    border:1px solid var(--line);border-radius:var(--radius-md);padding:12px 13px 11px;margin-bottom:10px;
+    background:linear-gradient(150deg, var(--mint) 0%, var(--surface) 70%);
+  }
+  .res-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .res-badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.03em;color:var(--primary-deep);background:var(--surface);border:1px solid var(--line-soft);border-radius:999px;padding:3px 9px}
+  .res-top h3{margin:7px 0 0;font-family:var(--font-title);font-weight:400;font-size:clamp(19px,5vw,23px);line-height:1.25;color:var(--text);letter-spacing:0}
+  .res-top h3 small{font-family:var(--font-ui);font-weight:800;font-size:12.5px;color:var(--text-soft);margin-left:2px}
+  .res-price{flex:none;text-align:right;background:var(--surface);border:1.5px solid var(--primary);border-radius:14px;padding:7px 11px 6px;box-shadow:var(--shadow-sm)}
+  .res-price strong{display:block;font-size:19px;font-weight:900;color:var(--primary-deep);line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .res-price span{display:block;margin-top:1px;font-size:11px;font-weight:700;color:var(--text-muted)}
+  .res-flow{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+  .res-flow li{display:flex;gap:9px;align-items:flex-start;background:rgba(255,255,255,.78);border:1px solid var(--line-soft);border-radius:12px;padding:7px 10px}
+  .res-flow .flow-num{background:var(--primary-soft);color:var(--primary-deep)}
+  .res-flow strong{display:block;font-size:13.5px;color:var(--text);line-height:1.35}
+  .res-flow p{margin:2px 0 0;font-size:12.5px;line-height:1.5;color:var(--text-soft);word-break:keep-all}
+  .track-field{border:0;margin:0 0 8px;padding:0}
+  .track-field legend{padding:0;font-size:13.5px;font-weight:800;color:var(--text);margin-bottom:6px}
+  .track-field legend small{font-weight:600;font-size:12px;color:var(--text-muted);margin-left:4px}
+  .track-options{display:grid;gap:8px}
+  .track-opt{
+    --tp:var(--primary); --tp-soft:var(--primary-soft);
+    position:relative;display:flex;align-items:center;gap:11px;cursor:pointer;
+    background:var(--surface-soft);border:1.5px solid var(--line);border-radius:14px;padding:8px 12px;
+    transition:border-color .15s, background .15s, box-shadow .15s;
+  }
+  .track-opt[data-track="asobi"]{--tp:var(--asobi);--tp-soft:var(--asobi-soft)}
+  .track-opt[data-track="narae"]{--tp:var(--narae);--tp-soft:var(--narae-soft)}
+  .track-opt:hover{border-color:var(--line-strong)}
+  .track-opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+  .track-radio{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line-strong);display:grid;place-items:center;background:var(--surface);transition:border-color .15s, background .15s}
+  .track-radio::after{content:"";width:10px;height:10px;border-radius:50%;background:#fff;transform:scale(0);transition:transform .15s}
+  .track-body{min-width:0;display:flex;flex-direction:column}
+  .track-body strong{font-size:14.5px;color:var(--text);line-height:1.3}
+  .track-body small{font-size:12px;font-weight:600;color:var(--text-muted);line-height:1.4}
+  .track-opt.is-checked,.track-opt:has(input:checked){border-color:var(--tp);background:linear-gradient(180deg, var(--surface) 0%, var(--tp-soft) 100%);box-shadow:0 4px 12px rgba(36,52,43,.08)}
+  .track-opt.is-checked .track-radio,.track-opt:has(input:checked) .track-radio{border-color:var(--tp);background:var(--tp)}
+  .track-opt.is-checked .track-radio::after,.track-opt:has(input:checked) .track-radio::after{transform:scale(1)}
+  .track-opt.is-checked .track-body strong,.track-opt:has(input:checked) .track-body strong{color:var(--tp)}
+  .track-opt.is-checked .track-body small,.track-opt:has(input:checked) .track-body small{color:var(--text-soft)}
+  .track-opt input:focus-visible + .track-radio{outline:3px solid var(--tp);outline-offset:2px}
+  .res-summary{margin:0 0 6px;text-align:center;font-size:12.5px;font-weight:700;color:var(--text-muted)}
+  .res-summary b{color:var(--primary-deep);font-weight:800}
+  .res-pay{margin-top:2px}
+  .res-go{width:100%;min-height:48px;padding:10px 16px;font-size:15px;white-space:normal;line-height:1.35}
+  .res-pay-note{margin:6px 0 0;text-align:center;font-size:11.5px;font-weight:600;color:var(--text-muted);line-height:1.5;word-break:keep-all}
+  .res-notice{
+    margin:10px 0 0;padding:11px 13px;border-radius:13px;
+    background:var(--primary-soft);border:1px dashed var(--line-strong);
+    color:var(--primary-deep);font-size:12.5px;line-height:1.6;word-break:keep-all;
+  }
+  .res-notice strong{display:block;font-size:13px;margin-bottom:2px}
+  .res-place{display:flex;align-items:center;justify-content:center;min-height:36px;margin-top:4px;font-size:12.5px;font-weight:800;color:var(--primary-deep);text-decoration:none;text-align:center}
+  .res-place:hover{text-decoration:underline}
+  .res-place:focus-visible{outline:3px solid var(--primary);outline-offset:2px;border-radius:8px}
+
+  /* ---------- footer ---------- */
+  .site-footer{margin-top:50px;background:var(--surface-warm);border-top:1px solid var(--line);padding:24px 16px calc(28px + env(safe-area-inset-bottom))}
+  .foot-inner{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;color:var(--text-muted);font-size:12.5px;line-height:1.6}
+  .foot-logo{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-title);font-size:21px;color:var(--primary-deep)}
+  .foot-logo svg{width:19px;height:19px;color:var(--accent)}
+  .foot-links a{color:var(--primary-deep);font-weight:800;text-decoration:none;border-bottom:1.5px dashed var(--line-strong);padding-bottom:1px}
+  .foot-links a:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+
+  /* ---------- modal (mobile bottom sheet → desktop dialog) ---------- */
+  body.modal-open{overflow:hidden}
+  .modal{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .16s ease}
+  .modal.is-open{opacity:1}
+  .modal-backdrop{position:absolute;inset:0;background:rgba(11,42,38,.55);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+  .modal-panel{
+    position:relative;width:100%;max-width:620px;max-height:90vh;max-height:90dvh;overflow-y:auto;
+    background:var(--surface);border-radius:24px 24px 0 0;
+    padding:0 18px calc(22px + env(safe-area-inset-bottom));
+    box-shadow:var(--shadow-lg);transform:translateY(26px);transition:transform .2s ease;
+    overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  }
+  .modal.is-open .modal-panel{transform:none}
+  .modal-panel:focus{outline:none}
+  .modal-grip{width:38px;height:4px;border-radius:999px;background:var(--line-strong);margin:8px auto 0}
+  .modal-head{
+    position:sticky;top:0;z-index:4;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+    margin:0 -18px;padding:12px 18px 10px;
+    background:var(--surface);border-bottom:1px solid var(--line-soft);
+  }
+  .modal-kicker{display:inline-block;font-family:var(--font-title);font-size:12px;letter-spacing:.02em;color:var(--primary-deep);background:var(--primary-soft);padding:3px 11px;border-radius:999px}
+  #modalTitle{font-family:var(--font-title);font-weight:400;font-size:clamp(21px, 5.6vw, 27px);margin:7px 0 0;color:var(--text);line-height:1.25;letter-spacing:0}
+  .modal-close{
+    flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);
+    color:var(--text-soft);font-size:17px;font-weight:800;cursor:pointer;display:grid;place-items:center;line-height:1;
+    transition:border-color .15s, color .15s;
+  }
+  .modal-close:hover{border-color:var(--primary);color:var(--primary-deep)}
+  .modal-close:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+  #modalBody{padding-top:12px}
+
+  .modal-lead{margin:0 0 14px;font-size:14.5px;line-height:1.6;color:var(--text-soft);word-break:keep-all}
+  .m-block{border-radius:var(--radius-md);padding:15px 15px 14px;margin-bottom:12px;border:1px solid var(--line);background:var(--surface-soft)}
+  .m-block.m-asobi{background:linear-gradient(160deg, var(--asobi-soft) 0%, var(--surface) 78%);border-color:var(--line)}
+  .m-block-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+  .m-block-head h3{margin:0;font-family:var(--font-title);font-weight:400;font-size:19px;color:var(--text);letter-spacing:0}
+  .pill{font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px}
+  .pill-asobi{background:var(--asobi);color:#fff}
+  .m-block>p{margin:0;font-size:13.5px;line-height:1.62;color:var(--text-soft);word-break:keep-all}
+  .tag-list{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:10px 0 0}
+  .tag-list li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;color:var(--text-soft)}
+
+  .flow-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .flow-list li{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line-soft);border-radius:14px;padding:10px 12px}
+  .flow-num{
+    flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+    background:var(--asobi-soft);color:var(--asobi-deep);font-family:var(--font-title);font-size:14px;margin-top:1px;
+  }
+  .flow-list strong{display:block;font-size:13.5px;color:var(--text);line-height:1.4}
+  .flow-list p{margin:2px 0 0;font-size:12.5px;line-height:1.55;color:var(--text-soft);word-break:keep-all}
+
+  .course-cards{display:grid;grid-template-columns:1fr;gap:10px}
+  .course-card{
+    --cc:var(--c-sangsang); --cc-soft:var(--c-sangsang-soft);
+    background:var(--surface);border:1px solid var(--line-soft);border-left:5px solid var(--cc);
+    border-radius:14px;padding:11px 13px 9px;
+  }
+  .cc-sangsang{--cc:var(--c-sangsang);--cc-soft:var(--c-sangsang-soft)}
+  .cc-changyi{--cc:var(--c-changyi);--cc-soft:var(--c-changyi-soft)}
+  .cc-narae{--cc:var(--c-narae);--cc-soft:var(--c-narae-soft)}
+  .cc-debate{--cc:var(--c-debate);--cc-soft:var(--c-debate-soft)}
+  .cc-history{--cc:var(--c-history);--cc-soft:var(--c-history-soft)}
+  .cc-middle{--cc:var(--c-middle);--cc-soft:var(--c-middle-soft)}
+  .cc-top{display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap}
+  .grade-pill{flex:none;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--cc-soft);color:var(--cc-deep,var(--text))}
+  .cc-sangsang .grade-pill{color:var(--c-sangsang)}
+  .cc-changyi .grade-pill{color:var(--c-changyi)}
+  .cc-narae .grade-pill{color:var(--c-narae)}
+  .cc-debate .grade-pill{color:var(--c-debate)}
+  .cc-history .grade-pill{color:var(--c-history)}
+  .cc-middle .grade-pill{color:var(--c-middle)}
+  .course-card h4{margin:0;font-family:var(--font-title);font-weight:400;font-size:17px;color:var(--text)}
+  .course-card p{margin:0 0 7px;font-size:13px;line-height:1.55;color:var(--text-soft);word-break:keep-all}
+  .cc-link{display:inline-flex;align-items:center;min-height:32px;font-size:12.5px;font-weight:800;color:var(--cc);text-decoration:none;border-bottom:1.5px dashed var(--cc)}
+  .cc-link:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+  .draft-note{
+    margin:12px 0 0;padding:10px 13px;border-radius:12px;
+    background:var(--gold-soft);border:1px dashed var(--line-strong);color:var(--accent-deep);
+    font-size:12.5px;line-height:1.55;word-break:keep-all;
+  }
+  .draft-note.top{margin:0 0 12px}
+  .draft-note b{font-weight:800}
+
+  .photo-gallery{display:grid;gap:12px}
+  .photo-gallery figure{margin:0;border-radius:16px;overflow:hidden;background:var(--surface-soft);border:1px solid var(--line-soft)}
+  .photo-gallery img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+  .photo-gallery figcaption{padding:9px 13px;font-size:12.5px;font-weight:700;color:var(--text-soft);background:var(--surface)}
+
+  /* ---------- 학부모님 후기 (당근 비즈프로필 실제 후기) ---------- */
+  .rev-summary{
+    border:1px solid var(--line);border-radius:var(--radius-md);padding:13px 14px 13px;margin-bottom:12px;
+    background:linear-gradient(160deg, #FFF1E6 0%, var(--surface) 72%);
+  }
+  .rev-summary-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px 10px;flex-wrap:wrap;margin-bottom:8px}
+  .rev-summary-head h3{margin:0;font-family:var(--font-title);font-weight:400;font-size:19px;color:var(--text);letter-spacing:0}
+  .rev-summary-head span{font-size:11.5px;font-weight:700;color:var(--text-muted)}
+  .rev-lead{margin:0;font-size:13px;line-height:1.6;color:var(--text-soft);word-break:keep-all}
+  .rev-links{display:grid;grid-template-columns:1fr;gap:8px;margin-top:11px}
+  .rev-naver-link{
+    display:flex;align-items:center;justify-content:center;gap:5px;min-height:42px;
+    border-radius:999px;border:1.5px solid var(--primary);background:var(--surface);
+    color:var(--primary-deep);font-size:12.5px;font-weight:800;text-decoration:none;text-align:center;
+    transition:background .15s, color .15s;
+  }
+  .rev-naver-link:hover{background:var(--primary);color:#fff}
+  .rev-naver-link:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+  .rev-naver-link.rev-daangn-link{border-color:var(--daangn);color:var(--daangn-deep)}
+  .rev-naver-link.rev-daangn-link:hover{background:var(--daangn-deep);border-color:var(--daangn-deep);color:#fff}
+  .rev-list-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 2px 8px;font-size:11.5px;font-weight:700;color:var(--text-muted)}
+  .rev-list-head b{color:var(--text);font-weight:800;font-size:13px}
+  .review-list{display:grid;gap:10px}
+  .review{margin:0;background:var(--surface-soft);border:1px solid var(--line-soft);border-radius:16px;padding:12px 14px 12px}
+  .review-top{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;margin-bottom:7px}
+  .review-top strong{font-size:13.5px;font-weight:800;color:var(--text);line-height:1.3}
+  .review-top time{font-size:12px;font-weight:700;color:var(--text-muted);font-variant-numeric:tabular-nums;line-height:1.3}
+  .daangn-badge{
+    display:inline-flex;align-items:center;gap:3px;flex:none;margin-left:auto;
+    font-size:10.5px;font-weight:800;color:var(--daangn-deep);background:var(--daangn-soft);border:1px solid var(--daangn-line);
+    border-radius:999px;padding:2px 8px;line-height:1.5;white-space:nowrap;
+  }
+  .review.is-daangn{background:linear-gradient(180deg, #FFF9F4 0%, var(--surface-soft) 100%);border-color:var(--daangn-line)}
+  .review p{margin:0 0 8px;font-size:13.5px;line-height:1.62;color:var(--text);word-break:keep-all;white-space:pre-line}
+  .rev-reply{margin:8px 0 0;border-top:1px dashed var(--line);padding-top:3px}
+  .rev-reply summary{
+    display:inline-flex;align-items:center;gap:5px;min-height:30px;cursor:pointer;list-style:none;
+    font-size:11.5px;font-weight:800;color:var(--primary-deep);
+  }
+  .rev-reply summary::-webkit-details-marker{display:none}
+  .rev-reply summary::after{content:"▾";font-size:10px;line-height:1;transition:transform .15s}
+  .rev-reply[open] summary::after{transform:rotate(180deg)}
+  .rev-reply summary:focus-visible{outline:3px solid var(--primary);outline-offset:2px;border-radius:6px}
+  .rev-reply-body{margin-top:4px;background:var(--surface);border:1px solid var(--line-soft);border-radius:12px;padding:9px 11px 10px}
+  .rev-reply-body small{display:block;font-size:10.5px;font-weight:800;color:var(--text-muted);margin-bottom:3px;font-variant-numeric:tabular-nums}
+  .rev-reply-body p{margin:0;font-size:12.5px;line-height:1.6;color:var(--text-soft);word-break:keep-all;white-space:pre-line}
+
+  /* timetable as mobile-first schedule cards */
+  .sched-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .sched-item{background:var(--surface-soft);border:1px solid var(--line-soft);border-radius:16px;padding:11px 13px 8px}
+  .sched-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+  .sched-head strong{font-family:var(--font-title);font-weight:400;font-size:16.5px;color:var(--text);line-height:1.2}
+  .sched-head small{font-size:11px;font-weight:700;color:var(--text-muted);background:var(--surface);border:1px solid var(--line-soft);border-radius:999px;padding:1px 8px}
+  .sched-days{margin:0;display:grid;gap:0}
+  .sched-days div{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px dashed var(--line)}
+  .sched-days div:first-child{border-top:0}
+  .sched-days dt{font-size:12px;font-weight:700;color:var(--text-soft)}
+  .sched-days dd{margin:0;font-size:12.5px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}
+  .dot-asobi{background:var(--asobi)}
+  .dot-sangsang{background:var(--c-sangsang)}
+  .dot-changyi{background:var(--c-changyi)}
+  .dot-narae{background:var(--c-narae)}
+  .dot-debate{background:var(--c-debate)}
+  .dot-history{background:var(--c-history)}
+  .dot-middle{background:var(--c-middle)}
+
+  /* ---------- responsive (tablet / desktop) ---------- */
+  @media (min-width:600px){
+    .course-cards{grid-template-columns:1fr 1fr}
+    .sched-list{grid-template-columns:1fr 1fr}
+    .contacts{grid-template-columns:repeat(2,1fr)}
+    .photo-gallery{grid-template-columns:1fr 1fr}
+  }
+  @media (min-width:760px){
+    .topbar-inner{padding:11px 24px}
+    .logo{font-size:21px}
+    .logo svg{width:26px;height:26px}
+    .topnav a,.topnav button{min-height:40px;padding:0 16px;font-size:13.5px}
+    .topnav .nav-sub{display:inline-flex}
+    .hero{padding:26px 0 36px}
+    .hero-inner{padding:0 24px}
+    .program-tab{padding:13px 16px 14px;min-height:94px;border-radius:20px}
+    .program-name{font-size:26px;margin-top:6px}
+    .program-desc{font-size:12.5px}
+    .program-grade{font-size:12px;min-height:24px;padding:0 10px}
+    .polaroid-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-top:10px}
+    .polaroid{padding:9px 9px 13px}
+    .caption strong{font-size:19px}
+    .caption span{font-size:11.5px}
+    .p-books{--rot:-1deg}.p-intro{--rot:.9deg}.p-photos{--rot:.9deg}.p-reviews{--rot:-.9deg}.p-timetable{--rot:.7deg}
+    .band-inner{flex-direction:row;align-items:center;gap:18px;padding:22px 24px}
+    .band-text{flex:1;min-width:0}
+    .band .btn{width:auto;flex:none}
+    .guide{margin-top:56px;padding:0 24px}
+    .steps{grid-template-columns:repeat(3,1fr);gap:16px}
+    .step{padding:30px 16px 22px}
+    .step:not(:last-child)::after{display:grid;left:auto;right:-12px;bottom:auto;top:50%;margin-top:-12px;transform:none}
+  }
+  @media (min-width:720px){
+    .modal{align-items:center;padding:24px}
+    .modal-panel{border-radius:24px;max-height:86vh;padding:0 26px 26px;transform:translateY(10px) scale(.98)}
+    .modal.is-open .modal-panel{transform:none}
+    .modal.wide .modal-panel{max-width:800px}
+    .modal-grip{display:none}
+    .modal-head{margin:0 -26px;padding:20px 26px 12px}
+    .modal.wide .course-cards{grid-template-columns:1fr 1fr}
+  }
+  @media (min-width:1000px){
+    .hero-inner{padding:0 32px}
+    .polaroid-grid{gap:24px}
+    .guide{padding:0 32px}
+  }
+  @media (max-width:760px){
+    .logo{font-size:17px;gap:6px}
+    .logo svg{width:21px;height:21px}
+    .topnav a,.topnav button{padding:0 9px;font-size:12px}
+  }
+  @media (max-width:600px){
+    .logo span{display:none}
+    .topbar-inner{padding:8px 12px}
+    .topnav{gap:5px}
+  }
+  @media (max-width:380px){
+    .logo{font-size:15px;gap:5px}
+    .logo svg{width:19px;height:19px}
+    .topnav a,.topnav button{padding:0 8px;font-size:11.5px}
+    .program-tab{padding:9px 10px 11px}
+    .program-name{font-size:21px}
+    .program-desc{font-size:11px}
+    .caption strong{font-size:16px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+
+  /* ---- 아소비 전용 페이지 보정 ---- */
+  @media (min-width:760px){ .contacts{grid-template-columns:repeat(2,1fr)} }
+  @media (min-width:760px){ .polaroid-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px} }
+  @media (min-width:1000px){ .polaroid-grid{gap:18px} }
+  @media (max-width:759px){ .polaroid-grid > .polaroid:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 6px)} }
+  .program-panel .polaroid-grid{margin-top:2px}
+  .asobi-note{margin-top:18px}
+  .asobi-note .tag-list{margin-top:9px}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로가기</a>
+
+<!-- shared svg symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="sym-flower" viewBox="0 0 64 64">
+      <g fill="currentColor">
+        <ellipse cx="32" cy="15" rx="7.5" ry="10"/>
+        <ellipse cx="32" cy="49" rx="7.5" ry="10"/>
+        <ellipse cx="15" cy="32" rx="10" ry="7.5"/>
+        <ellipse cx="49" cy="32" rx="10" ry="7.5"/>
+        <ellipse cx="20" cy="20" rx="7.5" ry="9.5" transform="rotate(-45 20 20)"/>
+        <ellipse cx="44" cy="20" rx="7.5" ry="9.5" transform="rotate(45 44 20)"/>
+        <ellipse cx="20" cy="44" rx="7.5" ry="9.5" transform="rotate(45 20 44)"/>
+        <ellipse cx="44" cy="44" rx="7.5" ry="9.5" transform="rotate(-45 44 44)"/>
+      </g>
+      <circle cx="32" cy="32" r="9.5" fill="#FFFFFF"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="topbar" id="top">
+  <div class="topbar-inner">
+    <a class="logo" href="./index.html" aria-label="Literacy in bloom 첫 화면">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#sym-flower"/></svg>
+      <span>Literacy in bloom</span>
+    </a>
+    <nav class="topnav" aria-label="주요 메뉴">
+      <a class="nav-back" href="./index.html">← 첫 화면</a>
+      <a href="#contact">상담 안내</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= HERO : 아소비 ================= -->
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="hero-inner">
+
+    <div class="intro">
+      <span class="brand-pill">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#sym-flower"/></svg>
+        아소비 · 6세~초2
+      </span>
+      <h1 id="heroTitle">Literacy <em>in bloom<svg class="squiggle" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M3 7 Q 18 1 33 6 T 63 6 T 93 6 T 117 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></em></h1>
+      <p class="hero-line">한글부터 문해력까지, <b>아소비</b>에서 해결</p>
+      <p class="hero-meta">
+        <span>6세~초2 · 한글 · 한자 · 문해력 · 수학 · 칠교</span>
+        <span class="hero-loc">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.6" fill="currentColor"/></svg>
+          양천구 신목동파라곤 인근
+        </span>
+      </p>
+    </div>
+
+    <section class="program-panel panel-in" data-program="asobi" aria-label="6세~초2 아소비 과정 안내">
+      <h2 class="sr-only">6세~초2 아소비 과정 안내</h2>
+
+      <div class="polaroid-grid">
+        <!-- 수업 소개 -->
+        <div class="polaroid p-intro">
+          <button class="polaroid-btn" type="button" data-modal="asobi-intro" aria-haspopup="dialog" aria-label="아소비 수업 소개 – 한글부터 기초 문해력까지">
+            <div class="photo">
+              <svg viewBox="0 0 200 200" role="img" aria-label="한글 글자 카드와 펼친 책, 새싹 일러스트">
+                <defs>
+                  <linearGradient id="gAsobiIntro" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#E7F1F6"/><stop offset="1" stop-color="#FFFFFF"/>
+                  </linearGradient>
+                </defs>
+                <rect width="200" height="200" fill="url(#gAsobiIntro)"/>
+                <circle cx="166" cy="34" r="34" fill="#CFE3EF" opacity=".6"/>
+                <circle cx="28" cy="172" r="30" fill="#B8E5E0" opacity=".55"/>
+                <g font-family="Jua, sans-serif" text-anchor="middle">
+                  <g transform="rotate(-4 72 38)">
+                    <rect x="52" y="18" width="40" height="40" rx="11" fill="#FFFFFF" stroke="#B8D8E4"/>
+                    <text x="72" y="46" font-size="22" fill="#3E6B89">나</text>
+                  </g>
+                  <g transform="rotate(4 134 44)">
+                    <rect x="112" y="22" width="44" height="44" rx="12" fill="#FFFFFF" stroke="#B8D8E4"/>
+                    <text x="134" y="53" font-size="24" fill="#2B4E66">다</text>
+                  </g>
+                </g>
+                <g>
+                  <path d="M34 112 Q70 98 100 110 Q130 98 166 112 L166 158 Q130 144 100 156 Q70 144 34 158 Z" fill="#FFFFFF" stroke="#BFDCD6" stroke-width="1.5"/>
+                  <path d="M100 110 V156" stroke="#BFDCD6" stroke-width="1.5"/>
+                  <path d="M44 121 Q70 111 92 119" stroke="#CFE5E1" stroke-width="3" stroke-linecap="round" fill="none"/>
+                  <path d="M44 133 Q70 123 88 131" stroke="#CFE5E1" stroke-width="3" stroke-linecap="round" fill="none"/>
+                  <path d="M108 119 Q130 111 156 121" stroke="#CFE5E1" stroke-width="3" stroke-linecap="round" fill="none"/>
+                  <path d="M112 131 Q134 123 156 133" stroke="#CFE5E1" stroke-width="3" stroke-linecap="round" fill="none"/>
+                </g>
+                <g>
+                  <path d="M100 109 C100 94 100 84 100 74" stroke="#0E6D62" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+                  <path d="M100 88 C92 80 82 80 76 84 C82 92 92 94 100 88Z" fill="#8FD3C9"/>
+                  <path d="M100 80 C108 72 118 72 124 76 C118 84 108 86 100 80Z" fill="#0E6D62"/>
+                </g>
+              </svg>
+              <span class="photo-badge sample">초안</span>
+              <span class="photo-go more" aria-hidden="true">＋</span>
+            </div>
+            <div class="caption">
+              <strong>수업 소개</strong>
+              <span>한글 · 기초 문해력</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- 교실 모습 1 -->
+        <div class="polaroid p-photos">
+          <button class="polaroid-btn" type="button" data-modal="asobi-photos" aria-haspopup="dialog" aria-label="교실 모습 – 아소비 교실 사진 2장 보기">
+            <div class="photo">
+              <img src="./assets/classroom-1.jpg" alt="아소비 교실 풍경 – 노란 소파와 학습 보드, 원목 교구장" loading="lazy">
+              <span class="photo-badge">교실 사진</span>
+              <span class="photo-go more" aria-hidden="true">＋</span>
+            </div>
+            <div class="caption">
+              <strong>교실 모습</strong>
+              <span>아소비 교실 미리보기</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- 교실 모습 2 -->
+        <div class="polaroid p-photos2">
+          <button class="polaroid-btn" type="button" data-modal="asobi-photos" aria-haspopup="dialog" aria-label="교실 공간 – 아소비 교실 사진 2장 보기">
+            <div class="photo">
+              <img src="./assets/classroom-2.jpg" alt="아소비 교실 – 원목 교구가 놓인 테이블과 한글 낱말 보드" loading="lazy">
+              <span class="photo-badge">교실 사진</span>
+              <span class="photo-go more" aria-hidden="true">＋</span>
+            </div>
+            <div class="caption">
+              <strong>교실 공간</strong>
+              <span>교구 놀이 공간 · 낱말 보드</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- 학부모님 후기 (당근 비즈프로필 최신 후기 1건) -->
+        <div class="polaroid p-reviews">
+          <button class="polaroid-btn" type="button" data-modal="asobi-reviews" aria-haspopup="dialog" aria-label="학부모님 후기 – 당근 실제 후기 1건 보기">
+            <div class="photo">
+              <svg viewBox="0 0 200 200" role="img" aria-label="인용 문장과 당근 후기 표시가 담긴 후기 카드 일러스트">
+                <defs>
+                  <linearGradient id="gRevA" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#FDE7D6"/><stop offset="1" stop-color="#FFFFFF"/>
+                  </linearGradient>
+                </defs>
+                <rect width="200" height="200" fill="url(#gRevA)"/>
+                <circle cx="164" cy="36" r="30" fill="#FFD2B0" opacity=".6"/>
+                <circle cx="32" cy="168" r="28" fill="#D6E8F2" opacity=".7"/>
+                <rect x="32" y="42" width="136" height="116" rx="16" fill="#FFFFFF" stroke="#F5D2B8"/>
+                <text x="44" y="88" font-size="46" font-family="Georgia, 'Times New Roman', serif" fill="#F2B389">“</text>
+                <rect x="62" y="66" width="84" height="22" rx="11" fill="#FFF0E5" stroke="#FFD2B0"/>
+                <circle cx="75" cy="77" r="4.5" fill="#FF6F0F"/>
+                <path d="M75 71.5c1-2 2.5-2.6 4-2.2M75 71.5c-1-2-2.5-2.6-4-2.2" stroke="#4E9A57" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+                <text x="84" y="81" font-size="11" font-family="Jua, sans-serif" fill="#9A3D00">당근 후기</text>
+                <rect x="50" y="102" width="98" height="7" rx="3.5" fill="#F3E4DA"/>
+                <rect x="50" y="116" width="66" height="7" rx="3.5" fill="#F3E4DA"/>
+                <rect x="50" y="130" width="44" height="7" rx="3.5" fill="#F9EDE5"/>
+              </svg>
+              <span class="photo-badge">당근 후기 1건</span>
+              <span class="photo-go more" aria-hidden="true">＋</span>
+            </div>
+            <div class="caption">
+              <strong>학부모님 후기</strong>
+              <span>당근 실제 후기 1건</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- 수업 시간표 -->
+        <div class="polaroid p-timetable">
+          <button class="polaroid-btn" type="button" data-modal="asobi-timetable" aria-haspopup="dialog" aria-label="수업 시간표 – 아소비 요일별 시간표 보기">
+            <div class="photo">
+              <svg viewBox="0 0 200 200" role="img" aria-label="주간 시간표 격자와 시계 일러스트">
+                <defs>
+                  <linearGradient id="gTtA" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#E7F1F6"/><stop offset="1" stop-color="#FFFFFF"/>
+                  </linearGradient>
+                </defs>
+                <rect width="200" height="200" fill="url(#gTtA)"/>
+                <circle cx="30" cy="32" r="28" fill="#CFE3EF" opacity=".65"/>
+                <rect x="34" y="38" width="132" height="124" rx="14" fill="#FFFFFF" stroke="#CFE5E1"/>
+                <rect x="46" y="50" width="108" height="16" rx="6" fill="#E8F2F0"/>
+                <g>
+                  <rect x="46" y="76" width="24" height="18" rx="5" fill="#D2E5EF"/>
+                  <rect x="75" y="76" width="24" height="18" rx="5" fill="#3E6B89"/>
+                  <rect x="104" y="76" width="24" height="18" rx="5" fill="#D2E5EF"/>
+                  <rect x="133" y="76" width="21" height="18" rx="5" fill="#B8E5E0"/>
+                  <rect x="46" y="100" width="24" height="18" rx="5" fill="#D2E5EF"/>
+                  <rect x="75" y="100" width="24" height="18" rx="5" fill="#E4F0EF"/>
+                  <rect x="104" y="100" width="24" height="18" rx="5" fill="#3E6B89"/>
+                  <rect x="133" y="100" width="21" height="18" rx="5" fill="#D5EFEA"/>
+                  <rect x="46" y="124" width="24" height="18" rx="5" fill="#E4F0EF"/>
+                  <rect x="75" y="124" width="24" height="18" rx="5" fill="#B8E5E0"/>
+                  <rect x="104" y="124" width="24" height="18" rx="5" fill="#D2E5EF"/>
+                  <rect x="133" y="124" width="21" height="18" rx="5" fill="#9FD6CE"/>
+                </g>
+                <circle cx="152" cy="150" r="22" fill="#FFFFFF" stroke="#0E6D62" stroke-width="3.5"/>
+                <path d="M152 150 v-10 M152 150 l7 5" stroke="#0A534A" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                <circle cx="152" cy="150" r="2.6" fill="#0A534A"/>
+              </svg>
+              <span class="photo-badge sample">샘플</span>
+              <span class="photo-go more" aria-hidden="true">＋</span>
+            </div>
+            <div class="caption">
+              <strong>수업 시간표</strong>
+              <span>요일 · 시간 안내</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- 아소비 밴드 -->
+      <div class="band">
+        <div class="band-inner">
+          <div class="band-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 20v-7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M12 13c0-4-3-6.4-7.5-6.4 0 4.1 2.8 6.6 7.5 6.4Z" fill="#B8E5E0" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 11c0-3.6 2.6-6.2 7.2-6.2 0 3.8-2.6 6.4-7.2 6.2Z" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="band-text">
+            <span class="band-tag">ASOBI · 6세~초2</span>
+            <h2>한글부터 문해력까지, 아소비에서 해결</h2>
+            <p>첫 읽기를 시작하는 아이에게 맞는 지금의 출발점을 함께 찾아 드립니다. 궁금한 점은 편하게 상담해 보세요.</p>
+          </div>
+          <a class="btn primary" href="#contact">상담 안내 보기</a>
+        </div>
+      </div>
+
+      <!-- 아소비 자료 준비 안내 -->
+      <div class="draft-note asobi-note">
+        <b>아소비 자료 준비 안내</b> · 지금은 <b>교실 사진 2장</b>, 기본 소개 초안, <b>당근 비즈프로필 후기 1건</b>이 들어 있습니다. 아소비 전용 자료가 준비되는 대로 아래 자리를 채워 주세요.
+        <ul class="tag-list">
+          <li>수업 소개 문구 · 실제 커리큘럼으로 교체</li>
+          <li>수업 시간표 · 실제 운영 요일·시간으로 교체</li>
+          <li>아이들 수업 모습 사진 · 초상권 동의 후 추가</li>
+        </ul>
+      </div>
+
+      <div class="switch-row">
+        <p>초3~중3 아이를 찾고 계세요?</p>
+        <a class="switch-btn" href="./saengaknarae.html">생각나래 페이지 보기 <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+  </div>
+</section>
+
+<!-- ================= CONSULTATION ================= -->
+<section class="guide" id="contact" aria-labelledby="guideTitle">
+  <div class="guide-head">
+    <span class="eyebrow">아소비 상담 안내</span>
+    <h2 id="guideTitle">상담 안내</h2>
+    <p class="lead">아이에게 맞는 수업과 시간을 편하게 상담해 보세요. 전화, 카카오톡, 네이버 플레이스, 당근 비즈프로필로 문의하실 수 있습니다.</p>
+  </div>
+
+  <div class="contacts" aria-label="상담 연락처">
+    <!-- 전화 상담 — 지점 안내 페이지(thinknare.com/38)의 학원 전화번호 -->
+    <a class="contact-card is-live" id="phoneCard" href="tel:010-8674-9466" aria-label="전화 상담 · 010-8674-9466 바로 연결">
+      <span class="c-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6.6 3.8c.5-.5 1.4-.5 1.9 0l2 2.1c.5.5.5 1.4 0 1.9l-1.2 1.2c.3 1.3 1.1 2.7 2.6 4.2 1.5 1.5 2.9 2.3 4.2 2.6l1.2-1.2c.5-.5 1.4-.5 1.9 0l2.1 2c.5.5.5 1.4 0 1.9l-.9.9c-.6.6-1.5.9-2.4.7-3.2-.7-6.2-2.4-8.8-5s-4.3-5.6-5-8.8c-.2-.9.1-1.8.7-2.4l.9-.9Z" fill="currentColor" opacity=".22"/><path d="M6.6 3.8c.5-.5 1.4-.5 1.9 0l2 2.1c.5.5.5 1.4 0 1.9l-1.2 1.2c.3 1.3 1.1 2.7 2.6 4.2 1.5 1.5 2.9 2.3 4.2 2.6l1.2-1.2c.5-.5 1.4-.5 1.9 0l2.1 2c.5.5.5 1.4 0 1.9l-.9.9c-.6.6-1.5.9-2.4.7-3.2-.7-6.2-2.4-8.8-5s-4.3-5.6-5-8.8c-.2-.9.1-1.8.7-2.4l.9-.9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </span>
+      <div class="c-txt"><strong>전화 상담</strong><span>010-8674-9466</span></div>
+      <span class="c-go" aria-hidden="true">↗</span>
+    </a>
+    <!-- 카카오톡 상담 — 아이디를 누르면 복사됩니다 -->
+    <button class="contact-card is-live" id="kakaoCard" type="button" aria-label="카카오톡 상담 아이디 literacy_in_bloom 복사하기">
+      <span class="c-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 4.2c-4.4 0-8 2.8-8 6.3 0 2.1 1.3 3.9 3.3 5.1-.1.8-.5 2-.7 2.4-.1.5.2.6.5.4.3-.1 2.2-1.4 3.1-2.1.6.1 1.2.1 1.8.1 4.4 0 8-2.8 8-6.3s-3.6-5.9-8-5.9Z" fill="currentColor" opacity=".22"/><path d="M12 4.2c-4.4 0-8 2.8-8 6.3 0 2.1 1.3 3.9 3.3 5.1-.1.8-.5 2-.7 2.4-.1.5.2.6.5.4.3-.1 2.2-1.4 3.1-2.1.6.1 1.2.1 1.8.1 4.4 0 8-2.8 8-6.3s-3.6-5.9-8-5.9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8.6" cy="10.5" r="1.15" fill="currentColor"/><circle cx="12" cy="10.5" r="1.15" fill="currentColor"/><circle cx="15.4" cy="10.5" r="1.15" fill="currentColor"/></svg>
+      </span>
+      <div class="c-txt"><strong>카카오톡 상담</strong><span class="kakao-id">literacy_in_bloom</span></div>
+      <span class="c-copy" id="kakaoCopyHint" aria-hidden="true">복사</span>
+    </button>
+    <!-- 네이버 플레이스 — 확인된 학원 플레이스 (place 1083686148) -->
+    <a class="contact-card is-live" id="naverPlaceCard" href="https://map.naver.com/p/entry/place/1083686148" target="_blank" rel="noopener">
+      <span class="c-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z" fill="currentColor" opacity=".22"/><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.6" fill="currentColor"/></svg>
+      </span>
+      <div class="c-txt"><strong>네이버 플레이스</strong><span>생각나래 아소비 신목동파라곤학원</span></div>
+      <span class="c-go" aria-hidden="true">↗</span>
+    </a>
+    <!-- 당근 비즈프로필 — 공개 프로필 (local profile 13648073) -->
+    <a class="contact-card is-live is-daangn" id="daangnProfileCard" href="https://www.daangn.com/kr/local-profile/13648073/" target="_blank" rel="noopener">
+      <span class="c-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M13.6 8.2c-1.5-.2-3 .4-4 1.5l-4.6 5.2c-.6.7-.5 1.8.2 2.4l1.9 1.6c.7.6 1.8.5 2.4-.2l4.4-5.4c.9-1.1 1.2-2.6.8-4l-.1-.5-.9-.6Z" fill="currentColor" opacity=".24"/><path d="M13.6 8.2c-1.5-.2-3 .4-4 1.5l-4.6 5.2c-.6.7-.5 1.8.2 2.4l1.9 1.6c.7.6 1.8.5 2.4-.2l4.4-5.4c.9-1.1 1.2-2.6.8-4l-.1-.5-.9-.6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M13.8 8c-.6-1.6-.3-3.2.8-4.4M13.9 8c1.3-1.2 3-1.5 4.6-.9M13.8 8.1c-1.4.3-2.5 1.1-3.2 2.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </span>
+      <div class="c-txt"><strong>당근 비즈프로필</strong><span>별점 5.0 · 실제 후기 6건</span></div>
+      <span class="c-go" aria-hidden="true">↗</span>
+    </a>
+  </div>
+  <span class="sr-only" id="kakaoLive" role="status" aria-live="polite"></span>
+  <p class="contact-hint">전화 상담은 번호를 누르면 바로 연결되고, 카카오톡 상담은 카드를 누르면 아이디가 복사됩니다.<br>위치: 양천구 신목동파라곤 인근 · 정확한 위치와 운영 정보는 네이버 플레이스와 당근 비즈프로필에서 확인하실 수 있어요.</p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="foot-inner">
+    <span class="foot-logo">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#sym-flower"/></svg>
+      Literacy in bloom
+    </span>
+    <span>아소비 · 생각나래 논술학원 · 양천구 신목동파라곤 인근</span>
+    <span class="foot-links"><a href="./index.html">첫 화면</a> · <a href="./saengaknarae.html">생각나래 페이지</a> · <a href="./books/index.html">수업 도서 목록</a> · <a href="#top">맨 위로 ↑</a></span>
+    <span>© 2026 Literacy in bloom</span>
+  </div>
+</footer>
+
+<!-- ================= MODAL ================= -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+    <div class="modal-grip" aria-hidden="true"></div>
+    <div class="modal-head">
+      <div>
+        <span class="modal-kicker" id="modalKicker">수업 소개</span>
+        <h2 id="modalTitle">제목</h2>
+      </div>
+      <button class="modal-close" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ================= MODAL TEMPLATES ================= -->
+<template id="tpl-asobi-intro">
+  <p class="modal-lead">처음 글자를 만나는 6세~초2 친구들이 한글을 부담 없이 떼고, 낱말과 짧은 글을 꾸준히 읽으며 기초 문해력을 다지는 과정입니다.</p>
+  <section class="m-block m-asobi">
+    <div class="m-block-head">
+      <span class="pill pill-asobi">아소비</span>
+      <h3>한글부터 문해력까지</h3>
+    </div>
+    <p>한글을 떼는 데서 멈추지 않고, 낱말의 뜻을 알고 짧은 글을 이해하는 힘까지 차근차근 쌓아 갑니다.</p>
+    <ul class="tag-list">
+      <li>한글 익히기</li><li>또박또박 읽기</li><li>낱말 · 어휘</li><li>문해력 기초</li>
+    </ul>
+  </section>
+  <section class="m-block">
+    <div class="m-block-head">
+      <h3>배우는 내용</h3>
+    </div>
+    <ul class="flow-list">
+      <li><span class="flow-num" aria-hidden="true">1</span><div><strong>한글 익히기</strong><p>자음과 모음부터 낱글자, 받침 있는 글자까지 차근차근 익힙니다.</p></div></li>
+      <li><span class="flow-num" aria-hidden="true">2</span><div><strong>또박또박 읽기</strong><p>짧은 낱말과 문장을 소리 내어 읽으며 읽기에 자신감을 붙입니다.</p></div></li>
+      <li><span class="flow-num" aria-hidden="true">3</span><div><strong>낱말 · 어휘</strong><p>상황에 맞는 낱말을 배우고, 뜻을 자기 말로 설명해 봅니다.</p></div></li>
+      <li><span class="flow-num" aria-hidden="true">4</span><div><strong>문해력 기초</strong><p>짧은 글을 읽고 누가 · 무엇을 · 왜 했는지 찾아 말하고 씁니다.</p></div></li>
+    </ul>
+  </section>
+  <p class="draft-note"><b>초안 안내</b> · 수업 소개 문구는 아소비의 과정 목표를 바탕으로 쓴 초안입니다. 실제 수업 내용에 맞게 다듬어 주세요.</p>
+</template>
+
+<template id="tpl-asobi-photos">
+  <p class="modal-lead">아이들이 공부하는 아소비 교실 공간을 미리 보여 드려요.</p>
+  <div class="photo-gallery">
+    <figure>
+      <img src="./assets/classroom-1.jpg" alt="아소비 교실 – 노란 소파와 학습 보드, 원목 교구장이 있는 공간" loading="lazy">
+      <figcaption>교실 한 켜 · 학습 보드와 소파</figcaption>
+    </figure>
+    <figure>
+      <img src="./assets/classroom-2.jpg" alt="아소비 교실 – 원목 교구가 놓인 테이블과 한글 낱말 보드" loading="lazy">
+      <figcaption>교구 놀이 공간 · 오늘의 낱말 보드</figcaption>
+    </figure>
+  </div>
+  <p class="draft-note"><b>사진 안내</b> · 지금은 교실 공간 사진 2장만 들어 있습니다. 아이들 수업 모습 사진은 초상권 동의를 받은 사진으로 추가해 주세요.</p>
+</template>
+
+<template id="tpl-asobi-reviews">
+  <section class="rev-summary" aria-label="당근 비즈프로필 아소비 후기 요약">
+    <div class="rev-summary-head">
+      <h3>아소비 학부모님 후기</h3>
+      <span>당근 비즈프로필 · 별점 5.0</span>
+    </div>
+    <p class="rev-lead">아소비에 다녀본 학부모님이 당근 비즈프로필에 남겨 주신 최신 후기예요.</p>
+    <div class="rev-links">
+      <a class="rev-naver-link rev-daangn-link" href="https://www.daangn.com/kr/local-profile/13648073/" target="_blank" rel="noopener">당근 비즈프로필에서 보기 <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+  <div class="rev-list-head"><b>아소비 후기 1건</b><span>최신순 · 당근 비즈프로필</span></div>
+  <div class="review-list">
+    <article class="review is-daangn">
+      <header class="review-top">
+        <strong>미스터</strong>
+        <time datetime="2026-12-05">2026.12.05</time>
+        <span class="daangn-badge">🥕 당근 후기 · 5.0</span>
+      </header>
+      <p>어제 진단테스트 받았어요. 잘하고 있는건지 궁금했는데 진단 받고 원장님과 상담하니 마음이 놓였네요. 올해는 여기서 실력 좀 쌓으려고 해요. 학원 같지 않고 공부방처럼 아기자기 좋았어요.</p>
+      <details class="rev-reply">
+        <summary>원장님 답글</summary>
+        <div class="rev-reply-body">
+          <small>2026.12.08</small>
+          <p>다음 해를 준비하며 따뜻한 겨울을 보내보겠습니다. 감사합니다 :)</p>
+        </div>
+      </details>
+    </article>
+  </div>
+</template>
+
+<template id="tpl-asobi-timetable">
+  <p class="draft-note top"><b>샘플 시간표</b> · 아래 시간은 운영 예시입니다. 실제 운영 요일 · 시간으로 수정해 주세요.</p>
+  <ul class="sched-list">
+    <li class="sched-item">
+      <div class="sched-head"><span class="dot dot-asobi"></span><strong>아소비</strong><small>6세 ~ 7세</small></div>
+      <dl class="sched-days">
+        <div><dt>월 ~ 금</dt><dd>14:00 – 15:00</dd></div>
+        <div><dt>토</dt><dd>10:00 – 11:00</dd></div>
+      </dl>
+    </li>
+    <li class="sched-item">
+      <div class="sched-head"><span class="dot dot-asobi"></span><strong>아소비</strong><small>초1 ~ 초2</small></div>
+      <dl class="sched-days">
+        <div><dt>월 ~ 금</dt><dd>15:00 – 16:00</dd></div>
+        <div><dt>토</dt><dd>11:00 – 12:00</dd></div>
+      </dl>
+    </li>
+  </ul>
+  <p class="draft-note">요일과 시간은 학원 일정에 맞게 자유롭게 조정해 주세요.</p>
+</template>
+
+<script>
+(function(){
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------------- 카카오톡 상담 아이디 복사 ---------------- */
+  var kakaoCard = document.getElementById('kakaoCard');
+  if (kakaoCard) {
+    var kakaoHint = document.getElementById('kakaoCopyHint');
+    var kakaoLive = document.getElementById('kakaoLive');
+    var kakaoTimer = null;
+    var KAKAO_ID = 'literacy_in_bloom';
+
+    var kakaoDone = function(ok){
+      kakaoCard.classList.add('is-copied');
+      if (kakaoHint) kakaoHint.textContent = ok ? '복사됨!' : '길게 눌러 복사';
+      if (kakaoLive) kakaoLive.textContent = ok ? '카카오톡 아이디 literacy_in_bloom이 복사되었습니다.' : '복사에 실패했습니다. 아이디 literacy_in_bloom을 길게 눌러 복사해 주세요.';
+      if (kakaoTimer) clearTimeout(kakaoTimer);
+      kakaoTimer = setTimeout(function(){
+        kakaoCard.classList.remove('is-copied');
+        if (kakaoHint) kakaoHint.textContent = '복사';
+        if (kakaoLive) kakaoLive.textContent = '';
+      }, 2000);
+    };
+
+    var fallbackCopy = function(text){
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-999px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    };
+
+    kakaoCard.addEventListener('click', function(){
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(KAKAO_ID).then(
+          function(){ kakaoDone(true); },
+          function(){ kakaoDone(fallbackCopy(KAKAO_ID)); }
+        );
+      } else {
+        kakaoDone(fallbackCopy(KAKAO_ID));
+      }
+    });
+  }
+
+  /* ---------------- modal ---------------- */
+  var modal = document.getElementById('modal');
+  var panel = modal.querySelector('.modal-panel');
+  var body = document.getElementById('modalBody');
+  var kicker = document.getElementById('modalKicker');
+  var titleEl = document.getElementById('modalTitle');
+  var lastFocus = null;
+  var timer = null;
+
+  var META = {
+    'asobi-intro':     { kicker: '아소비 수업 소개', title: '한글부터 기초 문해력까지', tpl: 'tpl-asobi-intro' },
+    'asobi-photos':    { kicker: '교실 모습', title: '아소비 교실 미리보기', tpl: 'tpl-asobi-photos' },
+    'asobi-reviews':   { kicker: '학부모님 후기', title: '아소비 학부모님 후기', tpl: 'tpl-asobi-reviews' },
+    'asobi-timetable': { kicker: '수업 시간표', title: '아소비 요일별 시간표', tpl: 'tpl-asobi-timetable', wide: true }
+  };
+
+  function openModal(name){
+    var m = META[name]; if (!m) return;
+    var tpl = document.getElementById(m.tpl); if (!tpl) return;
+    kicker.textContent = m.kicker;
+    titleEl.textContent = m.title;
+    modal.classList.toggle('wide', !!m.wide);
+    body.innerHTML = '';
+    body.appendChild(tpl.content.cloneNode(true));
+    lastFocus = document.activeElement;
+    if (timer) { clearTimeout(timer); timer = null; }
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    panel.scrollTop = 0;
+    requestAnimationFrame(function(){ modal.classList.add('is-open'); });
+    modal.querySelector('.modal-close').focus();
+  }
+
+  function closeModal(){
+    if (modal.hidden) return;
+    modal.classList.remove('is-open');
+    document.body.classList.remove('modal-open');
+    var finish = function(){
+      modal.hidden = true;
+      body.innerHTML = '';
+      timer = null;
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    };
+    if (reduceMotion) finish();
+    else timer = setTimeout(finish, 170);
+  }
+
+  document.querySelectorAll('[data-modal]').forEach(function(btn){
+    btn.addEventListener('click', function(){ openModal(btn.getAttribute('data-modal')); });
+  });
+  modal.addEventListener('click', function(e){
+    if (e.target.closest('[data-close]')) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if (modal.hidden) return;
+    if (e.key === 'Escape') { closeModal(); return; }
+    if (e.key === 'Tab') {
+      var f = panel.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+})();
+</script>
+</body>
+</html>

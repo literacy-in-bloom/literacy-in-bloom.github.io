@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5FAF9">
+<title>생각나래 도서 목록</title>
+<style>
+  @font-face{
+    font-family:Jua;
+    src:url('../assets/fonts/Jua-Regular.woff2') format('woff2');
+    font-weight:400; font-style:normal; font-display:swap;
+  }
+  :root{
+    --bg:#F5FAF9; --paper:#FFFFFF; --ink:#162B28; --ink2:#4B6360; --ink3:#566F6C; color-scheme:light;
+    --line:#CFE5E1; --green:#0E6D62; --green-deep:#0A534A; --green-soft:#D5EFEA;
+    --accent:#0E6D62; --accent-deep:#0A534A; --accent-soft:#E3F3F0;
+    --mint:#B8E5E0;
+    --primary-deep:#0A534A; --surface-soft:#EDF7F5;
+    --shadow:0 6px 18px rgba(11,55,50,.10);
+    --radius:18px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-size:15px; line-height:1.45; min-height:100vh;
+    padding-bottom:calc(36px + env(safe-area-inset-bottom));
+    overflow-x:hidden;
+    overflow-x:clip;
+  }
+  button{font:inherit;color:inherit}
+  header.hero{
+    position:relative; padding:26px 18px 14px;
+    background:
+      radial-gradient(120px 120px at 88% 12%, var(--mint) 0%, rgba(184,229,224,0) 70%),
+      radial-gradient(150px 150px at 4% 28%, rgba(168,86,59,.12) 0%, rgba(168,86,59,0) 72%),
+      linear-gradient(180deg, #E9F6F3 0%, var(--bg) 100%);
+    overflow:hidden;
+  }
+  .hero-inner{max-width:1100px;margin:0 auto}
+  .hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .back-home{
+    display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;
+    border-radius:999px;background:#fff;border:1.5px solid var(--line);color:var(--ink2);
+    font-size:13px;font-weight:800;text-decoration:none;white-space:nowrap;
+    box-shadow:0 2px 0 var(--line-soft);transition:transform .12s, border-color .15s, color .15s;
+  }
+  .back-home:hover{border-color:var(--green);color:var(--green-deep);transform:translateY(-1px)}
+  .back-home:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+  .brand{
+    display:inline-flex;align-items:center;gap:8px;
+    background:#fff;border:1.5px solid var(--mint);color:var(--green-deep);
+    font-weight:700;font-size:13px;letter-spacing:.02em;
+    padding:6px 12px;border-radius:999px;box-shadow:0 2px 0 var(--primary-soft);
+  }
+  .brand svg{width:16px;height:16px;display:block}
+  h1{
+    font-family:Jua, Pretendard, sans-serif; font-weight:400;
+    font-size:clamp(26px, 7.4vw, 38px); line-height:1.18; margin:12px 0 6px;
+    color:var(--green-deep); letter-spacing:-.01em;
+  }
+  .sub{margin:0 0 14px;color:var(--ink2);font-size:14px}
+  .search-box{
+    display:flex;align-items:center;gap:8px;
+    background:#fff;border:2px solid var(--line);border-radius:999px;
+    padding:0 8px 0 14px; height:50px; box-shadow:0 3px 0 var(--line-soft);
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .search-box:focus-within{border-color:var(--green); box-shadow:0 0 0 4px rgba(14,109,98,.15)}
+  .search-box svg{width:20px;height:20px;flex:none;color:var(--green)}
+  .search-box input{
+    flex:1;min-width:0;border:0;outline:0;background:transparent;
+    font-size:16px;color:var(--ink);height:46px;padding:0;
+  }
+  .search-box input::placeholder{color:#8AA3A0}
+  .search-box input::-webkit-search-cancel-button{display:none}
+  #qclear{
+    flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--surface-soft, #EDF7F5);
+    color:var(--ink2);font-size:20px;line-height:1;cursor:pointer;
+  }
+  #qclear:active{transform:scale(.94)}
+
+  nav.tabs{
+    position:sticky;top:0;z-index:30;
+    background:rgba(245,250,249,.94); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .tabs-scroll{
+    display:flex;gap:8px;overflow-x:auto;padding:10px 16px 10px;
+    max-width:1100px;margin:0 auto;scrollbar-width:none;min-width:0;
+    -webkit-overflow-scrolling:touch;
+  }
+  .tabs-scroll::-webkit-scrollbar{display:none}
+  .tab{
+    flex:none;min-height:44px;padding:9px 16px;border-radius:999px;
+    border:1.5px solid var(--line);background:#fff;color:var(--ink2);
+    font-size:14px;font-weight:700;white-space:nowrap;cursor:pointer;
+    transition:transform .1s, background .15s, color .15s, border-color .15s;
+  }
+  .tab:active{transform:scale(.96)}
+  .tab[aria-selected="true"]{
+    background:var(--accent);border-color:var(--accent);color:#fff;
+    box-shadow:0 3px 0 rgba(10,83,74,.18);
+  }
+
+  main{max-width:1100px;margin:0 auto;padding:14px 16px 8px}
+  .summary{
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;
+    margin:2px 2px 10px;
+  }
+  .summary .big{font-family:Jua, Pretendard, sans-serif;font-size:20px;color:var(--accent-deep)}
+  .summary .small{color:var(--ink2);font-size:13.5px}
+  .chips{
+    display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;margin:0 -2px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .chips::-webkit-scrollbar{display:none}
+  .chips:empty{display:none}
+  .chip{
+    flex:none;min-height:44px;padding:9px 14px;border-radius:999px;
+    border:1.5px solid var(--line);background:#fff;color:var(--ink2);
+    font-size:13.5px;font-weight:600;white-space:nowrap;cursor:pointer;
+  }
+  .chip:active{transform:scale(.96)}
+  .chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-deep);font-weight:800}
+
+  section.course{padding:6px 0 10px}
+  .course-head{
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    margin:10px 2px 10px;
+  }
+  .course-head h2{
+    margin:0;font-family:Jua, Pretendard, sans-serif;font-weight:400;
+    font-size:21px;color:var(--ink);letter-spacing:-.01em;
+  }
+  .course-head .grade{
+    font-size:12px;font-weight:700;color:var(--accent-deep);background:var(--accent-soft);
+    padding:3px 9px;border-radius:999px;
+  }
+  .course-head .count{font-size:13px;color:var(--ink3);font-weight:600}
+  .grid{
+    display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:12px;
+  }
+  @media (min-width:560px){ .grid{grid-template-columns:repeat(3, minmax(0,1fr));gap:14px} }
+  @media (min-width:780px){ .grid{grid-template-columns:repeat(4, minmax(0,1fr));gap:16px} }
+  @media (min-width:1020px){ .grid{grid-template-columns:repeat(5, minmax(0,1fr));gap:18px} }
+
+  .card{
+    display:flex;flex-direction:column;text-align:left;width:100%;
+    background:var(--paper);border:1px solid var(--line-soft);border-radius:var(--radius);
+    padding:10px 10px 12px;box-shadow:var(--shadow);cursor:pointer;
+    transition:transform .12s ease, box-shadow .12s ease;
+    min-height:44px;
+  }
+  .card:active{transform:scale(.97);box-shadow:0 2px 8px rgba(11,55,50,.10)}
+  .card:focus-visible, .tab:focus-visible, .chip:focus-visible, .sheet-close:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+  .card:hover{box-shadow:0 10px 22px rgba(11,55,50,.16)}
+  .cover-wrap{
+    position:relative;width:100%;aspect-ratio:5/7;border-radius:12px;overflow:hidden;
+    background:linear-gradient(160deg,#F1F9F7,#E3F3F0);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .cover-wrap{background:#F1F9F7}
+  .sprite{
+    width:100%;height:100%;display:block;background-repeat:no-repeat;
+    background-size:500% 400%;background-color:#F1F9F7;
+  }
+  .num{
+    position:absolute;left:6px;top:6px;min-width:24px;height:24px;padding:0 6px;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,.92);color:var(--accent-deep);
+    border-radius:999px;font-size:12px;font-weight:800;box-shadow:0 1px 4px rgba(0,0,0,.12);
+  }
+  .pair-tag{
+    position:absolute;right:6px;top:6px;padding:2px 7px;border-radius:999px;
+    background:rgba(255,255,255,.92);color:#7E621E;font-size:11px;font-weight:800;
+  }
+  .card .badge{
+    align-self:flex-start;margin:9px 0 4px;padding:2px 8px;border-radius:999px;
+    background:var(--accent-soft);color:var(--accent-deep);
+    font-size:11.5px;font-weight:800;letter-spacing:.01em;
+  }
+  .card .title{
+    font-size:15px;font-weight:800;color:var(--ink);line-height:1.32;
+    margin:0 0 4px; word-break:keep-all; overflow-wrap:anywhere;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .card .author{font-size:12.5px;color:var(--ink2);margin:0;line-height:1.35;overflow-wrap:anywhere}
+  .card .pub{font-size:12px;color:var(--ink3);margin:2px 0 0;line-height:1.35}
+
+  .card.concept .cover-wrap{
+    background:linear-gradient(150deg, var(--accent-soft) 0%, var(--mint) 100%);
+    padding:12px;align-items:flex-end;justify-content:flex-start;
+  }
+  .topic-inner{display:flex;flex-direction:column;gap:6px}
+  .topic-tag{
+    align-self:flex-start;background:var(--accent);color:#fff;font-size:11px;font-weight:800;
+    padding:2px 8px;border-radius:999px;
+  }
+  .topic-title{
+    font-family:Jua, Pretendard, sans-serif;font-size:19px;line-height:1.25;
+    color:var(--accent-deep);word-break:keep-all;
+  }
+  .card.concept .badge{background:var(--mint);color:var(--primary-deep, #0A534A)}
+
+  .note{
+    margin:12px 0 4px;padding:14px 16px;border-radius:16px;
+    background:#FBF3EC;border:1.5px dashed #D9B8A7;color:#834029;font-size:13.5px;line-height:1.55;
+  }
+  .note strong{font-weight:800}
+  .note.green{background:var(--green-soft);border-color:var(--mint);color:var(--primary-deep, #0A534A)}
+
+  .empty{
+    text-align:center;padding:48px 16px 32px;color:var(--ink2);
+  }
+  .empty .big{font-family:Jua, Pretendard, sans-serif;font-size:22px;color:var(--ink);margin-bottom:6px}
+  .empty button{
+    margin-top:14px;min-height:44px;padding:10px 20px;border-radius:999px;border:0;
+    background:var(--green);color:#fff;font-weight:800;font-size:15px;cursor:pointer;
+  }
+
+  footer{
+    max-width:1100px;margin:22px auto 0;padding:18px 18px 0;
+    border-top:1px solid var(--line);color:var(--ink3);font-size:12.5px;text-align:center;
+  }
+
+  /* detail sheet */
+  .sheet{
+    position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;
+    background:rgba(11,42,38,.52); padding:0;
+  }
+  .sheet[hidden]{display:none}
+  .sheet-card{
+    width:100%;max-width:520px;max-height:88vh;overflow-y:auto;
+    background:#FFFFFF;border-radius:24px 24px 0 0;
+    padding:0 20px calc(22px + env(safe-area-inset-bottom));
+    box-shadow:0 -8px 30px rgba(11,55,50,.2);
+    animation:up .22s ease-out;
+  }
+  @keyframes up{from{transform:translateY(28px);opacity:.4}to{transform:none;opacity:1}}
+  .sheet-top{
+    position:sticky;top:0;background:#FFFFFF;padding:14px 0 8px;display:flex;justify-content:flex-end;
+  }
+  .sheet-close{
+    min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;
+    font-weight:800;font-size:14px;color:var(--ink2);cursor:pointer;
+  }
+  .sheet-body{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+  .sheet-cover{
+    width:min(64vw, 250px);aspect-ratio:5/7;border-radius:14px;overflow:hidden;
+    background:#F1F9F7;box-shadow:0 10px 24px rgba(11,55,50,.18);margin-bottom:8px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .sheet-cover .sprite{width:100%;height:100%}
+  .sheet-cover.concept{background:linear-gradient(150deg,var(--accent-soft),var(--mint));padding:16px}
+  .sheet-course{
+    display:inline-flex;gap:6px;align-items:center;background:var(--accent-soft);color:var(--accent-deep);
+    font-size:12.5px;font-weight:800;padding:4px 11px;border-radius:999px;
+  }
+  .sheet-title{font-family:Jua, Pretendard, sans-serif;font-weight:400;font-size:24px;line-height:1.28;margin:6px 0 2px;color:var(--ink);word-break:keep-all}
+  .sheet-author{font-size:15px;color:var(--ink2);font-weight:600}
+  .sheet-pub{font-size:14px;color:var(--ink3)}
+  .sheet-note{
+    margin-top:8px;font-size:13px;color:#834029;background:#FBF3EC;border-radius:12px;padding:8px 12px;
+  }
+  .sheet-desc{margin-top:6px;font-size:13px;color:var(--ink3)}
+  @media (min-width:700px){
+    .sheet{align-items:center;padding:24px}
+    .sheet-card{border-radius:24px;padding-bottom:24px}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <span class="brand">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H10c1.1 0 2 .9 2 2v13c0-.8-.7-1.5-1.5-1.5H5.5C4.7 17.5 4 16.8 4 16V5.5Z" fill="#B8E5E0"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H14c-1.1 0-2 .9-2 2v13c0-.8.7-1.5 1.5-1.5h5c.8 0 1.5-.7 1.5-1.5V5.5Z" fill="#0E6D62"/></svg>
+        생각나래
+      </span>
+      <a class="back-home" href="../saengaknarae.html">← 생각나래로 돌아가기</a>
+    </div>
+    <h1>학년별 도서 목록</h1>
+    <p class="sub">우리 아이가 배우는 책, 학년과 과정별로 한눈에 확인하세요.</p>
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.2 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="도서명 · 작가 · 출판사 검색" autocomplete="off" enterkeyhint="search" aria-label="도서 검색">
+      <button id="qclear" type="button" aria-label="검색어 지우기" hidden>×</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="학년별 과정">
+  <div class="tabs-scroll" id="tabs" role="tablist"></div>
+</nav>
+
+<main id="main">
+  <div class="summary" id="summary"></div>
+  <div class="chips" id="chips"></div>
+  <div id="content"></div>
+</main>
+
+<footer>
+  생각나래 · 학부모님을 위한 학년별 도서 목록<br>
+  도서 정보와 표지는 실제 출간본을 기준으로 정리했습니다.<br>
+  <a class="back-home" style="margin-top:12px" href="../index.html">← Literacy in bloom 첫 화면으로</a>
+</footer>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="도서 상세">
+  <div class="sheet-card" id="sheetCard">
+    <div class="sheet-top"><button class="sheet-close" id="sheetClose" type="button">닫기</button></div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+
+<script>
+const BOOKS = [{"i":0,"tab":"sangsang","course":"상상 1호","num":1,"title":"발가락","author":"이보나 흐미엘레프스카","publisher":"논장","kind":"book","note":"","img":"covers/sheet0.jpg","bgx":0.0,"bgy":0.0},{"i":1,"tab":"sangsang","course":"상상 1호","num":2,"title":"슬퍼하는 나무","author":"이태준","publisher":"예림당","kind":"book","note":"","img":"covers/sheet0.jpg","bgx":25.0,"bgy":0.0},{"i":2,"tab":"sangsang","course":"상상 1호","num":3,"title":"무지개 물고기","author":"마르쿠스 피스터","publisher":"시공주니어","kind":"book","note":"","img":"covers/sheet0.jpg","bgx":50.0,"bgy":0.0},{"i":3,"tab":"sangsang","course":"상상 1호","num":4,"title":"해와 달이 된 오누이","author":"전래동화","publisher":"교원","kind":"book","note":"","img":"covers/sheet0.jpg","bgx":75.0,"bgy":0.0},{"i":4,"tab":"sangsang","course":"상상 2호","num":5,"title":"책이 꼼지락 꼼지락","author":"김성범","publisher":"아이미래","kind":"book","note":"","img":"covers/sheet0.jpg","bgx":100.0,"bgy":0.0},{"i":5,"tab":"sangsang","course":"상상 2호","num":6,"title":"라푼첼","author":"그림 형제","publisher":"시공주니어","kind":"book","note":"","img":"covers/sheet0.jpg","bgx":0.0,"bgy":33.333},{"i":6,"tab":"sangsang","course":"상상 2호","num":7,"title":"짧은 귀 토끼","author":"다원시","publisher":"고래 이야기","kind":"book","note":"","img":"covers/sheet0.jpg","bgx":25.0,"bgy":33.333},{"i":7,"tab":"sangsang","course":"상상 2호","num":8,"title":"개구리가 알을 낳았어","author":"이성실","publisher":"다섯수레","kind":"book","note":"","img":"covers/sheet0.jpg","bgx":50.0,"bgy":33.333},{"i":8,"tab":"sangsang","course":"상상 3호","num":9,"title":"감기 걸린 날","author":"김동수","publisher":"보림","kind":"book","note":"","img":"covers/sheet0.jpg","bgx":75.0,"bgy":33.333},{"i":9,"tab":"sangsang","course":"상상 3호","num":10,"title":"개와 고양이","author":"김중철","publisher":"웅진주니어","kind":"book","note":"","img":"covers/sheet0.jpg","bgx":100.0,"bgy":33.333},{"i":10,"tab":"sangsang","course":"상상 3호","num":11,"title":"너는 특별하단다","author":"맥스 루카도","publisher":"고슴도치","kind":"book","note":"","img":"covers/sheet0.jpg","bgx":0.0,"bgy":66.667},{"i":11,"tab":"sangsang","course":"상상 3호","num":12,"title":"똥벼락","author":"김회경","publisher":"사계절","kind":"book","note":"","img":"covers/sheet0.jpg","bgx":25.0,"bgy":66.667},{"i":12,"tab":"sangsang","course":"상상 4호","num":13,"title":"재주 많은 다섯 친구","author":"양재홍","publisher":"보림","kind":"book","note":"","img":"covers/sheet0.jpg","bgx":50.0,"bgy":66.667},{"i":13,"tab":"sangsang","course":"상상 4호","num":14,"title":"수박 수영장","author":"안녕달","publisher":"창비","kind":"book","note":"","img":"covers/sheet0.jpg","bgx":75.0,"bgy":66.667},{"i":14,"tab":"sangsang","course":"상상 4호","num":15,"title":"파란 의자","author":"클로드 부종","publisher":"비룡소","kind":"book","note":"","img":"covers/sheet0.jpg","bgx":100.0,"bgy":66.667},{"i":15,"tab":"sangsang","course":"상상 4호","num":16,"title":"고릴라","author":"앤서니 브라운","publisher":"비룡소","kind":"book","note":"","img":"covers/sheet0.jpg","bgx":0.0,"bgy":100.0},{"i":16,"tab":"sangsang","course":"상상 5호","num":17,"title":"강아지똥","author":"권정생","publisher":"길벗어린이","kind":"book","note":"","img":"covers/sheet0.jpg","bgx":25.0,"bgy":100.0},{"i":17,"tab":"sangsang","course":"상상 5호","num":18,"title":"줄무늬가 생겼어요","author":"데이빗 섀논","publisher":"비룡소","kind":"book","note":"","img":"covers/sheet0.jpg","bgx":50.0,"bgy":100.0},{"i":18,"tab":"sangsang","course":"상상 5호","num":19,"title":"반쪽이","author":"이미애","publisher":"보림","kind":"book","note":"","img":"covers/sheet0.jpg","bgx":75.0,"bgy":100.0},{"i":19,"tab":"sangsang","course":"상상 5호","num":20,"title":"이건 내 모자가 아니야","author":"존 클라센","publisher":"시공주니어","kind":"book","note":"","img":"covers/sheet0.jpg","bgx":100.0,"bgy":100.0},{"i":20,"tab":"sangsang","course":"상상 6호","num":21,"title":"비클의 모험","author":"댄 샌탓","publisher":"아르볼","kind":"book","note":"","img":"covers/sheet1.jpg","bgx":0.0,"bgy":0.0},{"i":21,"tab":"sangsang","course":"상상 6호","num":22,"title":"달샤베트","author":"백희나","publisher":"스토리보울","kind":"book","note":"","img":"covers/sheet1.jpg","bgx":25.0,"bgy":0.0},{"i":22,"tab":"sangsang","course":"상상 6호","num":23,"title":"깃털 없는 기러기 보르카","author":"존 버닝햄","publisher":"비룡소","kind":"book","note":"","img":"covers/sheet1.jpg","bgx":50.0,"bgy":0.0},{"i":23,"tab":"sangsang","course":"상상 6호","num":24,"title":"종이 봉지 공주","author":"로버트 먼치","publisher":"비룡소","kind":"book","note":"","img":"covers/sheet1.jpg","bgx":75.0,"bgy":0.0},{"i":24,"tab":"sangsang","course":"상상 9호","num":1,"title":"알사탕","author":"백희나","publisher":"책 읽는 곰","kind":"book","note":"","img":"covers/sheet1.jpg","bgx":100.0,"bgy":0.0},{"i":25,"tab":"sangsang","course":"상상 9호","num":2,"title":"친구가 올까?","author":"우치다 린타로","publisher":"주니어랜덤","kind":"book","note":"","img":"covers/sheet1.jpg","bgx":0.0,"bgy":33.333},{"i":26,"tab":"sangsang","course":"상상 9호","num":3,"title":"단추 수프","author":"오브리 데이비스","publisher":"국민서관","kind":"book","note":"","img":"covers/sheet1.jpg","bgx":25.0,"bgy":33.333},{"i":27,"tab":"sangsang","course":"상상 9호","num":4,"title":"고함쟁이 엄마","author":"유타 바우어","publisher":"비룡소","kind":"book","note":"","img":"covers/sheet1.jpg","bgx":50.0,"bgy":33.333},{"i":28,"tab":"sangsang","course":"상상 10호","num":5,"title":"견우와 직녀","author":"이미애","publisher":"보림","kind":"book","note":"","img":"covers/sheet1.jpg","bgx":75.0,"bgy":33.333},{"i":29,"tab":"sangsang","course":"상상 10호","num":6,"title":"마법에 빠진 말썽꾸러기","author":"이재원","publisher":"길벗어린이","kind":"book","note":"","img":"covers/sheet1.jpg","bgx":100.0,"bgy":33.333},{"i":30,"tab":"sangsang","course":"상상 10호","num":7,"title":"손 큰 할머니의 만두 만들기","author":"채인선","publisher":"재미마주","kind":"book","note":"","img":"covers/sheet1.jpg","bgx":0.0,"bgy":66.667},{"i":31,"tab":"sangsang","course":"상상 10호","num":8,"title":"쌈닭","author":"이춘희","publisher":"언어세상","kind":"book","note":"","img":"covers/sheet1.jpg","bgx":25.0,"bgy":66.667},{"i":32,"tab":"sangsang","course":"상상 11호","num":9,"title":"아모스와 보리스","author":"윌리엄 스타이그","publisher":"시공주니어","kind":"book","note":"","img":"covers/sheet1.jpg","bgx":50.0,"bgy":66.667},{"i":33,"tab":"sangsang","course":"상상 11호","num":10,"title":"토끼와 거북 / 슈퍼거북","author":"라 퐁텐","publisher":"보림","kind":"book","note":"","img":"covers/sheet1.jpg","bgx":75.0,"bgy":66.667},{"i":34,"tab":"sangsang","course":"상상 11호","num":11,"title":"프레드릭","author":"레오 리오니","publisher":"시공주니어","kind":"book","note":"","img":"covers/sheet1.jpg","bgx":100.0,"bgy":66.667},{"i":35,"tab":"sangsang","course":"상상 11호","num":12,"title":"개구리네 한솥밥","author":"백석","publisher":"보림","kind":"book","note":"","img":"covers/sheet1.jpg","bgx":0.0,"bgy":100.0},{"i":36,"tab":"sangsang","course":"상상 12호","num":13,"title":"만희네 집","author":"권윤덕","publisher":"길벗어린이","kind":"book","note":"","img":"covers/sheet1.jpg","bgx":25.0,"bgy":100.0},{"i":37,"tab":"sangsang","course":"상상 12호","num":14,"title":"방귀쟁이 며느리","author":"신세정","publisher":"사계절","kind":"book","note":"","img":"covers/sheet1.jpg","bgx":50.0,"bgy":100.0},{"i":38,"tab":"sangsang","course":"상상 12호","num":15,"title":"아무도 모를 거야, 내가 누군지","author":"김향금","publisher":"보림","kind":"book","note":"","img":"covers/sheet1.jpg","bgx":75.0,"bgy":100.0},{"i":39,"tab":"sangsang","course":"상상 12호","num":16,"title":"아기돼지 세 자매 VS 아기 돼지 삼 형제","author":"프레데릭 스테르","publisher":"파랑새 어린이","kind":"book","note":"","img":"covers/sheet1.jpg","bgx":100.0,"bgy":100.0},{"i":40,"tab":"sangsang","course":"상상 13호","num":17,"title":"눈물 바다","author":"서현","publisher":"사계절","kind":"book","note":"","img":"covers/sheet2.jpg","bgx":0.0,"bgy":0.0},{"i":41,"tab":"sangsang","course":"상상 13호","num":18,"title":"이런 개구리는 처음이야","author":"올가 데 대오스","publisher":"노란 상상","kind":"book","note":"","img":"covers/sheet2.jpg","bgx":25.0,"bgy":0.0},{"i":42,"tab":"sangsang","course":"상상 13호","num":19,"title":"지렁이가 흙 똥을 누었어","author":"이성실","publisher":"다섯수레","kind":"book","note":"","img":"covers/sheet2.jpg","bgx":50.0,"bgy":0.0},{"i":43,"tab":"sangsang","course":"상상 13호","num":20,"title":"훨훨 간다","author":"권정생","publisher":"국민서관","kind":"book","note":"","img":"covers/sheet2.jpg","bgx":75.0,"bgy":0.0},{"i":44,"tab":"sangsang","course":"상상 14호","num":21,"title":"거짓말 같은 이야기","author":"강경수","publisher":"시공주니어","kind":"book","note":"","img":"covers/sheet2.jpg","bgx":100.0,"bgy":0.0},{"i":45,"tab":"sangsang","course":"상상 14호","num":22,"title":"엄마 까투리","author":"권정생","publisher":"낮은산","kind":"book","note":"","img":"covers/sheet2.jpg","bgx":0.0,"bgy":33.333},{"i":46,"tab":"sangsang","course":"상상 14호","num":23,"title":"아씨방 일곱 동무","author":"이영경","publisher":"비룡소","kind":"book","note":"","img":"covers/sheet2.jpg","bgx":25.0,"bgy":33.333},{"i":47,"tab":"sangsang","course":"상상 14호","num":24,"title":"그림 그리는 아이 김홍도","author":"정하섭","publisher":"보림","kind":"book","note":"","img":"covers/sheet2.jpg","bgx":50.0,"bgy":33.333},{"i":48,"tab":"changyi","course":"창의 1호","num":1,"title":"귀 큰 토끼의 고민 상담소","author":"김유","publisher":"시공주니어","kind":"book","note":"","img":"covers/sheet2.jpg","bgx":75.0,"bgy":33.333},{"i":49,"tab":"changyi","course":"창의 1호","num":2,"title":"사자왕 부루부루","author":"후나자키 요시히코","publisher":"시공주니어","kind":"book","note":"","img":"covers/sheet2.jpg","bgx":100.0,"bgy":33.333},{"i":50,"tab":"changyi","course":"창의 1호","num":3,"title":"나는 3학년 2반 7번 애벌레","author":"김원아","publisher":"창비","kind":"book","note":"","img":"covers/sheet2.jpg","bgx":0.0,"bgy":66.667},{"i":51,"tab":"changyi","course":"창의 1호","num":4,"title":"꺼벙이 억수","author":"윤수천","publisher":"좋은책어린이","kind":"book","note":"","img":"covers/sheet2.jpg","bgx":25.0,"bgy":66.667},{"i":52,"tab":"changyi","course":"창의 2호","num":5,"title":"아낌없이 주는 나무","author":"셸 실버스타인","publisher":"시공주니어","kind":"book","note":"","img":"covers/sheet2.jpg","bgx":50.0,"bgy":66.667},{"i":53,"tab":"changyi","course":"창의 2호","num":6,"title":"잔소리 없는 날","author":"안네마리 노르드맨","publisher":"보물창고","kind":"book","note":"","img":"covers/sheet2.jpg","bgx":75.0,"bgy":66.667},{"i":54,"tab":"changyi","course":"창의 2호","num":7,"title":"마법의 설탕 두 조각","author":"미카엘 엔데","publisher":"한길사","kind":"book","note":"","img":"covers/sheet2.jpg","bgx":100.0,"bgy":66.667},{"i":55,"tab":"changyi","course":"창의 2호","num":8,"title":"책 먹는 여우","author":"프란치스카 비어만","publisher":"주니어김영사","kind":"book","note":"","img":"covers/sheet2.jpg","bgx":0.0,"bgy":100.0},{"i":56,"tab":"changyi","course":"창의 3호","num":9,"title":"오늘은 용돈 받는 날","author":"연유진","publisher":"풀빛","kind":"book","note":"","img":"covers/sheet2.jpg","bgx":25.0,"bgy":100.0},{"i":57,"tab":"changyi","course":"창의 3호","num":10,"title":"깊은 밤 필통 안에서","author":"길상효","publisher":"비룡소","kind":"book","note":"","img":"covers/sheet2.jpg","bgx":50.0,"bgy":100.0},{"i":58,"tab":"changyi","course":"창의 3호","num":11,"title":"아빠 냄새","author":"추경숙","publisher":"책고래","kind":"book","note":"","img":"covers/sheet2.jpg","bgx":75.0,"bgy":100.0},{"i":59,"tab":"changyi","course":"창의 3호","num":12,"title":"삼백이의 칠일장 1","author":"천효정","publisher":"문학동네어린이","kind":"book","note":"","img":"covers/sheet2.jpg","bgx":100.0,"bgy":100.0},{"i":60,"tab":"changyi","course":"창의 4호","num":13,"title":"목기린 씨, 타세요!","author":"이은정","publisher":"창비","kind":"book","note":"","img":"covers/sheet3.jpg","bgx":0.0,"bgy":0.0},{"i":61,"tab":"changyi","course":"창의 4호","num":14,"title":"장영실","author":"고정욱","publisher":"산하","kind":"book","note":"","img":"covers/sheet3.jpg","bgx":25.0,"bgy":0.0},{"i":62,"tab":"changyi","course":"창의 4호","num":15,"title":"진지한 씨와 유령 선생","author":"다카도노 호오코","publisher":"시공주니어","kind":"book","note":"","img":"covers/sheet3.jpg","bgx":50.0,"bgy":0.0},{"i":63,"tab":"changyi","course":"창의 4호","num":16,"title":"걱정 세탁소","author":"홍민정","publisher":"좋은책어린이","kind":"book","note":"","img":"covers/sheet3.jpg","bgx":75.0,"bgy":0.0},{"i":64,"tab":"changyi","course":"창의 5호","num":17,"title":"수탉이 알을 낳았대","author":"윤영선","publisher":"바람의 아이들","kind":"book","note":"","img":"covers/sheet3.jpg","bgx":100.0,"bgy":0.0},{"i":65,"tab":"changyi","course":"창의 5호","num":18,"title":"겁보만보","author":"김유","publisher":"책읽는곰","kind":"book","note":"","img":"covers/sheet3.jpg","bgx":0.0,"bgy":33.333},{"i":66,"tab":"changyi","course":"창의 5호","num":19,"title":"종이밥","author":"김중미","publisher":"낮은산","kind":"book","note":"","img":"covers/sheet3.jpg","bgx":25.0,"bgy":33.333},{"i":67,"tab":"changyi","course":"창의 5호","num":20,"title":"이선비, 한양에 가다","author":"세계로","publisher":"아이세움","kind":"book","note":"","img":"covers/sheet3.jpg","bgx":50.0,"bgy":33.333},{"i":68,"tab":"changyi","course":"창의 6호","num":21,"title":"꽝 없는 뽑기 기계","author":"곽유진","publisher":"비룡소","kind":"book","note":"","img":"covers/sheet3.jpg","bgx":75.0,"bgy":33.333},{"i":69,"tab":"changyi","course":"창의 6호","num":22,"title":"화요일의 두꺼비","author":"러셀 에릭","publisher":"사계절","kind":"book","note":"","img":"covers/sheet3.jpg","bgx":100.0,"bgy":33.333},{"i":70,"tab":"changyi","course":"창의 6호","num":23,"title":"조금만 조금만 더","author":"존 레이놀즈가디너","publisher":"웅진주니어","kind":"book","note":"","img":"covers/sheet3.jpg","bgx":0.0,"bgy":66.667},{"i":71,"tab":"changyi","course":"창의 6호","num":24,"title":"까닥 선생 정약용","author":"김기정","publisher":"웅진주니어","kind":"book","note":"","img":"covers/sheet3.jpg","bgx":25.0,"bgy":66.667},{"i":72,"tab":"changyi","course":"창의 7호","num":1,"title":"멋진 여우 씨","author":"로알드 달","publisher":"논장","kind":"book","note":"","img":"covers/sheet3.jpg","bgx":50.0,"bgy":66.667},{"i":73,"tab":"changyi","course":"창의 7호","num":2,"title":"광개토대왕","author":"고정욱","publisher":"산하","kind":"book","note":"","img":"covers/sheet3.jpg","bgx":75.0,"bgy":66.667},{"i":74,"tab":"changyi","course":"창의 7호","num":3,"title":"초대받은 아이들","author":"황선미","publisher":"웅진주니어","kind":"book","note":"","img":"covers/sheet3.jpg","bgx":100.0,"bgy":66.667},{"i":75,"tab":"changyi","course":"창의 7호","num":4,"title":"빈둥빈둥 투닉스 왕","author":"미라 로베","publisher":"시공주니어","kind":"book","note":"","img":"covers/sheet3.jpg","bgx":0.0,"bgy":100.0},{"i":76,"tab":"changyi","course":"창의 8호","num":5,"title":"수학천재","author":"베시 더피","publisher":"크레용하우스","kind":"book","note":"","img":"covers/sheet3.jpg","bgx":25.0,"bgy":100.0},{"i":77,"tab":"changyi","course":"창의 8호","num":6,"title":"비밀 소원","author":"김다노","publisher":"사계절","kind":"book","note":"","img":"covers/sheet3.jpg","bgx":50.0,"bgy":100.0},{"i":78,"tab":"changyi","course":"창의 8호","num":7,"title":"나쁜 어린이표","author":"황선미","publisher":"웅진","kind":"book","note":"","img":"covers/sheet3.jpg","bgx":75.0,"bgy":100.0},{"i":79,"tab":"changyi","course":"창의 8호","num":8,"title":"오늘도 개저녀기는 성균관에 간다","author":"최영희","publisher":"푸른숲주니어","kind":"book","note":"","img":"covers/sheet3.jpg","bgx":100.0,"bgy":100.0},{"i":80,"tab":"changyi","course":"창의 9호","num":9,"title":"양파의 왕따 일기","author":"문선이","publisher":"파랑새","kind":"book","note":"","img":"covers/sheet4.jpg","bgx":0.0,"bgy":0.0},{"i":81,"tab":"changyi","course":"창의 9호","num":10,"title":"오 나의 달고나","author":"신지명","publisher":"낮은산","kind":"book","note":"","img":"covers/sheet4.jpg","bgx":25.0,"bgy":0.0},{"i":82,"tab":"changyi","course":"창의 9호","num":11,"title":"그 여름의 덤더디","author":"이향안","publisher":"시공주니어","kind":"book","note":"","img":"covers/sheet4.jpg","bgx":50.0,"bgy":0.0},{"i":83,"tab":"changyi","course":"창의 9호","num":12,"title":"그 소문 들었어?","author":"하야시 기린","publisher":"천개의 바람","kind":"book","note":"","img":"covers/sheet4.jpg","bgx":75.0,"bgy":0.0},{"i":84,"tab":"changyi","course":"창의 10호","num":13,"title":"칠판에 딱 붙은 아이들","author":"최은옥","publisher":"비룡소","kind":"book","note":"","img":"covers/sheet4.jpg","bgx":100.0,"bgy":0.0},{"i":85,"tab":"changyi","course":"창의 10호","num":14,"title":"별이 된 라이카","author":"박병철","publisher":"한솔수북","kind":"book","note":"","img":"covers/sheet4.jpg","bgx":0.0,"bgy":33.333},{"i":86,"tab":"changyi","course":"창의 10호","num":15,"title":"내 이름은 이강산","author":"신현수","publisher":"스푼북","kind":"book","note":"","img":"covers/sheet4.jpg","bgx":25.0,"bgy":33.333},{"i":87,"tab":"changyi","course":"창의 10호","num":16,"title":"굿모닝 굿모닝","author":"한정영","publisher":"미래아이","kind":"book","note":"","img":"covers/sheet4.jpg","bgx":50.0,"bgy":33.333},{"i":88,"tab":"changyi","course":"창의 10호","num":17,"title":"프린들 주세요","author":"앤드루 크레멘츠","publisher":"사계절","kind":"book","note":"","img":"covers/sheet4.jpg","bgx":75.0,"bgy":33.333},{"i":89,"tab":"changyi","course":"창의 11호","num":18,"title":"왕도둑 호첸플로츠","author":"오트프리트 프로이슬러","publisher":"비룡소","kind":"book","note":"","img":"covers/sheet4.jpg","bgx":100.0,"bgy":33.333},{"i":90,"tab":"changyi","course":"창의 11호","num":19,"title":"일곱 번째 노란 벤치","author":"은영","publisher":"비룡소","kind":"book","note":"","img":"covers/sheet4.jpg","bgx":0.0,"bgy":66.667},{"i":91,"tab":"changyi","course":"창의 11호","num":20,"title":"시간의 책장","author":"김주현","publisher":"만만한책방","kind":"book","note":"","img":"covers/sheet4.jpg","bgx":25.0,"bgy":66.667},{"i":92,"tab":"changyi","course":"비교대조 기본","num":21,"title":"비교, 대조 개념","author":"","publisher":"","kind":"concept","note":"개념 설명 (도서 아님)","img":null,"bgx":0,"bgy":0},{"i":93,"tab":"changyi","course":"비교대조 기본","num":22,"title":"두려움을 담는 봉투","author":"질 티보","publisher":"천개의 바람","kind":"book","note":"","img":"covers/sheet4.jpg","bgx":50.0,"bgy":66.667},{"i":94,"tab":"changyi","course":"비교대조 기본","num":23,"title":"리디아의 정원","author":"데이비드 스몰","publisher":"시공주니어","kind":"book","note":"짝 비교 도서","img":"covers/sheet4.jpg","bgx":75.0,"bgy":66.667},{"i":95,"tab":"changyi","course":"비교대조 기본","num":23,"title":"종이 봉지 공주","author":"로버트 먼치","publisher":"비룡소","kind":"book","note":"짝 비교 도서","img":"covers/sheet4.jpg","bgx":100.0,"bgy":66.667},{"i":96,"tab":"narae","course":"나래 1호","num":1,"title":"길모퉁이 행운돼지","author":"김종렬","publisher":"다림","kind":"book","note":"","img":"covers/sheet4.jpg","bgx":0.0,"bgy":100.0},{"i":97,"tab":"narae","course":"나래 1호","num":2,"title":"기호 3번 안석뽕","author":"진형민","publisher":"창비","kind":"book","note":"","img":"covers/sheet4.jpg","bgx":25.0,"bgy":100.0},{"i":98,"tab":"narae","course":"나래 1호","num":3,"title":"안네의 일기","author":"안네","publisher":"삼성","kind":"book","note":"","img":"covers/sheet4.jpg","bgx":50.0,"bgy":100.0},{"i":99,"tab":"narae","course":"나래 1호","num":4,"title":"푸른 사자 와니니","author":"이현","publisher":"창비","kind":"book","note":"","img":"covers/sheet4.jpg","bgx":75.0,"bgy":100.0},{"i":100,"tab":"narae","course":"나래 2호","num":5,"title":"진짜 도둑","author":"윌리엄 스타이그","publisher":"비룡소","kind":"book","note":"","img":"covers/sheet4.jpg","bgx":100.0,"bgy":100.0},{"i":101,"tab":"narae","course":"나래 2호","num":6,"title":"소리 질러 운동장","author":"진형민","publisher":"창비","kind":"book","note":"","img":"covers/sheet5.jpg","bgx":0.0,"bgy":0.0},{"i":102,"tab":"narae","course":"나래 2호","num":7,"title":"분홍문의 기적","author":"강정연","publisher":"비룡소","kind":"book","note":"","img":"covers/sheet5.jpg","bgx":25.0,"bgy":0.0},{"i":103,"tab":"narae","course":"나래 2호","num":8,"title":"이순신","author":"이재승, 김민중","publisher":"시공주니어","kind":"book","note":"","img":"covers/sheet5.jpg","bgx":50.0,"bgy":0.0},{"i":104,"tab":"narae","course":"나래 3호","num":9,"title":"김정호","author":"오민석","publisher":"주니어랜덤","kind":"book","note":"","img":"covers/sheet5.jpg","bgx":75.0,"bgy":0.0},{"i":105,"tab":"narae","course":"나래 3호","num":10,"title":"생각 공장 1","author":"강여울","publisher":"여우오줌","kind":"book","note":"","img":"covers/sheet5.jpg","bgx":100.0,"bgy":0.0},{"i":106,"tab":"narae","course":"나래 3호","num":11,"title":"도깨비폰을 개통하시겠습니까?","author":"박하익","publisher":"창비","kind":"book","note":"","img":"covers/sheet5.jpg","bgx":0.0,"bgy":33.333},{"i":107,"tab":"narae","course":"나래 3호","num":12,"title":"돈키호테","author":"세르반테스","publisher":"삼성","kind":"book","note":"","img":"covers/sheet5.jpg","bgx":25.0,"bgy":33.333},{"i":108,"tab":"narae","course":"나래 4호","num":13,"title":"말모이","author":"백혜영","publisher":"푸른숲주니어","kind":"book","note":"","img":"covers/sheet5.jpg","bgx":50.0,"bgy":33.333},{"i":109,"tab":"narae","course":"나래 4호","num":14,"title":"강남 사장님","author":"이지음","publisher":"비룡소","kind":"book","note":"","img":"covers/sheet5.jpg","bgx":75.0,"bgy":33.333},{"i":110,"tab":"narae","course":"나래 4호","num":15,"title":"찰리와 초콜릿 공장","author":"로알드 달","publisher":"시공주니어","kind":"book","note":"","img":"covers/sheet5.jpg","bgx":100.0,"bgy":33.333},{"i":111,"tab":"narae","course":"나래 4호","num":16,"title":"샬롯의 거미줄","author":"E.B 화이트","publisher":"시공주니어","kind":"book","note":"","img":"covers/sheet5.jpg","bgx":0.0,"bgy":66.667},{"i":112,"tab":"narae","course":"나래 5호","num":17,"title":"15소년 표류기","author":"쥘베른","publisher":"삼성","kind":"book","note":"","img":"covers/sheet5.jpg","bgx":25.0,"bgy":66.667},{"i":113,"tab":"narae","course":"나래 5호","num":18,"title":"우리들의 일그러진 영웅","author":"이문열","publisher":"다림","kind":"book","note":"","img":"covers/sheet5.jpg","bgx":50.0,"bgy":66.667},{"i":114,"tab":"narae","course":"나래 5호","num":19,"title":"서찰을 전하는 아이","author":"한윤섭","publisher":"푸른숲주니어","kind":"book","note":"","img":"covers/sheet5.jpg","bgx":75.0,"bgy":66.667},{"i":115,"tab":"narae","course":"나래 5호","num":20,"title":"마당을 나온 암탉","author":"황선미","publisher":"사계절","kind":"book","note":"","img":"covers/sheet5.jpg","bgx":100.0,"bgy":66.667},{"i":116,"tab":"narae","course":"나래 6호","num":21,"title":"담을 넘은 아이","author":"김정민","publisher":"비룡소","kind":"book","note":"","img":"covers/sheet5.jpg","bgx":0.0,"bgy":100.0},{"i":117,"tab":"narae","course":"나래 6호","num":22,"title":"너도 하늘말나리야","author":"이금이","publisher":"푸른책들","kind":"book","note":"","img":"covers/sheet5.jpg","bgx":25.0,"bgy":100.0},{"i":118,"tab":"narae","course":"나래 6호","num":23,"title":"소나기","author":"황순원","publisher":"다림","kind":"book","note":"중2 수록","img":"covers/sheet5.jpg","bgx":50.0,"bgy":100.0},{"i":119,"tab":"narae","course":"나래 6호","num":24,"title":"긴긴밤","author":"루리","publisher":"문학동네","kind":"book","note":"","img":"covers/sheet5.jpg","bgx":75.0,"bgy":100.0},{"i":120,"tab":"narae","course":"나래 7호","num":25,"title":"트리갭의 샘물","author":"나탈리 배비트","publisher":"대교","kind":"book","note":"","img":"covers/sheet5.jpg","bgx":100.0,"bgy":100.0},{"i":121,"tab":"narae","course":"나래 7호","num":26,"title":"노잣돈 갚기 프로젝트","author":"김진희","publisher":"문학동네","kind":"book","note":"","img":"covers/sheet6.jpg","bgx":0.0,"bgy":0.0},{"i":122,"tab":"narae","course":"나래 7호","num":27,"title":"커피 우유와 소보로빵","author":"카롤린 필립스","publisher":"푸른숲주니어","kind":"book","note":"","img":"covers/sheet6.jpg","bgx":25.0,"bgy":0.0},{"i":123,"tab":"narae","course":"나래 7호","num":28,"title":"몽실언니","author":"권정생","publisher":"창비","kind":"book","note":"","img":"covers/sheet6.jpg","bgx":50.0,"bgy":0.0},{"i":124,"tab":"narae","course":"나래 8호","num":29,"title":"갈매기에게 나는 법을 가르쳐준 고양이","author":"루이스 세뿔베다","publisher":"바다출판사","kind":"book","note":"","img":"covers/sheet6.jpg","bgx":75.0,"bgy":0.0},{"i":125,"tab":"narae","course":"나래 8호","num":30,"title":"삼국지","author":"고정욱","publisher":"애플북스","kind":"book","note":"","img":"covers/sheet6.jpg","bgx":100.0,"bgy":0.0},{"i":126,"tab":"narae","course":"나래 8호","num":31,"title":"고릴라는 핸드폰을 미워해","author":"박경화","publisher":"북센스","kind":"book","note":"","img":"covers/sheet6.jpg","bgx":0.0,"bgy":33.333},{"i":127,"tab":"narae","course":"나래 8호","num":32,"title":"최척전","author":"박진형","publisher":"지학사 아르볼","kind":"book","note":"","img":"covers/sheet6.jpg","bgx":25.0,"bgy":33.333},{"i":128,"tab":"narae","course":"비교대조 심화","num":1,"title":"바람이 휙, 바람이 쏴","author":"에벌린 하슬러","publisher":"비룡소","kind":"book","note":"","img":"covers/sheet6.jpg","bgx":50.0,"bgy":33.333},{"i":129,"tab":"narae","course":"비교대조 심화","num":2,"title":"모르는 척","author":"우메다 요시코","publisher":"길벗어린이","kind":"book","note":"짝 비교 도서","img":"covers/sheet6.jpg","bgx":75.0,"bgy":33.333},{"i":130,"tab":"narae","course":"비교대조 심화","num":2,"title":"어느 날 구두에게 생긴 일","author":"황선미","publisher":"비룡소","kind":"book","note":"짝 비교 도서","img":"covers/sheet6.jpg","bgx":100.0,"bgy":33.333},{"i":131,"tab":"narae","course":"비교대조 심화","num":3,"title":"이중섭 대 고흐","author":"","publisher":"","kind":"concept","note":"비교대조 수업 주제","img":null,"bgx":0,"bgy":0},{"i":132,"tab":"debate","course":"디베이트 기본","num":1,"title":"교실에 CCTV (NIE)","author":"","publisher":"","kind":"concept","note":"NIE 토론 주제","img":null,"bgx":0,"bgy":0},{"i":133,"tab":"debate","course":"디베이트 기본","num":2,"title":"사라 버스를 타다","author":"윌리엄 밀러","publisher":"사계절","kind":"book","note":"","img":"covers/sheet6.jpg","bgx":0.0,"bgy":66.667},{"i":134,"tab":"debate","course":"디베이트 기본","num":3,"title":"시간가게","author":"이나영","publisher":"문학동네","kind":"book","note":"","img":"covers/sheet6.jpg","bgx":25.0,"bgy":66.667},{"i":135,"tab":"debate","course":"디베이트 심화","num":1,"title":"나무를 심은 사람","author":"장지오노","publisher":"두레","kind":"book","note":"","img":"covers/sheet6.jpg","bgx":50.0,"bgy":66.667},{"i":136,"tab":"debate","course":"디베이트 심화","num":2,"title":"자전거 도둑","author":"박완서","publisher":"다림","kind":"book","note":"중1 수록","img":"covers/sheet6.jpg","bgx":75.0,"bgy":66.667},{"i":137,"tab":"debate","course":"디베이트 심화","num":3,"title":"홍길동전","author":"허균","publisher":"창비","kind":"book","note":"중1 수록","img":"covers/sheet6.jpg","bgx":100.0,"bgy":66.667},{"i":138,"tab":"history","course":"역사논술 1","num":1,"title":"한국사 편지 1","author":"박은봉","publisher":"책과함께어린이","kind":"book","note":"","img":"covers/sheet6.jpg","bgx":0.0,"bgy":100.0},{"i":139,"tab":"history","course":"역사논술 1","num":2,"title":"삼국유사","author":"한정영","publisher":"늘푸른아이들","kind":"book","note":"","img":"covers/sheet6.jpg","bgx":25.0,"bgy":100.0},{"i":140,"tab":"history","course":"역사논술 1","num":3,"title":"한국사 편지 2","author":"박은봉","publisher":"책과함께어린이","kind":"book","note":"","img":"covers/sheet6.jpg","bgx":50.0,"bgy":100.0},{"i":141,"tab":"history","course":"역사논술 1","num":4,"title":"마지막 왕자","author":"강숙인","publisher":"푸른책들","kind":"book","note":"","img":"covers/sheet6.jpg","bgx":75.0,"bgy":100.0},{"i":142,"tab":"history","course":"역사논술 2","num":1,"title":"한국사 편지 4","author":"박은봉","publisher":"책과함께어린이","kind":"book","note":"","img":"covers/sheet6.jpg","bgx":100.0,"bgy":100.0},{"i":143,"tab":"history","course":"역사논술 2","num":2,"title":"초정리 편지","author":"배유안","publisher":"창비","kind":"book","note":"","img":"covers/sheet7.jpg","bgx":0.0,"bgy":0.0},{"i":144,"tab":"history","course":"역사논술 2","num":3,"title":"한국사 편지 5","author":"박은봉","publisher":"책과함께어린이","kind":"book","note":"","img":"covers/sheet7.jpg","bgx":25.0,"bgy":0.0},{"i":145,"tab":"history","course":"역사논술 2","num":4,"title":"하멜 아저씨 따라 조선 구경하기","author":"김경화","publisher":"기탄","kind":"book","note":"","img":"covers/sheet7.jpg","bgx":50.0,"bgy":0.0}];
+const TABS = [["all", "전체"], ["sangsang", "1·2학년 · 상상 과정"], ["changyi", "3·4학년 · 창의 과정"], ["narae", "5·6학년 · 나래 과정"], ["debate", "디베이트 특강"], ["history", "역사 특강"]];
+const TAB_SHORT = {"sangsang": "1·2학년 상상", "changyi": "3·4학년 창의", "narae": "5·6학년 나래", "debate": "디베이트 특강", "history": "역사 특강"};
+const TAB_ORDER = ["sangsang","changyi","narae","debate","history"];
+const TAB_CLASS = {all:"all", sangsang:"sangsang", changyi:"changyi", narae:"narae", debate:"debate", history:"history"};
+
+const state = { tab: "all", course: "ALL", q: "" };
+const URL_TAB = new URLSearchParams(location.search).get("tab");
+try { const t = URL_TAB || sessionStorage.getItem("sn_tab"); if (t && TABS.some(x => x[0] === t)) state.tab = t; } catch(e) { if (URL_TAB && TABS.some(x => x[0] === URL_TAB)) state.tab = URL_TAB; }
+
+const $ = (id) => document.getElementById(id);
+const norm = (s) => (s || "").toLowerCase().replace(/\s+/g, "");
+
+function esc(s){ return (s||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function tabBooks(tab){ return tab === "all" ? BOOKS : BOOKS.filter(b => b.tab === tab); }
+function coursesOf(tab){
+  const seen = [];
+  for (const b of tabBooks(tab)) if (!seen.includes(b.course)) seen.push(b.course);
+  return seen;
+}
+function matchQ(b){
+  if (!state.q) return true;
+  const q = norm(state.q);
+  return norm(b.title).includes(q) || norm(b.author).includes(q) || norm(b.publisher).includes(q) || norm(b.course).includes(q);
+}
+
+function renderTabs(){
+  $("tabs").innerHTML = TABS.map(([id, label]) =>
+    `<button class="tab" role="tab" type="button" data-tab="${id}" aria-selected="${state.tab === id}">${esc(label)}</button>`
+  ).join("");
+}
+
+function renderChips(){
+  const box = $("chips");
+  if (state.tab === "all"){ box.innerHTML = ""; return; }
+  const courses = coursesOf(state.tab);
+  box.innerHTML = [`<button class="chip" type="button" data-course="ALL" aria-pressed="${state.course === "ALL"}">전체</button>`]
+    .concat(courses.map(c => `<button class="chip" type="button" data-course="${esc(c)}" aria-pressed="${state.course === c}">${esc(c)}</button>`)).join("");
+}
+
+function displayNum(n){
+  return (n >= 1 && n <= 32) ? String(n) : String(n);
+}
+
+function cardHTML(b){
+  if (b.kind === "concept"){
+    const tag = b.tab === "debate" ? "토론 주제" : "수업 주제";
+    return `<div class="card concept" role="button" tabindex="0" data-i="${b.i}" data-tab="${b.tab}" aria-label="${esc(b.title)} 상세 보기">
+      <div class="cover-wrap">
+        <div class="topic-inner">
+          <span class="topic-tag">${tag}</span>
+          <span class="topic-title">${esc(b.title)}</span>
+        </div>
+      </div>
+      <span class="badge">${esc(b.course)}</span>
+      <h3 class="title">${esc(b.title)}</h3>
+      <p class="author">${esc(b.note || "수업 자료")}</p>
+      <p class="pub">${b.tab === "debate" ? "디베이트 특강" : b.tab === "narae" ? "5·6학년 나래 과정" : "3·4학년 창의 과정"}</p>
+    </div>`;
+  }
+  const pairTag = b.note && b.note.includes("짝") ? `<span class="pair-tag">짝 도서</span>` : "";
+  return `<div class="card" role="button" tabindex="0" data-i="${b.i}" data-tab="${b.tab}" aria-label="${esc(b.title)} 상세 보기">
+    <div class="cover-wrap">
+      <div class="sprite" role="img" aria-label="${esc(b.title)} 표지" style="background-image:url('${b.img}');background-position:${b.bgx}% ${b.bgy}%"></div>
+      <span class="num">${displayNum(b.num)}</span>
+      ${pairTag}
+    </div>
+    <span class="badge">${esc(b.course)}</span>
+    <h3 class="title">${esc(b.title)}</h3>
+    <p class="author">${esc(b.author)}</p>
+    <p class="pub">${esc(b.publisher)}</p>
+  </div>`;
+}
+
+function summaryText(tabBooksList, tabId){
+  const books = tabBooksList.filter(b => b.kind === "book").length;
+  const concepts = tabBooksList.filter(b => b.kind === "concept").length;
+  const courses = new Set(tabBooksList.map(b => b.course)).size;
+  let extra = concepts ? ` + 수업 주제 ${concepts}` : "";
+  return { books, concepts, courses, extra };
+}
+
+function render(){
+  renderTabs();
+  renderChips();
+  const root = document.documentElement;
+  root.setAttribute("data-tab", state.tab);
+
+  const all = tabBooks(state.tab);
+  const base = state.course === "ALL" ? all : all.filter(b => b.course === state.course);
+  const filtered = base.filter(matchQ);
+  const s = summaryText(all, state.tab);
+  const tabLabel = (TABS.find(t => t[0] === state.tab) || ["all","전체"])[1];
+
+  let sumHTML = "";
+  if (state.q){
+    sumHTML = `<span class="big">검색 결과 ${filtered.filter(b=>b.kind==="book").length}권</span><span class="small">“${esc(state.q)}” · ${esc(tabLabel)}</span>`;
+  } else if (state.tab === "all"){
+    sumHTML = `<span class="big">도서 ${s.books}권</span><span class="small">+ 수업 주제 ${s.concepts}개 · ${s.courses}개 과정</span>`;
+  } else {
+    sumHTML = `<span class="big">${esc(tabLabel)}</span><span class="small">도서 ${s.books}권${s.extra} · ${s.courses}개 과정</span>`;
+  }
+  $("summary").innerHTML = sumHTML;
+
+  const content = $("content");
+  if (!filtered.length){
+    content.innerHTML = `<div class="empty"><div class="big">검색 결과가 없어요</div><div>다른 도서명이나 작가, 출판사로 검색해 보세요.</div><button type="button" id="emptyClear">검색어 지우기</button></div>`;
+    return;
+  }
+
+  // group by course preserving order
+  const groups = [];
+  for (const b of filtered){
+    let g = groups.find(x => x.course === b.course);
+    if (!g){ g = { course: b.course, tab: b.tab, items: [] }; groups.push(g); }
+    g.items.push(b);
+  }
+
+  let html = "";
+  let sangsangNoteAdded = false;
+  if (!state.q && state.tab === "debate"){
+    html += `<div class="note green"><strong>디베이트 특강</strong>은 5·6학년 고학년 통합 교재에서 디베이트 차시 도서만 따로 모은 목록입니다.</div>`;
+  }
+  if (!state.q && state.tab === "history"){
+    html += `<div class="note green"><strong>역사 특강</strong>은 5·6학년 고학년 통합 교재에서 역사논술 차시 도서만 따로 모은 목록입니다.</div>`;
+  }
+  for (const g of groups){
+    const showGrade = state.tab === "all";
+    html += `<section class="course" data-tab="${g.tab}">
+      <div class="course-head">
+        <h2>${esc(g.course)}</h2>
+        ${showGrade ? `<span class="grade">${esc(TAB_SHORT[g.tab])}</span>` : ""}
+        <span class="count">${g.items.length}개</span>
+      </div>
+      <div class="grid">${g.items.map(cardHTML).join("")}</div>
+    </section>`;
+    if (g.course === "상상 14호" && (state.tab === "all" || state.tab === "sangsang")){
+      html += `<div class="note"><strong>상상 과정은 16호까지 있습니다.</strong> 이번 목록에는 받은 자료를 기준으로 1~6호와 9~14호를 정리했습니다. 7~8호와 15~16호는 자료를 받는 대로 추가할 예정입니다.</div>`;
+      sangsangNoteAdded = true;
+    }
+    if (g.course === "비교대조 심화" && state.tab === "narae"){
+      html += `<div class="note green"><strong>디베이트·역사논술 특강 도서는 따로 모았어요.</strong> 위쪽의 <strong>디베이트 특강</strong>과 <strong>역사 특강</strong> 탭에서 확인하실 수 있습니다.</div>`;
+    }
+  }
+  if (state.tab === "sangsang" && !sangsangNoteAdded && !state.q){
+    html += `<div class="note"><strong>상상 과정은 16호까지 있습니다.</strong> 이번 목록에는 받은 자료를 기준으로 1~6호와 9~14호를 정리했습니다. 7~8호와 15~16호는 자료를 받는 대로 추가할 예정입니다.</div>`;
+  }
+  content.innerHTML = html;
+}
+
+function openSheet(i){
+  const b = BOOKS[i];
+  if (!b) return;
+  const sheet = $("sheet"), body = $("sheetBody");
+  rootTabColor(b.tab);
+  document.documentElement.setAttribute("data-tab", b.tab);
+  const gradeLabel = TAB_SHORT[b.tab] || "";
+  let coverHTML;
+  if (b.kind === "concept"){
+    coverHTML = `<div class="sheet-cover concept"><div class="topic-inner"><span class="topic-tag">${b.tab === "debate" ? "토론 주제" : "수업 주제"}</span><span class="topic-title">${esc(b.title)}</span></div></div>`;
+  } else {
+    coverHTML = `<div class="sheet-cover"><div class="sprite" role="img" aria-label="${esc(b.title)} 표지" style="background-image:url('${b.img}');background-position:${b.bgx}% ${b.bgy}%"></div></div>`;
+  }
+  body.innerHTML = `
+    ${coverHTML}
+    <span class="sheet-course">${esc(b.course)} · ${esc(gradeLabel)}${b.kind === "book" ? ` · ${displayNum(b.num)}번` : ""}</span>
+    <h2 class="sheet-title">${esc(b.title)}</h2>
+    ${b.kind === "book" ? `<div class="sheet-author">${esc(b.author)}</div><div class="sheet-pub">${esc(b.publisher)}</div>` : `<div class="sheet-desc">${esc(b.note || "수업 자료")}</div>`}
+    ${b.note ? `<div class="sheet-note">${esc(b.note)}</div>` : ""}
+    ${b.kind === "book" && b.note && b.note.includes("짝") ? `<div class="sheet-desc">같은 번호의 짝 도서와 함께 비교하며 읽는 책입니다.</div>` : ""}
+  `;
+  sheet.hidden = false;
+  document.body.style.overflow = "hidden";
+  $("sheetClose").focus();
+}
+function closeSheet(){
+  $("sheet").hidden = true;
+  document.body.style.overflow = "";
+  document.documentElement.setAttribute("data-tab", state.tab);
+}
+function rootTabColor(tab){ /* accent is driven by [data-tab] CSS below */ }
+
+// events
+$("tabs").addEventListener("click", (e) => {
+  const btn = e.target.closest(".tab");
+  if (!btn) return;
+  state.tab = btn.dataset.tab;
+  state.course = "ALL";
+  try { sessionStorage.setItem("sn_tab", state.tab); } catch(err) {}
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+$("chips").addEventListener("click", (e) => {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  state.course = btn.dataset.course;
+  render();
+});
+$("q").addEventListener("input", (e) => {
+  state.q = e.target.value.trim();
+  $("qclear").hidden = !state.q;
+  render();
+});
+$("qclear").addEventListener("click", () => {
+  state.q = ""; $("q").value = ""; $("qclear").hidden = true; render(); $("q").focus();
+});
+$("content").addEventListener("click", (e) => {
+  if (e.target.closest("#emptyClear")){
+    state.q = ""; $("q").value = ""; $("qclear").hidden = true; render(); return;
+  }
+  const card = e.target.closest(".card");
+  if (card) openSheet(Number(card.dataset.i));
+});
+$("content").addEventListener("keydown", (e) => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("card")){
+    e.preventDefault();
+    openSheet(Number(e.target.dataset.i));
+  }
+});
+$("sheetClose").addEventListener("click", closeSheet);
+$("sheet").addEventListener("click", (e) => { if (e.target === $("sheet")) closeSheet(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("sheet").hidden) closeSheet(); });
+
+render();
+</script>
+
+<style>
+  /* tab accent colors */
+  [data-tab="all"]{--accent:#0E6D62;--accent-deep:#0A534A;--accent-soft:#E3F3F0}
+  [data-tab="sangsang"]{--accent:#A8563B;--accent-deep:#834029;--accent-soft:#FBF0EB}
+  [data-tab="changyi"]{--accent:#8E6F24;--accent-deep:#6F5618;--accent-soft:#F6F1E1}
+  [data-tab="narae"]{--accent:#0E6D62;--accent-deep:#0A534A;--accent-soft:#D5EFEA}
+  [data-tab="debate"]{--accent:#3E6B89;--accent-deep:#2B4E66;--accent-soft:#E7F1F6}
+  [data-tab="history"]{--accent:#75614B;--accent-deep:#574634;--accent-soft:#F2EDE6}
+</style>
+</body>
+</html>
