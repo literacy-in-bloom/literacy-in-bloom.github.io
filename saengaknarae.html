@@ -616,30 +616,46 @@
   .rev-reply-body small{display:block;font-size:10.5px;font-weight:800;color:var(--text-muted);margin-bottom:3px;font-variant-numeric:tabular-nums}
   .rev-reply-body p{margin:0;font-size:12.5px;line-height:1.6;color:var(--text-soft);word-break:keep-all;white-space:pre-line}
 
-  /* timetable as mobile-first schedule cards */
-  .sched-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-  .sched-item{background:var(--surface-soft);border:1px solid var(--line-soft);border-radius:16px;padding:11px 13px 8px}
-  .sched-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px}
-  .sched-head strong{font-family:var(--font-title);font-weight:400;font-size:16.5px;color:var(--text);line-height:1.2}
-  .sched-head small{font-size:11px;font-weight:700;color:var(--text-muted);background:var(--surface);border:1px solid var(--line-soft);border-radius:999px;padding:1px 8px}
-  .sched-days{margin:0;display:grid;gap:0}
-  .sched-days div{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px dashed var(--line)}
-  .sched-days div:first-child{border-top:0}
-  .sched-days dt{font-size:12px;font-weight:700;color:var(--text-soft)}
-  .sched-days dd{margin:0;font-size:12.5px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
-  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}
-  .dot-asobi{background:var(--asobi)}
-  .dot-sangsang{background:var(--c-sangsang)}
-  .dot-changyi{background:var(--c-changyi)}
-  .dot-narae{background:var(--c-narae)}
-  .dot-debate{background:var(--c-debate)}
-  .dot-history{background:var(--c-history)}
-  .dot-middle{background:var(--c-middle)}
+  /* 2026 생각나래 양천점 수업 시간표 (월~금) — 모바일 요일 카드 → 데스크톱 5열 그리드 */
+  .tt-legend{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;margin:0 0 12px}
+  .tt-legend-label{font-size:11.5px;font-weight:800;color:var(--text-muted);margin-right:2px}
+  .tt-legend .tt-pill{font-size:11px;padding:2px 9px}
+  .tt-grid{display:grid;grid-template-columns:1fr;gap:9px}
+  .tt-day{background:var(--surface-soft);border:1px solid var(--line-soft);border-radius:16px;padding:9px 11px 10px}
+  .tt-day-head{display:flex;align-items:center;gap:7px;margin:0 0 7px}
+  .tt-day-name{display:inline-grid;place-items:center;width:29px;height:29px;border-radius:10px;background:var(--primary);color:#fff;font-family:var(--font-title);font-size:16px;line-height:1;flex:none}
+  .tt-day-head small{font-size:11.5px;font-weight:700;color:var(--text-muted)}
+  .tt-slots{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .tt-slot{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface);border:1px solid var(--line-soft);border-radius:12px;padding:7px 10px}
+  .tt-pill{flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;line-height:1.25;padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .tt-g3{background:var(--c-narae-soft);color:var(--c-narae)}
+  .tt-g4{background:var(--c-changyi-soft);color:var(--c-changyi)}
+  .tt-g5{background:var(--c-debate-soft);color:var(--c-debate)}
+  .tt-g6{background:var(--c-sangsang-soft);color:var(--c-sangsang)}
+  .tt-time{font-size:13.5px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tt-slot.tt-open{flex-direction:column;align-items:flex-start;gap:5px;background:linear-gradient(160deg, var(--surface) 0%, var(--primary-soft) 100%);border:1.5px dashed var(--primary);padding:8px 10px 9px}
+  .tt-open-pill{background:var(--surface);color:var(--primary-deep);border:1px solid var(--line-strong);white-space:normal;text-align:left;line-height:1.3}
+  .tt-open-pill em{font-style:normal;color:var(--primary);margin-left:3px;white-space:nowrap}
+  .tt-open-grades{margin:0;font-size:12px;font-weight:700;color:var(--text-soft);line-height:1.45;word-break:keep-all}
+  .modal.tt-modal #modalTitle{font-size:clamp(18px, 5vw, 27px)}
+  .tt-rules{margin:13px 0 0;border:1px solid var(--line);border-radius:16px;padding:12px 13px 13px;background:var(--surface-soft)}
+  .tt-rules h3{margin:0 0 8px;font-family:var(--font-title);font-weight:400;font-size:17px;color:var(--text)}
+  .tt-rules ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .tt-rules li{display:flex;align-items:flex-start;gap:8px;font-size:13px;font-weight:600;color:var(--text-soft);line-height:1.5;word-break:keep-all}
+  .tt-rules li>span{flex:1;min-width:0}
+  .tt-rules li::before{content:"✓";flex:none;display:inline-grid;place-items:center;width:19px;height:19px;margin-top:1px;border-radius:50%;background:var(--primary);color:#fff;font-size:11px;font-weight:800;line-height:1}
+  .tt-rules li b{color:var(--text);font-weight:800}
+  .tt-cta{display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0 0}
+  .tt-cta .btn{width:100%;min-height:46px;padding:0 14px;white-space:normal;line-height:1.3}
+  .tt-cta .btn.secondary{background:var(--surface);color:var(--primary-deep);border:1.5px solid var(--line-strong);box-shadow:0 3px 0 var(--line-soft)}
+  .tt-cta .btn.secondary:hover{border-color:var(--primary);background:var(--surface-soft)}
+  .tt-cta .btn.secondary:active{transform:translateY(1px);box-shadow:none}
+  .tt-cta-note{margin:9px 0 0;font-size:12px;font-weight:600;color:var(--text-muted);text-align:center;line-height:1.55;word-break:keep-all}
+  @media (min-width:520px){ .tt-cta{grid-template-columns:1fr 1fr} }
 
   /* ---------- responsive (tablet / desktop) ---------- */
   @media (min-width:600px){
     .course-cards{grid-template-columns:1fr 1fr}
-    .sched-list{grid-template-columns:1fr 1fr}
     .contacts{grid-template-columns:repeat(2,1fr)}
     .photo-gallery{grid-template-columns:1fr 1fr}
   }
@@ -676,6 +692,18 @@
     .modal-grip{display:none}
     .modal-head{margin:0 -26px;padding:20px 26px 12px}
     .modal.wide .course-cards{grid-template-columns:1fr 1fr}
+    .tt-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+    .tt-day{padding:9px 7px 10px}
+    .tt-day-head{flex-direction:column;gap:4px;align-items:center;text-align:center;margin-bottom:8px}
+    .tt-day-name{width:28px;height:28px;font-size:15px}
+    .tt-day-head small{font-size:10.5px;line-height:1.3;text-align:center}
+    .tt-slot{flex-direction:column;align-items:stretch;gap:4px;padding:7px 7px 8px}
+    .tt-pill{align-self:flex-start}
+    .tt-time{font-size:clamp(11px, 1.35vw, 12.5px);letter-spacing:-.01em}
+    .tt-open-pill{font-size:11px;padding:3px 7px}
+    .tt-slot .tt-open-pill{flex-direction:column;align-items:flex-start;gap:1px}
+    .tt-slot .tt-open-pill em{display:block;margin-left:0}
+    .tt-open-grades{font-size:10.5px}
   }
   @media (min-width:1000px){
     .hero-inner{padding:0 32px}
@@ -867,7 +895,7 @@
 
         <!-- 수업 시간표 -->
         <div class="polaroid p-timetable">
-          <button class="polaroid-btn" type="button" data-modal="narae-timetable" aria-haspopup="dialog" aria-label="수업 시간표 – 생각나래 과정별 시간표 보기">
+          <button class="polaroid-btn" type="button" data-modal="narae-timetable" aria-haspopup="dialog" aria-label="수업 시간표 – 2026 생각나래 양천점 월~금 시간표 보기">
             <div class="photo">
               <svg viewBox="0 0 200 200" role="img" aria-label="주간 시간표 격자와 시계 일러스트">
                 <defs>
@@ -897,12 +925,12 @@
                 <path d="M152 150 v-10 M152 150 l7 5" stroke="#0A534A" stroke-width="3.5" stroke-linecap="round" fill="none"/>
                 <circle cx="152" cy="150" r="2.6" fill="#0A534A"/>
               </svg>
-              <span class="photo-badge sample">샘플</span>
+              <span class="photo-badge">2026 시간표</span>
               <span class="photo-go more" aria-hidden="true">＋</span>
             </div>
             <div class="caption">
               <strong>수업 시간표</strong>
-              <span>요일 · 과정별 시간 안내</span>
+              <span>2026 양천점 월~금 시간표</span>
             </div>
           </button>
         </div>
@@ -1412,51 +1440,78 @@
 </template>
 
 
-<!-- 생각나래 · 수업 시간표 (샘플) -->
+<!-- 생각나래 · 2026 양천점 수업 시간표 (월~금) -->
 <template id="tpl-narae-timetable">
-  <p class="draft-note top"><b>샘플 시간표</b> · 아래 시간은 운영 예시입니다. 실제 운영 요일 · 시간으로 수정해 주세요.</p>
-  <ul class="sched-list">
-    <li class="sched-item">
-      <div class="sched-head"><span class="dot dot-sangsang"></span><strong>상상</strong><small>1·2학년</small></div>
-      <dl class="sched-days">
-        <div><dt>월 · 수 · 금</dt><dd>15:00 – 16:00</dd></div>
-        <div><dt>토</dt><dd>11:00 – 12:00</dd></div>
-      </dl>
-    </li>
-    <li class="sched-item">
-      <div class="sched-head"><span class="dot dot-changyi"></span><strong>창의</strong><small>3·4학년</small></div>
-      <dl class="sched-days">
-        <div><dt>화 · 목</dt><dd>15:00 – 16:10</dd></div>
-        <div><dt>토</dt><dd>12:10 – 13:20</dd></div>
-      </dl>
-    </li>
-    <li class="sched-item">
-      <div class="sched-head"><span class="dot dot-narae"></span><strong>나래</strong><small>5·6학년</small></div>
-      <dl class="sched-days">
-        <div><dt>월 · 수 · 금</dt><dd>16:20 – 17:40</dd></div>
-        <div><dt>토</dt><dd>13:30 – 14:50</dd></div>
-      </dl>
-    </li>
-    <li class="sched-item">
-      <div class="sched-head"><span class="dot dot-debate"></span><strong>디베이트 특강</strong><small>격주</small></div>
-      <dl class="sched-days">
-        <div><dt>토</dt><dd>15:00 – 16:20</dd></div>
-      </dl>
-    </li>
-    <li class="sched-item">
-      <div class="sched-head"><span class="dot dot-history"></span><strong>역사논술 특강</strong><small>격주</small></div>
-      <dl class="sched-days">
-        <div><dt>토</dt><dd>16:30 – 17:50</dd></div>
-      </dl>
-    </li>
-    <li class="sched-item">
-      <div class="sched-head"><span class="dot dot-middle"></span><strong>중등 연계</strong><small>중1 ~ 중3</small></div>
-      <dl class="sched-days">
-        <div><dt>화 · 목</dt><dd>18:00 – 19:20</dd></div>
-      </dl>
-    </li>
-  </ul>
-  <p class="draft-note">특강 시간은 격주 운영 예시입니다. 학사 일정에 맞게 조정해 주세요.</p>
+  <p class="modal-lead"><b>2026 생각나래 양천점</b> 월~금 초등 수업 시간표예요. 학년별 반과 시간을 확인하고, 원하는 시간이 없으면 입회 테스트 예약이나 상담으로 이어서 문의해 주세요.</p>
+
+  <div class="tt-legend" aria-label="학년 색상 안내">
+    <span class="tt-legend-label">학년</span>
+    <span class="tt-pill tt-g3">초3</span>
+    <span class="tt-pill tt-g4">초4</span>
+    <span class="tt-pill tt-g5">초5</span>
+    <span class="tt-pill tt-g6">초6</span>
+    <span class="tt-pill tt-open-pill">예비초3~6 <em>OPEN 가능</em></span>
+  </div>
+
+  <div class="tt-grid">
+    <section class="tt-day" aria-label="월요일">
+      <div class="tt-day-head"><span class="tt-day-name">월</span><small>1개 반</small></div>
+      <ul class="tt-slots">
+        <li class="tt-slot"><span class="tt-pill tt-g3">초3</span><span class="tt-time">05:45 – 07:00</span></li>
+      </ul>
+    </section>
+    <section class="tt-day" aria-label="화요일">
+      <div class="tt-day-head"><span class="tt-day-name">화</span><small>2개 반</small></div>
+      <ul class="tt-slots">
+        <li class="tt-slot"><span class="tt-pill tt-g3">초3</span><span class="tt-time">02:30 – 04:00</span></li>
+        <li class="tt-slot"><span class="tt-pill tt-g4">초4</span><span class="tt-time">04:15 – 05:45</span></li>
+      </ul>
+    </section>
+    <section class="tt-day" aria-label="수요일">
+      <div class="tt-day-head"><span class="tt-day-name">수</span><small>초5 · OPEN</small></div>
+      <ul class="tt-slots">
+        <li class="tt-slot"><span class="tt-pill tt-g5">초5</span><span class="tt-time">02:00 – 03:30</span></li>
+        <li class="tt-slot tt-open">
+          <span class="tt-pill tt-open-pill">예비초3~6 <em>OPEN 가능</em></span>
+          <span class="tt-open-grades">예비초3 · 예비초4 · 예비초5 · 예비초6</span>
+        </li>
+      </ul>
+    </section>
+    <section class="tt-day" aria-label="목요일">
+      <div class="tt-day-head"><span class="tt-day-name">목</span><small>3개 반</small></div>
+      <ul class="tt-slots">
+        <li class="tt-slot"><span class="tt-pill tt-g4">초4</span><span class="tt-time">01:45 – 03:15</span></li>
+        <li class="tt-slot"><span class="tt-pill tt-g5">초5</span><span class="tt-time">03:30 – 05:00</span></li>
+        <li class="tt-slot"><span class="tt-pill tt-g6">초6</span><span class="tt-time">05:15 – 06:45</span></li>
+      </ul>
+    </section>
+    <section class="tt-day" aria-label="금요일">
+      <div class="tt-day-head"><span class="tt-day-name">금</span><small>초5 · OPEN</small></div>
+      <ul class="tt-slots">
+        <li class="tt-slot"><span class="tt-pill tt-g5">초5</span><span class="tt-time">02:45 – 04:15</span></li>
+        <li class="tt-slot tt-open">
+          <span class="tt-pill tt-open-pill">예비초3~6 <em>OPEN 가능</em></span>
+          <span class="tt-open-grades">예비초3 · 예비초4 · 예비초5 · 예비초6</span>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="tt-rules" aria-label="수업 운영 안내">
+    <h3>수업 운영 안내</h3>
+    <ul>
+      <li><span>수업은 <b>초등 90분</b>입니다.</span></li>
+      <li><span>정원은 <b>6명</b>입니다.</span></li>
+      <li><span>신규 클래스는 <b>2명 이상 모집 시 오픈</b>됩니다.</span></li>
+      <li><span>마감된 클래스의 경우 <b>대기 학생 명단</b>에 등록됩니다.</span></li>
+    </ul>
+  </section>
+
+  <div class="tt-cta">
+    <button class="btn primary" type="button" data-modal="entrance-test" aria-haspopup="dialog">입회 테스트 예약 · 10,000원</button>
+    <a class="btn secondary" href="#contact" data-close>상담 안내 · 전화 문의</a>
+  </div>
+  <p class="tt-cta-note">입회 테스트는 10,000원이며, 결과는 이어지는 방문 상담에서 함께 봐요.</p>
 </template>
 
 <!-- 입회 테스트 예약 -->
@@ -1565,7 +1620,7 @@
   var META = {
     'narae-intro':     { kicker: '생각나래 수업 소개', title: '독서에서 논술까지, 6개 과정', tpl: 'tpl-narae-intro', wide: true },
     'narae-reviews':   { kicker: '학부모님 후기', title: '생각나래 학부모님 후기 16건', tpl: 'tpl-narae-reviews' },
-    'narae-timetable': { kicker: '수업 시간표', title: '생각나래 요일별 시간표', tpl: 'tpl-narae-timetable', wide: true },
+    'narae-timetable': { kicker: '월~금 시간표', title: '2026 생각나래 양천점 수업 시간표', tpl: 'tpl-narae-timetable', wide: true },
     'entrance-test':   { kicker: '생각나래 입회 테스트', title: '입회 테스트 (문해력 진단)', tpl: 'tpl-entrance-test' }
   };
 
@@ -1595,10 +1650,14 @@
     kicker.textContent = m.kicker;
     titleEl.textContent = m.title;
     modal.classList.toggle('wide', !!m.wide);
+    modal.classList.toggle('tt-modal', name === 'narae-timetable');
     body.innerHTML = '';
     body.appendChild(tpl.content.cloneNode(true));
     if (name === 'entrance-test') initReservation();
-    lastFocus = document.activeElement;
+    body.querySelectorAll('[data-modal]').forEach(function(b){
+      b.addEventListener('click', function(){ openModal(b.getAttribute('data-modal')); });
+    });
+    if (modal.hidden) lastFocus = document.activeElement;
     if (timer) { clearTimeout(timer); timer = null; }
     modal.hidden = false;
     document.body.classList.add('modal-open');
@@ -1615,7 +1674,7 @@
       modal.hidden = true;
       body.innerHTML = '';
       timer = null;
-      if (lastFocus && lastFocus.focus) lastFocus.focus();
+      if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) { lastFocus.focus(); } }
     };
     if (reduceMotion) finish();
     else timer = setTimeout(finish, 170);
