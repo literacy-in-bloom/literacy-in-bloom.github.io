@@ -201,66 +201,50 @@
   .program-tab.is-active .program-name{color:var(--p-deep)}
   .program-tab.is-active .program-desc{color:var(--text-soft)}
 
-  /* ---------- program panels & polaroid wall ---------- */
+  /* ---------- program panels & photo card wall ---------- */
   .program-panel{margin-top:18px}
   .panel-in{animation:panelIn .22s ease both}
   @keyframes panelIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   .polaroid-grid{
     display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:20px 12px;padding-top:9px;
+    gap:12px;padding-top:12px;
   }
   .polaroid{
     position:relative;background:var(--surface);border:1px solid var(--line-soft);
-    border-radius:10px;padding:8px 8px 11px;box-shadow:var(--shadow-card);
-    transform:rotate(var(--rot,0deg));
+    border-radius:18px;overflow:hidden;box-shadow:var(--shadow-card);
     transition:transform .18s ease, box-shadow .18s ease;
   }
-  .polaroid::before{
-    content:"";position:absolute;top:-8px;left:50%;width:52px;height:15px;z-index:2;
-    transform:translateX(-50%) rotate(-1.5deg);border-radius:1px;
-    background:var(--tape);box-shadow:0 1px 2px rgba(60,50,30,.08);
-  }
-  .polaroid:hover,.polaroid:focus-within{transform:translateY(-3px) rotate(0deg);box-shadow:var(--shadow-md)}
+  .polaroid:hover,.polaroid:focus-within{transform:translateY(-3px);box-shadow:var(--shadow-md)}
   .polaroid-btn{
     display:block;width:100%;height:100%;padding:0;margin:0;border:0;background:none;
-    cursor:pointer;text-align:center;text-decoration:none;color:inherit;border-radius:6px;
+    cursor:pointer;text-align:left;text-decoration:none;color:inherit;
   }
-  .polaroid-btn:active{transform:scale(.985)}
-  .polaroid-btn:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
-  .photo{position:relative;aspect-ratio:1/1;border-radius:4px;overflow:hidden;background:var(--surface-warm)}
-  .photo>img{width:100%;height:100%;object-fit:cover}
-  .photo svg{display:block;width:100%;height:100%}
-  .photo-badge{
-    position:absolute;left:6px;top:6px;z-index:3;white-space:nowrap;
-    font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;
-    background:var(--surface);color:var(--primary-deep);box-shadow:0 1px 4px rgba(0,0,0,.12);
+  .polaroid-btn:focus-visible{outline:3px solid var(--primary);outline-offset:-3px;border-radius:18px}
+  .photo{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--surface-warm)}
+  .photo>img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+  .photo::after{
+    content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(180deg,
+      rgba(10,60,54,0) 36%,
+      rgba(10,60,54,.12) 48%,
+      rgba(10,60,54,.32) 62%,
+      rgba(10,60,54,.50) 78%,
+      rgba(10,60,54,.62) 100%);
   }
-  .photo-badge.sample{background:var(--gold-soft);color:var(--accent-deep)}
-  .photo-go{
-    position:absolute;right:7px;bottom:7px;z-index:3;width:28px;height:28px;border-radius:50%;
-    display:grid;place-items:center;font-weight:800;font-size:15px;line-height:1;
-    background:var(--primary);color:#fff;box-shadow:0 3px 8px rgba(30,50,40,.25);
+  .photo-label{
+    position:absolute;left:14px;right:12px;bottom:12px;z-index:2;
+    color:#fff;text-shadow:0 1px 12px rgba(4,32,29,.35);
   }
-  .photo-go.more{background:var(--surface);color:var(--primary-deep);border:1.5px solid var(--line);font-size:16px}
-  .caption{padding:8px 2px 1px;text-align:center}
-  .caption strong{display:block;font-family:var(--font-title);font-weight:400;font-size:17px;color:var(--text);line-height:1.25}
-  .caption span{display:block;margin-top:2px;font-size:11px;font-weight:600;color:var(--text-muted);line-height:1.4;word-break:keep-all}
-
-  /* subtle, calm polaroid tilts */
-  .p-books{--rot:-.8deg}
-  .p-intro{--rot:.7deg}
-  .p-photos{--rot:.7deg}
-  .p-reviews{--rot:-.7deg}
-  .p-timetable{--rot:.5deg}
-
-  /* mini book covers inside the books polaroid */
-  .photo-covers{background:linear-gradient(160deg, var(--surface-warm) 0%, var(--primary-soft) 100%)}
-  .mini-cover{
-    position:absolute;width:46%;aspect-ratio:5/7;border-radius:3px;
-    background-color:transparent;background-image:var(--img);background-size:500% 400%;background-repeat:no-repeat;
-    border:1px solid rgba(255,255,255,.85);
-    box-shadow:0 4px 10px rgba(40,60,45,.24);
-    transform:rotate(var(--r,-4deg));
+  .photo-label strong{
+    display:block;font-family:var(--font-ui);font-weight:800;
+    font-size:17px;line-height:1.25;letter-spacing:-.01em;
+  }
+  .photo-label span{
+    display:block;margin-top:3px;font-weight:600;font-size:12px;line-height:1.35;
+    color:rgba(255,255,255,.9);letter-spacing:.005em;white-space:nowrap;
+  }
+  @media (hover:hover){
+    .polaroid:hover .photo>img,.polaroid:focus-within .photo>img{transform:scale(1.04)}
   }
 
   /* ---------- program band ---------- */
@@ -724,11 +708,10 @@
     .program-name{font-size:26px;margin-top:6px}
     .program-desc{font-size:12.5px}
     .program-grade{font-size:12px;min-height:24px;padding:0 10px}
-    .polaroid-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-top:10px}
-    .polaroid{padding:9px 9px 13px}
-    .caption strong{font-size:19px}
-    .caption span{font-size:11.5px}
-    .p-books{--rot:-1deg}.p-intro{--rot:.9deg}.p-photos{--rot:.9deg}.p-reviews{--rot:-.9deg}.p-timetable{--rot:.7deg}
+    .polaroid-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding-top:12px}
+    .photo-label strong{font-size:20px}
+    .photo-label span{font-size:12.5px}
+    .photo-label{left:16px;right:14px;bottom:14px}
     .band-inner{flex-direction:row;align-items:center;gap:18px;padding:22px 24px}
     .band-text{flex:1;min-width:0}
     .band .btn{width:auto;flex:none}
@@ -759,7 +742,7 @@
   }
   @media (min-width:1000px){
     .hero-inner{padding:0 32px}
-    .polaroid-grid{gap:24px}
+    .polaroid-grid{gap:22px}
     .guide{padding:0 32px}
   }
   @media (max-width:760px){
@@ -779,7 +762,8 @@
     .program-tab{padding:9px 10px 11px}
     .program-name{font-size:21px}
     .program-desc{font-size:11px}
-    .caption strong{font-size:16px}
+    .photo-label strong{font-size:15.5px}
+    .photo-label span{font-size:11.5px}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -852,17 +836,12 @@
         <!-- 수업 도서 (143권) -->
         <div class="polaroid p-books">
           <a class="polaroid-btn" href="./books/index.html" aria-label="수업 도서 – 학년별 도서 143권 목록 페이지로 이동">
-            <div class="photo photo-covers">
-              <span class="mini-cover" style="--img:url('books/covers/sheet0.jpg');background-position:50% 0%;--r:-5deg;left:9%;top:9%"></span>
-              <span class="mini-cover" style="--img:url('books/covers/sheet0.jpg');background-position:75% 66.667%;--r:4deg;right:8%;top:6%"></span>
-              <span class="mini-cover" style="--img:url('books/covers/sheet1.jpg');background-position:100% 0%;--r:3deg;left:14%;bottom:7%"></span>
-              <span class="mini-cover" style="--img:url('books/covers/sheet1.jpg');background-position:50% 33.333%;--r:-4deg;right:9%;bottom:10%"></span>
-              <span class="photo-badge">143권</span>
-              <span class="photo-go" aria-hidden="true">→</span>
-            </div>
-            <div class="caption">
-              <strong>수업 도서</strong>
-              <span>학년별 도서 목록으로 이동</span>
+            <div class="photo">
+              <img src="./assets/polaroid-books.jpg" alt="자연광이 드는 원목 책상 위에 정돈된 딥 틸·민트·크림 표지의 책 세 권">
+              <div class="photo-label">
+                <strong>수업 도서</strong>
+                <span>학년별 143권</span>
+              </div>
             </div>
           </a>
         </div>
@@ -871,40 +850,11 @@
         <div class="polaroid p-intro">
           <button class="polaroid-btn" type="button" data-modal="narae-intro" aria-haspopup="dialog" aria-label="생각나래 수업 소개 – 상상·창의·나래·디베이트·역사·중등 연계 과정 살펴보기">
             <div class="photo">
-              <svg viewBox="0 0 200 200" role="img" aria-label="여러 권의 책과 생각나래 과정 이름표 일러스트">
-                <defs>
-                  <linearGradient id="gNaraeIntro" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#D5EFEA"/><stop offset="1" stop-color="#FFFFFF"/>
-                  </linearGradient>
-                </defs>
-                <rect width="200" height="200" fill="url(#gNaraeIntro)"/>
-                <circle cx="34" cy="34" r="30" fill="#B8E5E0" opacity=".65"/>
-                <circle cx="170" cy="170" r="34" fill="#F5E6DF" opacity=".7"/>
-                <g>
-                  <rect x="46" y="110" width="108" height="24" rx="6" fill="#0E6D62"/>
-                  <rect x="54" y="110" width="10" height="24" fill="#0A534A"/>
-                  <rect x="70" y="118" width="42" height="5" rx="2.5" fill="#8FD3C9"/>
-                  <rect x="54" y="88" width="100" height="22" rx="6" fill="#A8563B"/>
-                  <rect x="62" y="88" width="9" height="22" fill="#834029"/>
-                  <rect x="78" y="95" width="38" height="5" rx="2.5" fill="#EAC5B5"/>
-                  <rect x="50" y="68" width="92" height="20" rx="6" fill="#BFDCD6"/>
-                  <rect x="58" y="68" width="8" height="20" fill="#A9D2CB"/>
-                  <rect x="72" y="74" width="32" height="5" rx="2.5" fill="#8FBDB5"/>
-                </g>
-                <g font-family="Jua, sans-serif" text-anchor="middle" font-size="11">
-                  <rect x="22" y="140" width="40" height="22" rx="11" fill="#FFFFFF" stroke="#CFE5E1"/>
-                  <text x="42" y="155" fill="#834029">상상</text>
-                  <rect x="66" y="140" width="40" height="22" rx="11" fill="#FFFFFF" stroke="#CFE5E1"/>
-                  <text x="86" y="155" fill="#7E621E">창의</text>
-                  <rect x="110" y="140" width="40" height="22" rx="11" fill="#FFFFFF" stroke="#CFE5E1"/>
-                  <text x="130" y="155" fill="#0E6D62">나래</text>
-                </g>
-              </svg>
-              <span class="photo-go more" aria-hidden="true">＋</span>
-            </div>
-            <div class="caption">
-              <strong>수업 소개</strong>
-              <span>상상 · 창의 · 나래 · 중등 연계</span>
+              <img src="./assets/polaroid-intro.jpg" alt="밝은 책상 위에 펼친 책과 연필, 노트가 놓인 모습">
+              <div class="photo-label">
+                <strong>수업 소개</strong>
+                <span>상상·창의·나래</span>
+              </div>
             </div>
           </button>
         </div>
@@ -913,34 +863,11 @@
         <div class="polaroid p-reviews">
           <button class="polaroid-btn" type="button" data-modal="narae-reviews" aria-haspopup="dialog" aria-label="학부모님 후기 – 네이버·당근 실제 후기 16건 보기">
             <div class="photo">
-              <svg viewBox="0 0 200 200" role="img" aria-label="인용 문장과 네이버 방문 인증 표시가 담긴 후기 카드 일러스트">
-                <defs>
-                  <linearGradient id="gRevN" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#D5EFEA"/><stop offset="1" stop-color="#FFFFFF"/>
-                  </linearGradient>
-                </defs>
-                <rect width="200" height="200" fill="url(#gRevN)"/>
-                <circle cx="164" cy="36" r="30" fill="#B8E5E0" opacity=".6"/>
-                <circle cx="32" cy="168" r="28" fill="#F5E6DF" opacity=".7"/>
-                <rect x="32" y="42" width="136" height="116" rx="16" fill="#FFFFFF" stroke="#CFE5E1"/>
-                <text x="44" y="88" font-size="46" font-family="Georgia, 'Times New Roman', serif" fill="#9FD6CE">“</text>
-                <rect x="40" y="64" width="70" height="22" rx="11" fill="#DDF4E5" stroke="#B7E4C8"/>
-                <rect x="47" y="68.5" width="13" height="13" rx="3.5" fill="#03C75A"/>
-                <text x="53.5" y="78" text-anchor="middle" font-size="9" font-weight="700" font-family="Arial, sans-serif" fill="#FFFFFF">N</text>
-                <text x="66" y="79" font-size="11" font-family="Jua, sans-serif" fill="#0A5C33">방문 인증</text>
-                <rect x="114" y="64" width="50" height="22" rx="11" fill="#FFF0E5" stroke="#FFD2B0"/>
-                <circle cx="124" cy="75" r="4" fill="#FF6F0F"/>
-                <text x="131" y="79" font-size="10.5" font-family="Jua, sans-serif" fill="#9A3D00">당근 5.0</text>
-                <rect x="50" y="102" width="98" height="7" rx="3.5" fill="#D8EAE6"/>
-                <rect x="50" y="116" width="66" height="7" rx="3.5" fill="#D8EAE6"/>
-                <rect x="50" y="130" width="44" height="7" rx="3.5" fill="#E4F1EE"/>
-              </svg>
-              <span class="photo-badge">리뷰 16건</span>
-              <span class="photo-go more" aria-hidden="true">＋</span>
-            </div>
-            <div class="caption">
-              <strong>학부모님 후기</strong>
-              <span>네이버·당근 실제 후기 16건</span>
+              <img src="./assets/polaroid-reviews.jpg" alt="따뜻한 자연광이 드는 베이지 테이블 위의 종이 메모와 머그잔">
+              <div class="photo-label">
+                <strong>학부모님 후기</strong>
+                <span>실제 리뷰 16건</span>
+              </div>
             </div>
           </button>
         </div>
@@ -949,40 +876,11 @@
         <div class="polaroid p-timetable">
           <button class="polaroid-btn" type="button" data-modal="narae-timetable" aria-haspopup="dialog" aria-label="수업 시간표 – 2027 생각나래 양천점 월~금 시간표 보기">
             <div class="photo">
-              <svg viewBox="0 0 200 200" role="img" aria-label="주간 시간표 격자와 시계 일러스트">
-                <defs>
-                  <linearGradient id="gTtN" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#D5EFEA"/><stop offset="1" stop-color="#FFFFFF"/>
-                  </linearGradient>
-                </defs>
-                <rect width="200" height="200" fill="url(#gTtN)"/>
-                <circle cx="30" cy="32" r="28" fill="#B8E5E0" opacity=".65"/>
-                <rect x="34" y="38" width="132" height="124" rx="14" fill="#FFFFFF" stroke="#CFE5E1"/>
-                <rect x="46" y="50" width="108" height="16" rx="6" fill="#E8F2F0"/>
-                <g>
-                  <rect x="46" y="76" width="24" height="18" rx="5" fill="#D5EFEA"/>
-                  <rect x="75" y="76" width="24" height="18" rx="5" fill="#0E6D62"/>
-                  <rect x="104" y="76" width="24" height="18" rx="5" fill="#D5EFEA"/>
-                  <rect x="133" y="76" width="21" height="18" rx="5" fill="#B8E5E0"/>
-                  <rect x="46" y="100" width="24" height="18" rx="5" fill="#F5E6DF"/>
-                  <rect x="75" y="100" width="24" height="18" rx="5" fill="#E4F1EE"/>
-                  <rect x="104" y="100" width="24" height="18" rx="5" fill="#D5EFEA"/>
-                  <rect x="133" y="100" width="21" height="18" rx="5" fill="#E4F1EE"/>
-                  <rect x="46" y="124" width="24" height="18" rx="5" fill="#D5EFEA"/>
-                  <rect x="75" y="124" width="24" height="18" rx="5" fill="#F5E6DF"/>
-                  <rect x="104" y="124" width="24" height="18" rx="5" fill="#D5EFEA"/>
-                  <rect x="133" y="124" width="21" height="18" rx="5" fill="#9FD6CE"/>
-                </g>
-                <circle cx="152" cy="150" r="22" fill="#FFFFFF" stroke="#0E6D62" stroke-width="3.5"/>
-                <path d="M152 150 v-10 M152 150 l7 5" stroke="#0A534A" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-                <circle cx="152" cy="150" r="2.6" fill="#0A534A"/>
-              </svg>
-              <span class="photo-badge">2027 시간표</span>
-              <span class="photo-go more" aria-hidden="true">＋</span>
-            </div>
-            <div class="caption">
-              <strong>수업 시간표</strong>
-              <span>2027 양천점 월~금 시간표</span>
+              <img src="./assets/polaroid-timetable.jpg" alt="화이트·민트 톤 책상 위의 빈 플래너 노트와 탁상시계">
+              <div class="photo-label">
+                <strong>수업 시간표</strong>
+                <span>2027 월~금</span>
+              </div>
             </div>
           </button>
         </div>
