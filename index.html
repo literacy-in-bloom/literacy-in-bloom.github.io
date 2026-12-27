@@ -293,12 +293,13 @@
   .choice-brand{display:flex; align-items:center; gap:13px; margin-top:15px; width:100%; min-width:0}
   .choice-logo{
     flex:none; display:inline-flex; align-items:center; justify-content:center;
-    background:var(--paper); border-radius:15px; height:58px; padding:6px 10px;
-    box-shadow:0 4px 10px rgba(6,40,36,.18);
+    background:transparent; padding:0;
   }
   .choice-logo img{display:block; height:100%; width:auto; object-fit:contain}
-  .choice-card.asobi .choice-logo{width:58px; padding:6px}
-  .choice-card.narae .choice-logo{padding:9px 12px}
+  .choice-card.asobi .choice-logo{width:56px; height:56px}
+  .choice-card.narae .choice-logo{height:56px}
+  /* 생각나래 로고는 학원명 워드마크라 큰 제목(.choice-name)을 겹쳐 쓰지 않음 */
+  .choice-card.narae .choice-name{display:none}
   .choice-name{
     font-family:var(--serif); font-weight:700; font-size:clamp(28px, 7.8vw, 34px);
     line-height:1.15; letter-spacing:-.01em;
@@ -323,14 +324,14 @@
     .choice-name{font-size:36px}
     .choice-desc{font-size:13.5px}
     .choice-brand{margin-top:18px; gap:14px}
-    .choice-logo{height:60px}
-    .choice-card.asobi .choice-logo{width:60px}
+    .choice-card.asobi .choice-logo{width:62px; height:62px}
+    .choice-card.narae .choice-logo{height:62px}
   }
   @media (max-width:380px){
     .choice-card{padding-left:18px; padding-right:18px}
     .choice-brand{gap:11px}
-    .choice-logo{height:52px}
-    .choice-card.asobi .choice-logo{width:52px}
+    .choice-card.asobi .choice-logo{width:50px; height:50px}
+    .choice-card.narae .choice-logo{height:50px}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important; transition:none!important}
@@ -374,7 +375,7 @@
           <span class="choice-arrow" aria-hidden="true">→</span>
         </span>
         <span class="choice-brand">
-          <span class="choice-logo"><img src="./assets/logo-saengaknarae.png" alt="생각나래 로고" width="249" height="113"></span>
+          <span class="choice-logo"><img src="./assets/logo-saengaknarae.png" alt="생각나래 로고" width="244" height="101"></span>
           <span class="choice-name">생각나래</span>
         </span>
         <span class="choice-desc"><span class="desc-chunk">독서 · 토론 · 논술 · 서술형 ·</span> <span class="desc-chunk">한국사 · 디베이트</span></span>
