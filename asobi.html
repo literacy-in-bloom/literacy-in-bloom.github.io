@@ -1030,6 +1030,12 @@
     .logo .logo-ko{font-size:19px}
     .topnav a,.topnav button{padding:0 7px;font-size:11.5px}
   }
+
+  /* header brand logo image */
+  .logo{align-items:center;gap:8px}
+  .logo-img{height:32px;width:32px;object-fit:contain;display:block;flex:none}
+  @media (min-width:760px){ .logo-img{height:34px;width:34px} }
+  @media (max-width:380px){ .logo-img{height:28px;width:28px} }
 </style>
 
 </head>
@@ -1058,7 +1064,7 @@
 <header class="topbar" id="top">
   <div class="topbar-inner">
     <a class="logo" href="./index.html" aria-label="아소비 · Literacy in bloom 첫 화면">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#sym-flower"/></svg>
+      <img class="logo-img" src="./assets/logo-asobi.png" alt="아소비" width="480" height="476">
       <span class="logo-ko">아소비</span>
       <span class="logo-en">Literacy in bloom</span>
     </a>
