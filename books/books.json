@@ -2790,18 +2790,19 @@
   "course": "주제논술",
   "num": 1,
   "title": "빨간 나무",
-  "author": "",
-  "publisher": "",
+  "author": "숀 탠, 김경연",
+  "publisher": "풀빛",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid1_sheet.jpg",
+  "bgx": 0.0,
+  "bgy": 0.0,
   "single": false,
   "tags": [
    "사회",
    "비판적 사고"
-  ]
+  ],
+  "bsz": "500% 500%"
  },
  {
   "i": 147,
@@ -2809,19 +2810,20 @@
   "course": "주제논술",
   "num": 2,
   "title": "순례 주택",
-  "author": "",
-  "publisher": "",
+  "author": "유은실",
+  "publisher": "비룡소",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid1_sheet.jpg",
+  "bgx": 25.0,
+  "bgy": 0.0,
   "single": false,
   "tags": [
    "가족",
    "이웃",
    "성장"
-  ]
+  ],
+  "bsz": "500% 500%"
  },
  {
   "i": 148,
@@ -2829,18 +2831,19 @@
   "course": "주제논술",
   "num": 3,
   "title": "지킬 박사와 하이드",
-  "author": "",
-  "publisher": "",
+  "author": "로버트 스티븐슨, 이미애",
+  "publisher": "푸른숲주니어",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid1_sheet.jpg",
+  "bgx": 50.0,
+  "bgy": 0.0,
   "single": false,
   "tags": [
    "인간 본성",
    "선과 악"
-  ]
+  ],
+  "bsz": "500% 500%"
  },
  {
   "i": 149,
@@ -2848,18 +2851,19 @@
   "course": "주제논술",
   "num": 4,
   "title": "나쁜 과학자들",
-  "author": "",
-  "publisher": "",
+  "author": "비키 오랜스키 위튼스타인, 안희정",
+  "publisher": "다른",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid1_sheet.jpg",
+  "bgx": 75.0,
+  "bgy": 0.0,
   "single": false,
   "tags": [
    "과학",
    "윤리"
-  ]
+  ],
+  "bsz": "500% 500%"
  },
  {
   "i": 150,
@@ -2867,18 +2871,19 @@
   "course": "교과서 문학",
   "num": 1,
   "title": "소음공해",
-  "author": "",
-  "publisher": "",
+  "author": "오정희, 조원희, 강유정",
+  "publisher": "길벗어린이",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid1_sheet.jpg",
+  "bgx": 100.0,
+  "bgy": 0.0,
   "single": false,
   "tags": [
    "환경",
    "사회"
-  ]
+  ],
+  "bsz": "500% 500%"
  },
  {
   "i": 151,
@@ -2886,18 +2891,19 @@
   "course": "교과서 문학",
   "num": 2,
   "title": "옥수수 뺑소니",
-  "author": "",
-  "publisher": "",
+  "author": "박상기, 정원",
+  "publisher": "창비",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid1_sheet.jpg",
+  "bgx": 0.0,
+  "bgy": 25.0,
   "single": false,
   "tags": [
    "성장",
    "이웃"
-  ]
+  ],
+  "bsz": "500% 500%"
  },
  {
   "i": 152,
@@ -2905,18 +2911,19 @@
   "course": "교과서 문학",
   "num": 3,
   "title": "하늘은 맑건만",
-  "author": "",
-  "publisher": "",
+  "author": "현덕, 이지연",
+  "publisher": "창비",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid1_sheet.jpg",
+  "bgx": 25.0,
+  "bgy": 25.0,
   "single": false,
   "tags": [
    "가난",
    "우정"
-  ]
+  ],
+  "bsz": "500% 500%"
  },
  {
   "i": 153,
@@ -2924,18 +2931,19 @@
   "course": "교과서 문학",
   "num": 4,
   "title": "내가 그린 히말라야시다 그림",
-  "author": "",
-  "publisher": "",
+  "author": "성석제, 교은",
+  "publisher": "창비",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid1_sheet.jpg",
+  "bgx": 50.0,
+  "bgy": 25.0,
   "single": false,
   "tags": [
    "꿈",
    "성장"
-  ]
+  ],
+  "bsz": "500% 500%"
  },
  {
   "i": 154,
@@ -2943,18 +2951,19 @@
   "course": "마음산책",
   "num": 1,
   "title": "난쟁이 피터",
-  "author": "",
-  "publisher": "",
+  "author": "호아킴 데 포사다, 데이비드 림, 최승언",
+  "publisher": "마시멜로",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid1_sheet.jpg",
+  "bgx": 75.0,
+  "bgy": 25.0,
   "single": false,
   "tags": [
    "자아",
    "성장"
-  ]
+  ],
+  "bsz": "500% 500%"
  },
  {
   "i": 155,
@@ -2962,18 +2971,19 @@
   "course": "마음산책",
   "num": 2,
   "title": "페인트",
-  "author": "",
-  "publisher": "",
+  "author": "이희영",
+  "publisher": "창비",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid1_sheet.jpg",
+  "bgx": 100.0,
+  "bgy": 25.0,
   "single": false,
   "tags": [
    "가족",
    "성장"
-  ]
+  ],
+  "bsz": "500% 500%"
  },
  {
   "i": 156,
@@ -2981,18 +2991,19 @@
   "course": "마음산책",
   "num": 3,
   "title": "가면 생활자",
-  "author": "",
-  "publisher": "",
+  "author": "조규미",
+  "publisher": "자음과모음",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid1_sheet.jpg",
+  "bgx": 0.0,
+  "bgy": 50.0,
   "single": false,
   "tags": [
    "자아",
    "공감"
-  ]
+  ],
+  "bsz": "500% 500%"
  },
  {
   "i": 157,
@@ -3000,18 +3011,19 @@
   "course": "마음산책",
   "num": 4,
   "title": "티모시의 유산",
-  "author": "",
-  "publisher": "",
+  "author": "시오도어 테일러, 박중서",
+  "publisher": "뜨인돌출판사",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid1_sheet.jpg",
+  "bgx": 25.0,
+  "bgy": 50.0,
   "single": false,
   "tags": [
    "우정",
    "성장"
-  ]
+  ],
+  "bsz": "500% 500%"
  },
  {
   "i": 158,
@@ -3019,18 +3031,19 @@
   "course": "디베이트",
   "num": 1,
   "title": "동백꽃",
-  "author": "",
-  "publisher": "",
+  "author": "전국국어교사모임, 영민",
+  "publisher": "휴머니스트",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid1_sheet.jpg",
+  "bgx": 50.0,
+  "bgy": 50.0,
   "single": false,
   "tags": [
    "사랑",
    "한국문학"
-  ]
+  ],
+  "bsz": "500% 500%"
  },
  {
   "i": 159,
@@ -3038,18 +3051,19 @@
   "course": "디베이트",
   "num": 2,
   "title": "어린왕자",
-  "author": "",
-  "publisher": "",
+  "author": "생텍쥐페리, 김화영",
+  "publisher": "문학동네",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid1_sheet.jpg",
+  "bgx": 75.0,
+  "bgy": 50.0,
   "single": false,
   "tags": [
    "우정",
    "소중함"
-  ]
+  ],
+  "bsz": "500% 500%"
  },
  {
   "i": 160,
@@ -3057,18 +3071,19 @@
   "course": "디베이트",
   "num": 3,
   "title": "이성계 위화도 회군",
-  "author": "",
-  "publisher": "",
+  "author": "에픽캔 편집부",
+  "publisher": "에픽캔",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid1_sheet.jpg",
+  "bgx": 100.0,
+  "bgy": 50.0,
   "single": false,
   "tags": [
    "역사",
    "선택"
-  ]
+  ],
+  "bsz": "500% 500%"
  },
  {
   "i": 161,
@@ -3076,18 +3091,19 @@
   "course": "세계문학 1",
   "num": 1,
   "title": "노인과 바다",
-  "author": "",
-  "publisher": "",
+  "author": "어니스트 헤밍웨이, 박상은",
+  "publisher": "푸른숲주니어",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid1_sheet.jpg",
+  "bgx": 0.0,
+  "bgy": 75.0,
   "single": false,
   "tags": [
    "용기",
    "인내"
-  ]
+  ],
+  "bsz": "500% 500%"
  },
  {
   "i": 162,
@@ -3095,18 +3111,19 @@
   "course": "세계문학 1",
   "num": 2,
   "title": "꽃들에게 희망을",
-  "author": "",
-  "publisher": "",
+  "author": "트리나 폴러스, 김석희",
+  "publisher": "시공주니어",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid1_sheet.jpg",
+  "bgx": 25.0,
+  "bgy": 75.0,
   "single": false,
   "tags": [
    "성장",
    "희망"
-  ]
+  ],
+  "bsz": "500% 500%"
  },
  {
   "i": 163,
@@ -3114,18 +3131,19 @@
   "course": "세계문학 1",
   "num": 3,
   "title": "갈매기의 꿈",
-  "author": "",
-  "publisher": "",
+  "author": "리처드 바크, 공경희",
+  "publisher": "나무옆의자",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid1_sheet.jpg",
+  "bgx": 50.0,
+  "bgy": 75.0,
   "single": false,
   "tags": [
    "꿈",
    "자유"
-  ]
+  ],
+  "bsz": "500% 500%"
  },
  {
   "i": 164,
@@ -3133,18 +3151,19 @@
   "course": "세계문학 1",
   "num": 4,
   "title": "오이 대왕",
-  "author": "",
-  "publisher": "",
+  "author": "크리스티네 뇌스틀링거, 유혜자",
+  "publisher": "사계절",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid1_sheet.jpg",
+  "bgx": 75.0,
+  "bgy": 75.0,
   "single": false,
   "tags": [
    "정체성",
    "가족"
-  ]
+  ],
+  "bsz": "500% 500%"
  },
  {
   "i": 165,
@@ -3152,18 +3171,19 @@
   "course": "통합 논술 1",
   "num": 1,
   "title": "완득이",
-  "author": "",
-  "publisher": "",
+  "author": "김려령",
+  "publisher": "창비",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid1_sheet.jpg",
+  "bgx": 100.0,
+  "bgy": 75.0,
   "single": false,
   "tags": [
    "다문화",
    "성장"
-  ]
+  ],
+  "bsz": "500% 500%"
  },
  {
   "i": 166,
@@ -3171,18 +3191,19 @@
   "course": "통합 논술 1",
   "num": 2,
   "title": "식탁 위의 세계사",
-  "author": "",
-  "publisher": "",
+  "author": "이영숙",
+  "publisher": "창비",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid1_sheet.jpg",
+  "bgx": 0.0,
+  "bgy": 100.0,
   "single": false,
   "tags": [
    "세계사",
    "문화"
-  ]
+  ],
+  "bsz": "500% 500%"
  },
  {
   "i": 167,
@@ -3190,18 +3211,19 @@
   "course": "통합 논술 1",
   "num": 3,
   "title": "구덩이",
-  "author": "",
-  "publisher": "",
+  "author": "루이스 새커, 김영선",
+  "publisher": "창비",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid1_sheet.jpg",
+  "bgx": 25.0,
+  "bgy": 100.0,
   "single": false,
   "tags": [
    "우정",
    "정의"
-  ]
+  ],
+  "bsz": "500% 500%"
  },
  {
   "i": 168,
@@ -3209,18 +3231,19 @@
   "course": "통합 논술 1",
   "num": 4,
   "title": "십대를 위한 사피엔스",
-  "author": "",
-  "publisher": "",
+  "author": "벵트 에릭 엥홀름, 요나 비에른셰르나, 김아영",
+  "publisher": "미래엔아이세움",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid1_sheet.jpg",
+  "bgx": 50.0,
+  "bgy": 100.0,
   "single": false,
   "tags": [
    "인류",
    "과학"
-  ]
+  ],
+  "bsz": "500% 500%"
  },
  {
   "i": 169,
@@ -3228,18 +3251,19 @@
   "course": "한국 고전",
   "num": 1,
   "title": "운영전",
-  "author": "",
-  "publisher": "",
+  "author": "조현설, 흩날린, 전국국어교사모임",
+  "publisher": "휴머니스트",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid2_sheet.jpg",
+  "bgx": 0.0,
+  "bgy": 0.0,
   "single": false,
   "tags": [
    "고전",
    "사랑"
-  ]
+  ],
+  "bsz": "500% 400%"
  },
  {
   "i": 170,
@@ -3247,18 +3271,19 @@
   "course": "한국 고전",
   "num": 2,
   "title": "박씨전",
-  "author": "",
-  "publisher": "",
+  "author": "장재화, 임양",
+  "publisher": "휴머니스트",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid2_sheet.jpg",
+  "bgx": 25.0,
+  "bgy": 0.0,
   "single": false,
   "tags": [
    "고전",
    "지혜"
-  ]
+  ],
+  "bsz": "500% 400%"
  },
  {
   "i": 171,
@@ -3266,18 +3291,19 @@
   "course": "한국 고전",
   "num": 3,
   "title": "허생전",
-  "author": "",
-  "publisher": "",
+  "author": "최나미, 이경국, 한국고소설학회",
+  "publisher": "웅진주니어",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid2_sheet.jpg",
+  "bgx": 50.0,
+  "bgy": 0.0,
   "single": false,
   "tags": [
    "고전",
    "풍자"
-  ]
+  ],
+  "bsz": "500% 400%"
  },
  {
   "i": 172,
@@ -3285,18 +3311,19 @@
   "course": "한국 고전",
   "num": 4,
   "title": "양반전",
-  "author": "",
-  "publisher": "",
+  "author": "박지원, 이옥, 장철문, 이현미",
+  "publisher": "창비",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid2_sheet.jpg",
+  "bgx": 75.0,
+  "bgy": 0.0,
   "single": false,
   "tags": [
    "고전",
    "풍자"
-  ]
+  ],
+  "bsz": "500% 400%"
  },
  {
   "i": 173,
@@ -3304,18 +3331,19 @@
   "course": "주제 논술 2",
   "num": 1,
   "title": "시간을 파는 상점",
-  "author": "",
-  "publisher": "",
+  "author": "김선영",
+  "publisher": "자음과모음",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid2_sheet.jpg",
+  "bgx": 100.0,
+  "bgy": 0.0,
   "single": false,
   "tags": [
    "시간",
    "선택"
-  ]
+  ],
+  "bsz": "500% 400%"
  },
  {
   "i": 174,
@@ -3323,18 +3351,19 @@
   "course": "주제 논술 2",
   "num": 2,
   "title": "아몬드",
-  "author": "",
-  "publisher": "",
+  "author": "손원평",
+  "publisher": "창비",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid2_sheet.jpg",
+  "bgx": 0.0,
+  "bgy": 33.333,
   "single": false,
   "tags": [
    "공감",
    "성장"
-  ]
+  ],
+  "bsz": "500% 400%"
  },
  {
   "i": 175,
@@ -3342,18 +3371,19 @@
   "course": "주제 논술 2",
   "num": 3,
   "title": "죽음의 수용소에서",
-  "author": "",
-  "publisher": "",
+  "author": "빅터 프랭클, 이시형",
+  "publisher": "청아출판사",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid2_sheet.jpg",
+  "bgx": 25.0,
+  "bgy": 33.333,
   "single": false,
   "tags": [
    "삶의 의미",
    "극복"
-  ]
+  ],
+  "bsz": "500% 400%"
  },
  {
   "i": 176,
@@ -3361,18 +3391,19 @@
   "course": "주제 논술 2",
   "num": 4,
   "title": "우아한 거짓말",
-  "author": "",
-  "publisher": "",
+  "author": "김려령",
+  "publisher": "창비",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid2_sheet.jpg",
+  "bgx": 50.0,
+  "bgy": 33.333,
   "single": false,
   "tags": [
    "가족",
    "우정"
-  ]
+  ],
+  "bsz": "500% 400%"
  },
  {
   "i": 177,
@@ -3380,18 +3411,19 @@
   "course": "세계 문학 2",
   "num": 1,
   "title": "올리버 트위스트",
-  "author": "",
-  "publisher": "",
+  "author": "찰스 디킨스, 왕은철",
+  "publisher": "푸른숲주니어",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid2_sheet.jpg",
+  "bgx": 75.0,
+  "bgy": 33.333,
   "single": false,
   "tags": [
    "가난",
    "정의"
-  ]
+  ],
+  "bsz": "500% 400%"
  },
  {
   "i": 178,
@@ -3399,18 +3431,19 @@
   "course": "세계 문학 2",
   "num": 2,
   "title": "동물농장",
-  "author": "",
-  "publisher": "",
+  "author": "조지 오웰, 김욱동",
+  "publisher": "푸른숲주니어",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid2_sheet.jpg",
+  "bgx": 100.0,
+  "bgy": 33.333,
   "single": false,
   "tags": [
    "풍자",
    "권력"
-  ]
+  ],
+  "bsz": "500% 400%"
  },
  {
   "i": 179,
@@ -3418,18 +3451,19 @@
   "course": "세계 문학 2",
   "num": 3,
   "title": "레미제라블",
-  "author": "",
-  "publisher": "",
+  "author": "빅토르 위고, 염명순",
+  "publisher": "비룡소",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid2_sheet.jpg",
+  "bgx": 0.0,
+  "bgy": 66.667,
   "single": false,
   "tags": [
    "정의",
    "용서"
-  ]
+  ],
+  "bsz": "500% 400%"
  },
  {
   "i": 180,
@@ -3437,18 +3471,19 @@
   "course": "통합 논술 2",
   "num": 1,
   "title": "변신",
-  "author": "",
-  "publisher": "",
+  "author": "프란츠 카프카, 장혜경",
+  "publisher": "푸른숲주니어",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid2_sheet.jpg",
+  "bgx": 25.0,
+  "bgy": 66.667,
   "single": false,
   "tags": [
    "소외",
    "가족"
-  ]
+  ],
+  "bsz": "500% 400%"
  },
  {
   "i": 181,
@@ -3456,18 +3491,19 @@
   "course": "통합 논술 2",
   "num": 2,
   "title": "왜 세계의 절반은 굶주리는가",
-  "author": "",
-  "publisher": "",
+  "author": "장 지글러, 유영미",
+  "publisher": "갈라파고스",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid2_sheet.jpg",
+  "bgx": 50.0,
+  "bgy": 66.667,
   "single": false,
   "tags": [
    "빈곤",
    "세계"
-  ]
+  ],
+  "bsz": "500% 400%"
  },
  {
   "i": 182,
@@ -3475,18 +3511,19 @@
   "course": "통합 논술 2",
   "num": 3,
   "title": "지금 당장 기후 토론",
-  "author": "",
-  "publisher": "",
+  "author": "김추령",
+  "publisher": "우리학교",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid2_sheet.jpg",
+  "bgx": 75.0,
+  "bgy": 66.667,
   "single": false,
   "tags": [
    "기후",
    "환경"
-  ]
+  ],
+  "bsz": "500% 400%"
  },
  {
   "i": 183,
@@ -3494,18 +3531,19 @@
   "course": "통합 논술 2",
   "num": 4,
   "title": "나의 첫 지정학 수업(세계지리)",
-  "author": "",
-  "publisher": "",
+  "author": "전국지리교사모임, 박병석, 안민호 외",
+  "publisher": "탐",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid2_sheet.jpg",
+  "bgx": 100.0,
+  "bgy": 66.667,
   "single": false,
   "tags": [
    "지리",
    "세계"
-  ]
+  ],
+  "bsz": "500% 400%"
  },
  {
   "i": 184,
@@ -3514,18 +3552,19 @@
   "num": 1,
   "title": "벙어리 삼룡이",
   "author": "나도향",
-  "publisher": "",
+  "publisher": "문학과지성사",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid2_sheet.jpg",
+  "bgx": 0.0,
+  "bgy": 100.0,
   "single": false,
   "tags": [
    "한국문학",
    "사랑"
   ],
-  "listed": "나도향-벙어리 삼룡이"
+  "listed": "나도향-벙어리 삼룡이",
+  "bsz": "500% 400%"
  },
  {
   "i": 185,
@@ -3534,18 +3573,19 @@
   "num": 2,
   "title": "화수분",
   "author": "전영택",
-  "publisher": "",
+  "publisher": "문학과지성사",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid2_sheet.jpg",
+  "bgx": 25.0,
+  "bgy": 100.0,
   "single": false,
   "tags": [
    "가족",
    "모성"
   ],
-  "listed": "전영택-화수분"
+  "listed": "전영택-화수분",
+  "bsz": "500% 400%"
  },
  {
   "i": 186,
@@ -3554,18 +3594,19 @@
   "num": 3,
   "title": "운수 좋은 날",
   "author": "현진건",
-  "publisher": "",
+  "publisher": "문학과지성사",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid2_sheet.jpg",
+  "bgx": 50.0,
+  "bgy": 100.0,
   "single": false,
   "tags": [
    "가난",
    "시대상"
   ],
-  "listed": "현진건-운수 좋은 날"
+  "listed": "현진건-운수 좋은 날",
+  "bsz": "500% 400%"
  },
  {
   "i": 187,
@@ -3574,18 +3615,19 @@
   "num": 4,
   "title": "배따라기, 태형, 감자",
   "author": "김동인",
-  "publisher": "",
+  "publisher": "문학과지성사",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid2_sheet.jpg",
+  "bgx": 75.0,
+  "bgy": 100.0,
   "single": false,
   "tags": [
    "한국문학",
    "시대상"
   ],
-  "listed": "김동인-배따라기, 태형, 감자"
+  "listed": "김동인-배따라기, 태형, 감자",
+  "bsz": "500% 400%"
  },
  {
   "i": 188,
@@ -3593,19 +3635,20 @@
   "course": "한국 단편",
   "num": 5,
   "title": "사하촌, 모래톱 이야기",
-  "author": "김정한",
-  "publisher": "",
+  "author": "김정한, 안수길",
+  "publisher": "창비",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid2_sheet.jpg",
+  "bgx": 100.0,
+  "bgy": 100.0,
   "single": false,
   "tags": [
    "농민",
    "시대상"
   ],
-  "listed": "김정한-사하촌,모래톱 이야기"
+  "listed": "김정한-사하촌,모래톱 이야기",
+  "bsz": "500% 400%"
  },
  {
   "i": 189,
@@ -3693,18 +3736,19 @@
   "course": "세계 문학 3",
   "num": 1,
   "title": "데미안",
-  "author": "",
-  "publisher": "",
+  "author": "헤르만 헤세, 전은경",
+  "publisher": "푸른숲주니어",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid3_sheet.jpg",
+  "bgx": 0.0,
+  "bgy": 0.0,
   "single": false,
   "tags": [
    "자아",
    "성장"
-  ]
+  ],
+  "bsz": "500% 300%"
  },
  {
   "i": 194,
@@ -3712,18 +3756,19 @@
   "course": "세계 문학 3",
   "num": 2,
   "title": "멋진 신세계",
-  "author": "",
-  "publisher": "",
+  "author": "올더스 헉슬리, 이혜인",
+  "publisher": "푸른숲주니어",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid3_sheet.jpg",
+  "bgx": 25.0,
+  "bgy": 0.0,
   "single": false,
   "tags": [
    "과학",
    "자유"
-  ]
+  ],
+  "bsz": "500% 300%"
  },
  {
   "i": 195,
@@ -3731,18 +3776,19 @@
   "course": "세계 문학 3",
   "num": 3,
   "title": "1984",
-  "author": "",
-  "publisher": "",
+  "author": "조지 오웰, 이혜인",
+  "publisher": "푸른숲주니어",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid3_sheet.jpg",
+  "bgx": 50.0,
+  "bgy": 0.0,
   "single": false,
   "tags": [
    "권력",
    "감시"
-  ]
+  ],
+  "bsz": "500% 300%"
  },
  {
   "i": 196,
@@ -3750,18 +3796,19 @@
   "course": "분석 논술",
   "num": 1,
   "title": "나는 빠리의 택시 운전사",
-  "author": "",
-  "publisher": "",
+  "author": "홍세화",
+  "publisher": "창비",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid3_sheet.jpg",
+  "bgx": 75.0,
+  "bgy": 0.0,
   "single": false,
   "tags": [
    "사회",
    "인권"
-  ]
+  ],
+  "bsz": "500% 300%"
  },
  {
   "i": 197,
@@ -3769,18 +3816,19 @@
   "course": "분석 논술",
   "num": 2,
   "title": "죽은 시인의 사회",
-  "author": "",
-  "publisher": "",
+  "author": "N.H.클라인바움, 한은주",
+  "publisher": "서교출판사",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid3_sheet.jpg",
+  "bgx": 100.0,
+  "bgy": 0.0,
   "single": false,
   "tags": [
    "교육",
    "자유"
-  ]
+  ],
+  "bsz": "500% 300%"
  },
  {
   "i": 198,
@@ -3788,18 +3836,19 @@
   "course": "분석 논술",
   "num": 3,
   "title": "평균의 종말",
-  "author": "",
-  "publisher": "",
+  "author": "토드 로즈, 정미나, 이우일",
+  "publisher": "21세기북스",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid3_sheet.jpg",
+  "bgx": 0.0,
+  "bgy": 50.0,
   "single": false,
   "tags": [
    "개성",
    "잠재력"
-  ]
+  ],
+  "bsz": "500% 300%"
  },
  {
   "i": 199,
@@ -3807,18 +3856,19 @@
   "course": "분석 논술",
   "num": 4,
   "title": "심리학이 이토록 재밌을 줄이야",
-  "author": "",
-  "publisher": "",
+  "author": "류혜인",
+  "publisher": "스몰빅인사이트",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid3_sheet.jpg",
+  "bgx": 25.0,
+  "bgy": 50.0,
   "single": false,
   "tags": [
    "심리",
    "자아"
-  ]
+  ],
+  "bsz": "500% 300%"
  },
  {
   "i": 200,
@@ -3826,18 +3876,19 @@
   "course": "고등 필독",
   "num": 1,
   "title": "과학, 재미가 먼저다",
-  "author": "",
-  "publisher": "",
+  "author": "장인수",
+  "publisher": "포르체",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid3_sheet.jpg",
+  "bgx": 50.0,
+  "bgy": 50.0,
   "single": false,
   "tags": [
    "과학",
    "호기심"
-  ]
+  ],
+  "bsz": "500% 300%"
  },
  {
   "i": 201,
@@ -3845,18 +3896,19 @@
   "course": "고등 필독",
   "num": 2,
   "title": "지리의 힘",
-  "author": "",
-  "publisher": "",
+  "author": "팀 마샬, 김미선",
+  "publisher": "사이",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid3_sheet.jpg",
+  "bgx": 75.0,
+  "bgy": 50.0,
   "single": false,
   "tags": [
    "지리",
    "세계"
-  ]
+  ],
+  "bsz": "500% 300%"
  },
  {
   "i": 202,
@@ -3864,18 +3916,19 @@
   "course": "고등 필독",
   "num": 3,
   "title": "청소년을 위한 역사란 무엇인가",
-  "author": "",
-  "publisher": "",
+  "author": "최경석, 서은경",
+  "publisher": "살림FRIENDS",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid3_sheet.jpg",
+  "bgx": 100.0,
+  "bgy": 50.0,
   "single": false,
   "tags": [
    "역사",
    "비판적 사고"
-  ]
+  ],
+  "bsz": "500% 300%"
  },
  {
   "i": 203,
@@ -3883,18 +3936,19 @@
   "course": "고등 필독",
   "num": 4,
   "title": "청소년을 위한 정의란 무엇인가",
-  "author": "",
-  "publisher": "",
+  "author": "마이클 샌델, 신현주, 조혜진",
+  "publisher": "미래엔아이세움",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid3_sheet.jpg",
+  "bgx": 0.0,
+  "bgy": 100.0,
   "single": false,
   "tags": [
    "정의",
    "철학"
-  ]
+  ],
+  "bsz": "500% 300%"
  },
  {
   "i": 204,
@@ -3902,19 +3956,20 @@
   "course": "고등 교과서 소설",
   "num": 1,
   "title": "아우를 위하여",
-  "author": "황석영",
-  "publisher": "",
+  "author": "황석영, 이상권",
+  "publisher": "다림",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid3_sheet.jpg",
+  "bgx": 25.0,
+  "bgy": 100.0,
   "single": false,
   "tags": [
    "전쟁",
    "가족"
   ],
-  "listed": "아우를 위하여 (황석영)"
+  "listed": "아우를 위하여 (황석영)",
+  "bsz": "500% 300%"
  },
  {
   "i": 205,
@@ -3922,19 +3977,20 @@
   "course": "고등 교과서 소설",
   "num": 2,
   "title": "유자소전",
-  "author": "이문구",
-  "publisher": "",
+  "author": "이문구, 조남현, 방민호",
+  "publisher": "휴이넘",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid3_sheet.jpg",
+  "bgx": 50.0,
+  "bgy": 100.0,
   "single": false,
   "tags": [
    "전통",
    "인물"
   ],
-  "listed": "유자소전 (이문구)"
+  "listed": "유자소전 (이문구)",
+  "bsz": "500% 300%"
  },
  {
   "i": 206,
@@ -3943,18 +3999,19 @@
   "num": 3,
   "title": "아홉 켤레의 구두로 남은 사내",
   "author": "윤흥길",
-  "publisher": "",
+  "publisher": "문학과지성사",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid3_sheet.jpg",
+  "bgx": 75.0,
+  "bgy": 100.0,
   "single": false,
   "tags": [
    "산업화",
    "가족"
   ],
-  "listed": "아홉 켤레의 구두로 남은 사내 (윤흥길)"
+  "listed": "아홉 켤레의 구두로 남은 사내 (윤흥길)",
+  "bsz": "500% 300%"
  },
  {
   "i": 207,
@@ -3963,18 +4020,19 @@
   "num": 4,
   "title": "돌다리",
   "author": "이태준",
-  "publisher": "",
+  "publisher": "다림",
   "kind": "book",
   "note": "",
-  "img": null,
-  "bgx": 0,
-  "bgy": 0,
+  "img": "covers/mid3_sheet.jpg",
+  "bgx": 100.0,
+  "bgy": 100.0,
   "single": false,
   "tags": [
    "시대상",
    "고향"
   ],
-  "listed": "돌다리 (이태준)"
+  "listed": "돌다리 (이태준)",
+  "bsz": "500% 300%"
  },
  {
   "i": 208,
