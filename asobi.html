@@ -561,7 +561,7 @@
   .flow-list strong{display:block;font-size:13.5px;color:var(--text);line-height:1.4}
   .flow-list p{margin:2px 0 0;font-size:12.5px;line-height:1.55;color:var(--text-soft);word-break:keep-all}
 
-  /* ---------- 아소비 수업 과정 5단계 ---------- */
+  /* ---------- 아소비 수업 과정 4단계 ---------- */
   .stage-block{margin:0 0 12px}
   .stage-block .m-block-head{margin-bottom:10px}
   .stage-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -573,6 +573,14 @@
     font-family:var(--font-title);font-weight:700;font-size:17px;line-height:1.2;color:var(--asobi-deep);letter-spacing:0;
     white-space:nowrap;word-break:keep-all;text-align:center;
   }
+  .stage-subjects.subjects-grow,.stage-subjects.subjects-master,.stage-subjects.subjects-elem{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .stage-subjects.subjects-grow li{grid-column:span 3}
+  .stage-subjects.subjects-grow li:nth-child(n+5){grid-column:span 4}
+  .stage-subjects.subjects-master li{grid-column:span 4}
+  .stage-subjects.subjects-master li:first-child{grid-column:1 / -1}
+  .stage-subjects.subjects-elem li{grid-column:span 6}
+  .stage-subjects.subjects-elem li:nth-child(n+5){grid-column:span 4}
+  @media (max-width:359px){ .stage-subjects li{padding-left:2px;padding-right:2px;font-size:15px} }
   .stage-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
   .stage-no{
     flex:none;display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 6px;border-radius:8px;
@@ -1390,7 +1398,7 @@
   <p class="modal-lead">처음 글자를 만나는 6세~초2 친구들이 한글을 부담 없이 떼고, 낱말과 짧은 글을 꾸준히 읽으며 기초 문해력을 다지는 과정입니다.</p>
   <section class="stage-block">
     <div class="m-block-head">
-      <h3>수업 과정 · 5단계</h3>
+      <h3>수업 과정 · 4단계</h3>
     </div>
     <ol class="stage-list">
       <li class="stage">
@@ -1401,40 +1409,26 @@
       </li>
       <li class="stage">
         <div class="stage-top"><span class="stage-no" aria-hidden="true">02</span><h4 class="stage-name">그로우</h4><span class="stage-en">Grow</span></div>
-        <dl class="stage-fields">
-          <div><dt>대상</dt><dd>준비 중</dd></div>
-          <div><dt>목표</dt><dd>준비 중</dd></div>
-          <div><dt>주요 학습</dt><dd>준비 중</dd></div>
-        </dl>
+        <ul class="stage-subjects subjects-grow" aria-label="그로우 수업 과목">
+          <li>한글</li><li>한자</li><li>수학</li><li>연산</li><li>칠교</li><li>두뇌톡톡</li><li>언어톡톡</li>
+        </ul>
       </li>
       <li class="stage">
         <div class="stage-top"><span class="stage-no" aria-hidden="true">03</span><h4 class="stage-name">마스터</h4><span class="stage-en">Master</span></div>
-        <dl class="stage-fields">
-          <div><dt>대상</dt><dd>준비 중</dd></div>
-          <div><dt>목표</dt><dd>준비 중</dd></div>
-          <div><dt>주요 학습</dt><dd>준비 중</dd></div>
-        </dl>
+        <ul class="stage-subjects subjects-master" aria-label="마스터 수업 과목">
+          <li>기초/기본 문해력</li><li>한자</li><li>수학</li><li>연산</li><li>칠교</li><li>두뇌톡톡</li><li>언어톡톡</li>
+        </ul>
       </li>
       <li class="stage">
-        <div class="stage-top"><span class="stage-no" aria-hidden="true">04</span><h4 class="stage-name">초등 1</h4></div>
-        <dl class="stage-fields">
-          <div><dt>대상</dt><dd>준비 중</dd></div>
-          <div><dt>목표</dt><dd>준비 중</dd></div>
-          <div><dt>주요 학습</dt><dd>준비 중</dd></div>
-        </dl>
-      </li>
-      <li class="stage">
-        <div class="stage-top"><span class="stage-no" aria-hidden="true">05</span><h4 class="stage-name">초등 2</h4></div>
-        <dl class="stage-fields">
-          <div><dt>대상</dt><dd>준비 중</dd></div>
-          <div><dt>목표</dt><dd>준비 중</dd></div>
-          <div><dt>주요 학습</dt><dd>준비 중</dd></div>
-        </dl>
+        <div class="stage-top"><span class="stage-no" aria-hidden="true">04</span><h4 class="stage-name">초등 1·2</h4></div>
+        <ul class="stage-subjects subjects-elem" aria-label="초등 1·2 수업 과목">
+          <li>국어수학</li><li>심화 문해력 논술</li><li>어휘력 마침표</li><li>연산</li><li>두뇌톡톡</li><li>언어톡톡</li><li>한자</li>
+        </ul>
       </li>
     </ol>
-    <p class="stage-note">각 단계의 대상과 수업 내용은 정리되는 대로 채워집니다.</p>
+    <p class="stage-note">각 단계의 대상과 수업 시간은 정리되는 대로 채워집니다.</p>
   </section>
-  <p class="draft-note"><b>초안 안내</b> · 5단계 큰 틀만 먼저 넣어 두었습니다. 단계별 대상 · 목표 · 주요 학습은 실제 커리큘럼으로 채워 주세요.</p>
+  <p class="draft-note"><b>초안 안내</b> · 4단계 구성과 단계별 과목까지 반영한 초안입니다. 실제 수업 운영에 맞춰 세부 내용은 조정될 수 있습니다.</p>
 </template>
 
 <template id="tpl-asobi-photos">
