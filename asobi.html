@@ -568,19 +568,28 @@
   .stage{background:var(--surface);border:1px solid var(--line-soft);border-radius:14px;padding:12px 15px}
   .stage-subjects{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 0;padding:9px 0 0;border-top:1px dashed var(--line-soft)}
   .stage-subjects li{
-    display:flex;align-items:center;justify-content:center;min-width:0;padding:10px 4px;border-radius:11px;
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;min-width:0;padding:8px 5px 7px;border-radius:12px;
     background:var(--asobi-soft);border:1px solid var(--line-soft);
-    font-family:var(--font-title);font-weight:700;font-size:17px;line-height:1.2;color:var(--asobi-deep);letter-spacing:0;
-    white-space:nowrap;word-break:keep-all;text-align:center;
   }
-  .stage-subjects.subjects-grow,.stage-subjects.subjects-master,.stage-subjects.subjects-elem{grid-template-columns:repeat(12,minmax(0,1fr))}
-  .stage-subjects.subjects-grow li{grid-column:span 3}
-  .stage-subjects.subjects-grow li:nth-child(n+5){grid-column:span 4}
-  .stage-subjects.subjects-master li{grid-column:span 4}
+  .stage-subjects .subj-name{
+    display:flex;align-items:center;justify-content:center;width:100%;min-height:2.35em;
+    font-family:var(--font-title);font-weight:700;font-size:17px;line-height:1.15;color:var(--asobi-deep);letter-spacing:0;
+    white-space:normal;word-break:keep-all;text-align:center;
+  }
+  .stage-subjects .subj-cover{
+    display:block;width:100%;max-width:118px;aspect-ratio:5 / 7;padding:3px;border-radius:9px;overflow:hidden;
+    background:#fff;box-shadow:0 5px 12px rgba(3,14,40,.32);
+  }
+  .stage-subjects .subj-cover img{display:block;width:100%;height:100%;object-fit:contain;border-radius:6px}
+  .stage-subjects.subjects-basic .subj-cover{aspect-ratio:495 / 392}
+  .stage-subjects .subj-covers{display:flex;justify-content:center;gap:10px;width:100%}
+  .stage-subjects .subj-covers .subj-cover{width:94px;flex:none}
   .stage-subjects.subjects-master li:first-child{grid-column:1 / -1}
-  .stage-subjects.subjects-elem li{grid-column:span 6}
-  .stage-subjects.subjects-elem li:nth-child(n+5){grid-column:span 4}
-  @media (max-width:359px){ .stage-subjects li{padding-left:2px;padding-right:2px;font-size:15px} }
+  .stage-subjects.subjects-master li:first-child .subj-name{min-height:0}
+  .stage-subjects.subjects-grow li:last-child,.stage-subjects.subjects-elem li:last-child{grid-column:2}
+  .stage-subjects li.is-bare{justify-content:center}
+  .stage-subjects li.is-bare .subj-name{min-height:0}
+  @media (max-width:359px){ .stage-subjects li{padding-left:3px;padding-right:3px} .stage-subjects .subj-name{font-size:15px} }
   .stage-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
   .stage-no{
     flex:none;display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 6px;border-radius:8px;
@@ -1403,26 +1412,46 @@
     <ol class="stage-list">
       <li class="stage">
         <div class="stage-top"><span class="stage-no" aria-hidden="true">01</span><h4 class="stage-name">베이직</h4><span class="stage-en">Basic</span></div>
-        <ul class="stage-subjects" aria-label="베이직 수업 과목">
-          <li>한글</li><li>수학</li><li>칠교</li>
+        <ul class="stage-subjects subjects-basic" aria-label="베이직 수업 과목">
+          <li><span class="subj-name">한글</span><span class="subj-cover"><img src="./assets/asobi-books/basic-hangul.png" alt="베이직 한글 교재 표지 – 개굴~개굴~ 한글" width="360" height="285" loading="lazy" decoding="async"></span></li>
+          <li><span class="subj-name">수학</span><span class="subj-cover"><img src="./assets/asobi-books/basic-math.png" alt="베이직 수학 교재 표지 – 꿀~꿀~ 수학" width="360" height="285" loading="lazy" decoding="async"></span></li>
+          <li><span class="subj-name">칠교</span><span class="subj-cover"><img src="./assets/asobi-books/basic-chilgyo.png" alt="베이직 칠교 교재 표지 – 폴짝~폴짝~ 칠교" width="360" height="285" loading="lazy" decoding="async"></span></li>
         </ul>
       </li>
       <li class="stage">
         <div class="stage-top"><span class="stage-no" aria-hidden="true">02</span><h4 class="stage-name">그로우</h4><span class="stage-en">Grow</span></div>
         <ul class="stage-subjects subjects-grow" aria-label="그로우 수업 과목">
-          <li>한글</li><li>한자</li><li>수학</li><li>칠교</li><li>연산</li><li>두뇌톡톡</li><li>언어톡톡</li>
+          <li><span class="subj-name">한글</span><span class="subj-cover"><img src="./assets/asobi-books/grow-hangul.png" alt="그로우 한글 교재 표지" width="360" height="286" loading="lazy" decoding="async"></span></li>
+          <li><span class="subj-name">한자</span><span class="subj-cover"><img src="./assets/asobi-books/grow-hanja.png" alt="그로우 한자 교재 표지 – 호호 한자" width="360" height="286" loading="lazy" decoding="async"></span></li>
+          <li><span class="subj-name">수학</span><span class="subj-cover"><img src="./assets/asobi-books/grow-math.png" alt="그로우 수학 교재 표지 – 꼬리꼬리 수학" width="360" height="286" loading="lazy" decoding="async"></span></li>
+          <li><span class="subj-name">칠교</span><span class="subj-cover"><img src="./assets/asobi-books/grow-chilgyo.png" alt="그로우 칠교 교재 표지 – 요기조기 칠교" width="360" height="286" loading="lazy" decoding="async"></span></li>
+          <li class="is-bare"><span class="subj-name">연산</span></li>
+          <li><span class="subj-name">두뇌톡톡</span><span class="subj-cover"><img src="./assets/asobi-books/tok-brain.png" alt="두뇌톡톡 프로그램 교재 표지" width="297" height="421" loading="lazy" decoding="async"></span></li>
+          <li><span class="subj-name">언어톡톡</span><span class="subj-cover"><img src="./assets/asobi-books/tok-language.png" alt="언어톡톡 프로그램 교재 표지" width="298" height="421" loading="lazy" decoding="async"></span></li>
         </ul>
       </li>
       <li class="stage">
         <div class="stage-top"><span class="stage-no" aria-hidden="true">03</span><h4 class="stage-name">마스터</h4><span class="stage-en">Master</span></div>
         <ul class="stage-subjects subjects-master" aria-label="마스터 수업 과목">
-          <li>기초/기본 문해력</li><li>한자</li><li>수학</li><li>칠교</li><li>연산</li><li>두뇌톡톡</li><li>언어톡톡</li>
+          <li><span class="subj-name">기초/기본 문해력</span><span class="subj-covers"><span class="subj-cover"><img src="./assets/asobi-books/master-munhae-gicho.png" alt="기초 문해력 교재 표지" width="299" height="420" loading="lazy" decoding="async"></span><span class="subj-cover"><img src="./assets/asobi-books/master-munhae-gibon.png" alt="기본 문해력 교재 표지" width="300" height="420" loading="lazy" decoding="async"></span></span></li>
+          <li><span class="subj-name">한자</span><span class="subj-cover"><img src="./assets/asobi-books/master-hanja.png" alt="마스터 한자 교재 표지 – 호호 한자" width="360" height="285" loading="lazy" decoding="async"></span></li>
+          <li><span class="subj-name">수학</span><span class="subj-cover"><img src="./assets/asobi-books/master-math.png" alt="사고력 수학 교재 표지" width="289" height="416" loading="lazy" decoding="async"></span></li>
+          <li><span class="subj-name">칠교</span><span class="subj-cover"><img src="./assets/asobi-books/master-chilgyo.png" alt="마스터 칠교 교재 표지 – 요기조기 칠교" width="360" height="285" loading="lazy" decoding="async"></span></li>
+          <li class="is-bare"><span class="subj-name">연산</span></li>
+          <li><span class="subj-name">두뇌톡톡</span><span class="subj-cover"><img src="./assets/asobi-books/tok-brain.png" alt="두뇌톡톡 프로그램 교재 표지" width="297" height="421" loading="lazy" decoding="async"></span></li>
+          <li><span class="subj-name">언어톡톡</span><span class="subj-cover"><img src="./assets/asobi-books/tok-language.png" alt="언어톡톡 프로그램 교재 표지" width="298" height="421" loading="lazy" decoding="async"></span></li>
         </ul>
       </li>
       <li class="stage">
         <div class="stage-top"><span class="stage-no" aria-hidden="true">04</span><h4 class="stage-name">초등 1·2</h4></div>
         <ul class="stage-subjects subjects-elem" aria-label="초등 1·2 수업 과목">
-          <li>국어수학</li><li>심화 문해력 논술</li><li>어휘력 마침표</li><li>한자</li><li>두뇌톡톡</li><li>언어톡톡</li><li>연산</li>
+          <li><span class="subj-name">국어수학</span><span class="subj-cover"><img src="./assets/asobi-books/elem-korean-math.png" alt="초등 국어수학 교재 표지" width="298" height="419" loading="lazy" decoding="async"></span></li>
+          <li><span class="subj-name">심화 문해력 논술</span><span class="subj-cover"><img src="./assets/asobi-books/elem-simhwa-nonmun.png" alt="심화 문해력 논술 교재 표지" width="297" height="419" loading="lazy" decoding="async"></span></li>
+          <li><span class="subj-name">어휘력 마침표</span><span class="subj-cover"><img src="./assets/asobi-books/elem-eohwi-machimpyo.png" alt="교과서 어휘 마침표 교재 표지" width="260" height="370" loading="lazy" decoding="async"></span></li>
+          <li><span class="subj-name">한자</span><span class="subj-cover"><img src="./assets/asobi-books/elem-hanja.png" alt="초등 한자 교재 표지" width="298" height="424" loading="lazy" decoding="async"></span></li>
+          <li><span class="subj-name">두뇌톡톡</span><span class="subj-cover"><img src="./assets/asobi-books/tok-brain.png" alt="두뇌톡톡 프로그램 교재 표지" width="297" height="421" loading="lazy" decoding="async"></span></li>
+          <li><span class="subj-name">언어톡톡</span><span class="subj-cover"><img src="./assets/asobi-books/tok-language.png" alt="언어톡톡 프로그램 교재 표지" width="298" height="421" loading="lazy" decoding="async"></span></li>
+          <li><span class="subj-name">연산</span><span class="subj-cover"><img src="./assets/asobi-books/elem-yunsan.png" alt="연산 교재 표지" width="255" height="362" loading="lazy" decoding="async"></span></li>
         </ul>
       </li>
     </ol>
