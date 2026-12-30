@@ -562,8 +562,17 @@
   .flow-list p{margin:2px 0 0;font-size:12.5px;line-height:1.55;color:var(--text-soft);word-break:keep-all}
 
   /* ---------- 아소비 수업 과정 5단계 ---------- */
+  .stage-block{margin:0 0 12px}
+  .stage-block .m-block-head{margin-bottom:10px}
   .stage-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-  .stage{background:var(--surface);border:1px solid var(--line-soft);border-radius:14px;padding:11px 13px}
+  .stage{background:var(--surface);border:1px solid var(--line-soft);border-radius:14px;padding:12px 15px}
+  .stage-subjects{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 0;padding:9px 0 0;border-top:1px dashed var(--line-soft)}
+  .stage-subjects li{
+    display:flex;align-items:center;justify-content:center;min-width:0;padding:10px 4px;border-radius:11px;
+    background:var(--asobi-soft);border:1px solid var(--line-soft);
+    font-family:var(--font-title);font-weight:700;font-size:17px;line-height:1.2;color:var(--asobi-deep);letter-spacing:0;
+    white-space:nowrap;word-break:keep-all;text-align:center;
+  }
   .stage-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
   .stage-no{
     flex:none;display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 6px;border-radius:8px;
@@ -1379,28 +1388,16 @@
 <!-- ================= MODAL TEMPLATES ================= -->
 <template id="tpl-asobi-intro">
   <p class="modal-lead">처음 글자를 만나는 6세~초2 친구들이 한글을 부담 없이 떼고, 낱말과 짧은 글을 꾸준히 읽으며 기초 문해력을 다지는 과정입니다.</p>
-  <section class="m-block m-asobi">
-    <div class="m-block-head">
-      <span class="pill pill-asobi">아소비</span>
-      <h3>한글부터 문해력까지</h3>
-    </div>
-    <p>한글을 떼는 데서 멈추지 않고, 낱말의 뜻을 알고 짧은 글을 이해하는 힘까지 차근차근 쌓아 갑니다.</p>
-    <ul class="tag-list">
-      <li>한글 익히기</li><li>또박또박 읽기</li><li>낱말 · 어휘</li><li>문해력 기초</li>
-    </ul>
-  </section>
-  <section class="m-block">
+  <section class="stage-block">
     <div class="m-block-head">
       <h3>수업 과정 · 5단계</h3>
     </div>
     <ol class="stage-list">
       <li class="stage">
         <div class="stage-top"><span class="stage-no" aria-hidden="true">01</span><h4 class="stage-name">베이직</h4><span class="stage-en">Basic</span></div>
-        <dl class="stage-fields">
-          <div><dt>대상</dt><dd>준비 중</dd></div>
-          <div><dt>목표</dt><dd>준비 중</dd></div>
-          <div><dt>주요 학습</dt><dd>준비 중</dd></div>
-        </dl>
+        <ul class="stage-subjects" aria-label="베이직 수업 과목">
+          <li>한글</li><li>수학</li><li>칠교</li>
+        </ul>
       </li>
       <li class="stage">
         <div class="stage-top"><span class="stage-no" aria-hidden="true">02</span><h4 class="stage-name">그로우</h4><span class="stage-en">Grow</span></div>
