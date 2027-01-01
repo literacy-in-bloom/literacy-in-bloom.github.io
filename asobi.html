@@ -716,9 +716,9 @@
 
   /* timetable — 아소비 주간 수업 시간표 (월~목 3~6시 · 금 탐구/보강) */
   .att-wrap{max-width:520px;margin:0 auto;padding:2px 0}
-  .att{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:5px 5px;margin:0}
-  .att col.att-c-time{width:44px}
-  .att col.att-c-fri{width:30%}
+  .att{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:4px 5px;margin:0}
+  .att col.att-c-time{width:70px}
+  .att col.att-c-fri{width:27%}
   .att th,.att td{padding:0;box-sizing:border-box}
   .att thead th{
     height:34px;border-radius:10px;background:#FFE079;color:#123568;
@@ -729,7 +729,7 @@
   .att thead th.att-fri-head{background:#F7CB37}
   .att tbody th.att-time{text-align:center;vertical-align:middle;white-space:nowrap}
   .att tbody th.att-time b{display:block;font-family:'Jua', var(--font-title), sans-serif;font-weight:400;font-size:17px;line-height:1.05;color:#fff;letter-spacing:.01em}
-  .att tbody th.att-time small{display:block;margin-top:2px;font-size:9.5px;font-weight:700;line-height:1;color:rgba(255,255,255,.6);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .att tbody th.att-time small{display:block;margin-top:2px;font-size:9.5px;font-weight:700;line-height:1;color:rgba(255,255,255,.72);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
   .att td.att-cell{
     height:54px;border-radius:12px;background:rgba(255,255,255,.09);border:1px solid rgba(255,224,121,.24);
     color:#fff;font-size:13px;font-weight:700;letter-spacing:.02em;text-align:center;vertical-align:middle;
@@ -741,7 +741,7 @@
     border-radius:14px;background:linear-gradient(180deg,#FFE079 0%,#F7CB37 100%);
     color:#123568;text-align:center;vertical-align:middle;padding:8px 3px;
   }
-  .att td.att-fri strong{display:block;font-family:'Jua', var(--font-title), sans-serif;font-weight:400;font-size:16.5px;line-height:1.3;letter-spacing:.01em;white-space:nowrap}
+  .att td.att-fri strong{display:block;font-family:var(--font-ui);font-weight:700;font-size:13px;line-height:1.3;letter-spacing:.02em;white-space:nowrap}
   .att td.att-fri .att-fri-div{display:block;width:20px;height:2px;margin:8px auto;border-radius:2px;background:rgba(18,53,104,.28)}
   .dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}
   .dot-asobi{background:var(--asobi)}
@@ -790,13 +790,14 @@
     .modal-grip{display:none}
     .modal-head{margin:0 -26px;padding:20px 26px 12px}
     .modal.wide .course-cards{grid-template-columns:1fr 1fr}
+    .att col.att-c-time{width:80px}
     .att thead th{height:38px;font-size:19px}
     .att td.att-cell{height:62px;font-size:14px}
     .att tbody th.att-time b{font-size:19px}
     .att tbody th.att-time small{font-size:10.5px}
     .att td.att-cell.is-closed b{font-size:14px}
     .att td.att-cell.is-closed small{font-size:11px}
-    .att td.att-fri strong{font-size:19px}
+    .att td.att-fri strong{font-size:14px}
   }
   @media (min-width:1000px){
     .hero-inner{padding:0 32px}
@@ -814,6 +815,13 @@
     .topnav{gap:5px}
   }
   @media (max-width:380px){
+    .att{border-spacing:3px 5px}
+    .att col.att-c-time{width:66px}
+    .att col.att-c-fri{width:25%}
+    .att tbody th.att-time small{font-size:9px}
+    .att td.att-cell{font-size:12.5px}
+    .att td.att-cell.is-closed b{font-size:12.5px}
+    .att td.att-fri{padding-left:2px;padding-right:2px}
     .logo{font-size:15px;gap:5px}
     .logo svg{width:19px;height:19px}
     .topnav a,.topnav button{padding:0 8px;font-size:11.5px}
@@ -1504,7 +1512,7 @@
 <template id="tpl-asobi-timetable">
   <div class="att-wrap">
     <table class="att">
-      <caption class="sr-only">아소비 주간 수업 시간표. 월요일부터 목요일까지 오후 3시·4시·5시·6시 타임이 있고, 5시 타임은 마감으로 대기 신청을 받습니다. 금요일은 탐구 수업과 보강 수업으로 운영합니다.</caption>
+      <caption class="sr-only">아소비 주간 수업 시간표. 월요일부터 목요일까지 50분 수업으로, 3시 타임은 15시부터 15시 50분까지, 4시 타임은 16시부터 16시 50분까지, 5시 타임은 17시부터 17시 50분까지, 6시 타임은 18시부터 18시 50분까지입니다. 5시 타임은 마감으로 대기 신청을 받습니다. 금요일은 탐구 수업과 보강 수업으로 운영합니다.</caption>
       <colgroup>
         <col class="att-c-time"><col><col><col><col><col class="att-c-fri">
       </colgroup>
@@ -1520,7 +1528,7 @@
       </thead>
       <tbody>
         <tr>
-          <th class="att-time" scope="row"><b>3시</b><small>15:00</small></th>
+          <th class="att-time" scope="row"><b>3시</b><small>15:00–15:50</small></th>
           <td class="att-cell">수업</td>
           <td class="att-cell">수업</td>
           <td class="att-cell">수업</td>
@@ -1532,21 +1540,21 @@
           </td>
         </tr>
         <tr>
-          <th class="att-time" scope="row"><b>4시</b><small>16:00</small></th>
+          <th class="att-time" scope="row"><b>4시</b><small>16:00–16:50</small></th>
           <td class="att-cell">수업</td>
           <td class="att-cell">수업</td>
           <td class="att-cell">수업</td>
           <td class="att-cell">수업</td>
         </tr>
         <tr>
-          <th class="att-time" scope="row"><b>5시</b><small>17:00</small></th>
+          <th class="att-time" scope="row"><b>5시</b><small>17:00–17:50</small></th>
           <td class="att-cell is-closed"><b>마감</b><small>대기</small></td>
           <td class="att-cell is-closed"><b>마감</b><small>대기</small></td>
           <td class="att-cell is-closed"><b>마감</b><small>대기</small></td>
           <td class="att-cell is-closed"><b>마감</b><small>대기</small></td>
         </tr>
         <tr>
-          <th class="att-time" scope="row"><b>6시</b><small>18:00</small></th>
+          <th class="att-time" scope="row"><b>6시</b><small>18:00–18:50</small></th>
           <td class="att-cell">수업</td>
           <td class="att-cell">수업</td>
           <td class="att-cell">수업</td>
