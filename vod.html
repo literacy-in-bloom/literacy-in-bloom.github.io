@@ -371,6 +371,13 @@
   .vod-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
   .vod-meta span{font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;background:transparent;border:1px solid var(--hair);color:var(--ink-2);line-height:1.4;letter-spacing:.02em}
   .vod-meta .is-sample{color:var(--mint);border-color:rgba(184,229,224,.4)}
+  /* 저작권·무단 배포 금지 안내 (모든 영상 모달 하단 공통) */
+  .vod-copy{
+    margin-top:14px;padding-top:12px;border-top:1px solid var(--hair-soft);
+    font-size:11px;font-weight:500;line-height:1.7;letter-spacing:.005em;
+    color:rgba(217,243,239,.58);word-break:keep-all;text-align:left;
+  }
+  .vod-copy .cp-owner{font-weight:600;color:rgba(184,229,224,.84)}
 
   /* optional access-code gate (hidden unless ACCESS_CODE is set) */
   body.gate-open{overflow:hidden}
@@ -827,6 +834,15 @@
       meta.appendChild(s);
     });
     mBody.appendChild(meta);
+
+    const copy = document.createElement('p');
+    copy.className = 'vod-copy';
+    const owner = document.createElement('span');
+    owner.className = 'cp-owner';
+    owner.textContent = '© 생각나래 아소비 신목동파라곤학원.';
+    copy.appendChild(owner);
+    copy.appendChild(document.createTextNode(' 본 영상은 재원생·학부모님 학습용이며, 무단 복제·캡처·외부 공유 및 배포 시 저작권법에 따라 법적 책임을 질 수 있습니다.'));
+    mBody.appendChild(copy);
 
     lastFocus = fromEl || document.activeElement;
     if (modalTimer) { clearTimeout(modalTimer); modalTimer = null; }
